@@ -311,7 +311,7 @@ func main() {
 	runTray() // blocks until Quit
 }
 
-const version = "0.1"
+const version = "1.0"
 
 // localOnly rejects requests that do not target this machine (DNS rebinding guard).
 func localOnly(next http.Handler) http.Handler {

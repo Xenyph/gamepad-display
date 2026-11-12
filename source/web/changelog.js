@@ -2,17 +2,18 @@
 // the first time it starts after an update (version comes from main.go).
 window.GD_CHANGELOG = [
   {
-    version: '0.1',
+    version: '1.0',
     date: '2026-11-12',
-    title: 'First preview',
+    title: 'First release',
     items: [
-      'Live controller overlay for OBS with a transparent background. Add a Browser source with the link from Settings.',
-      'Pick your controller on the left and its color in the Skins tab. Every color of a controller shares the same button setup.',
-      'Paddles and extra buttons: choose which button each one copies, or press Detect.',
-      'Touchpads on DualShock 4, DualSense and DualSense Edge, plus Steam Controller trackpads (experimental).',
+      'Live controller overlay for OBS with a transparent background. Add a Browser source with the link from Settings (800 × 640).',
+      '19 controllers with their color variants: Scuf, Void Gaming, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo, Sony, Xbox and the Steam Controller. Pick yours on the left and its color in the Skins tab.',
+      'Paddles and extra buttons: choose which button each one copies, or press Detect. Every color of a controller shares the same setup.',
+      'Touchpads on DualShock 4, DualSense and DualSense Edge, plus Steam Controller trackpads (experimental, needs SDL3.dll next to the app).',
       'Overlay look: the skin\'s own colors or your accent color, glow on press, and triggers on or off.',
-      'Themes: Dark, White, Black, Cyberpunk 2077, Final Fantasy and World of Warcraft, plus 10 accent colors or your own.',
+      'App themes (Dark, White, Black and more) with 10 accent colors or your own.',
       'Runs locally in one small app with a tray icon. Closing the window keeps the overlay running.',
+      'Found a bug or want your controller added? Tell me on Discord (link in Settings) or open an issue on the GitHub page.',
     ],
   },
 ];
