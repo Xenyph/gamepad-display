@@ -14,7 +14,7 @@ Made for pro players and content creators. One small Windows app, transparent ba
 
 ### [⬇ Download the latest version](https://github.com/Xenyph/gamepad-display/releases/latest)
 
-<img src="docs/images/hero.gif" alt="Gamepad Display overlay reacting to controller input in OBS" width="800">
+<img src="docs/images/hero.gif" alt="Gamepad Display overlay reacting to controller input" width="720">
 
 </div>
 
@@ -32,10 +32,9 @@ Made for pro players and content creators. One small Windows app, transparent ba
 
 ## Screenshots
 
-| The app | The overlay in OBS |
+| Live preview | Settings & themes |
 |:---:|:---:|
-| <img src="docs/images/app-skins.png" alt="Skins tab" width="400"> | <img src="docs/images/obs-overlay.png" alt="Overlay in an OBS scene" width="400"> |
-| <img src="docs/images/app-buttons.png" alt="Buttons tab with paddle mapping" width="400"> | <img src="docs/images/app-themes.png" alt="App themes" width="400"> |
+| <img src="docs/images/app-overlay.png" alt="Overlay tab with a live controller preview" width="420"> | <img src="docs/images/app-settings.png" alt="Settings with themes, accent colors and OBS setup" width="420"> |
 
 ## Supported controllers
 
@@ -60,8 +59,6 @@ Made for pro players and content creators. One small Windows app, transparent ba
 2. **Pick your controller** on the left, and its color in the **Skins** tab.
 3. Click **Copy OBS link** (top right).
 4. In OBS: **Sources → + → Browser**, paste the link, set the size to **800 × 640**, and leave Custom CSS empty.
-
-<img src="docs/images/obs-browser-source.png" alt="OBS Browser source settings" width="500">
 
 That's it. Every change you make in the app appears in OBS right away. Closing the window keeps the overlay running: click the tray icon (next to the clock) to reopen it, or right-click it to quit.
 
