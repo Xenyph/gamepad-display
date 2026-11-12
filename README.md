@@ -28,7 +28,7 @@ Made for pro players and content creators. One small Windows app, transparent ba
 - **From everyday pads to pro controllers.** Scuf, Void Genesis, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo, DualSense Edge, Steam Controller and more, including **back paddles** and extra buttons.
 - **Touchpads and trackpads.** Shows fingers on DualShock 4 / DualSense touchpads and Steam Controller trackpads, with a short trail.
 - **Make it yours.** Skins and color variants, overlay colors, glow, outline, triggers, plus app themes and an accent color.
-- **Private.** Everything runs locally. No account, no tracking, no internet connection.
+- **Private.** Everything runs locally. No account, no tracking. The only connection is an optional update check at startup.
 
 ## Screenshots
 
@@ -174,7 +174,9 @@ Made by **Keystar**: content creator, tech nerd, and FPS player since I was a ki
 
 ## Privacy
 
-Everything runs locally on your PC. The app doesn't collect, store or send any personal data, and it doesn't connect to the internet. Your settings are saved only in `config.json` next to the exe.
+Everything runs locally on your PC. The app doesn't collect, store or send any personal data. Your settings are saved only in `config.json` next to the exe.
+
+The only time it goes online is the optional update check. On first start the app asks whether you want it. If you say yes, it asks GitHub for the latest version number once each time it starts, and shows a download link if there's a newer one. Nothing about you, your settings or your controller is sent, and nothing is downloaded or installed automatically. Like any website, GitHub sees your IP address. You can turn it off anytime in **Settings → Updates**.
 
 ## Disclaimer
 

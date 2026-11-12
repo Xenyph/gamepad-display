@@ -142,6 +142,14 @@
             <p class="sub mb">Each folder in <code>skins</code> next to the app is a skin. Skins stay on this PC.</p>
             <div class="row wrap"><button class="btn" id="openSkins">Open skins folder</button><button class="btn ghost" id="reload">Reload skins</button><span class="sub" id="skinCount"></span></div>
           </div>
+          <div class="card" id="updCard">
+            <div class="h2">Updates</div>
+            <div class="toggles first">
+              <label class="switch"><input type="checkbox" id="updToggle"><span></span>Check for updates when the app starts</label>
+            </div>
+            <p class="sub upd-status" id="updStatus"></p>
+            <p class="sub upd-note">The app only asks GitHub for the latest version number, once at startup. It sends no personal data, settings or controller info. GitHub sees your IP address, like any website. Changes apply the next time the app starts.</p>
+          </div>
         </div>
       </div>
       <div class="card maker">
@@ -166,6 +174,25 @@
   </section>
 </main>
 <div class="toast" id="toast"></div>
+<div class="modal-back" id="upModal" hidden>
+  <div class="pop modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+    <div class="modal-head"><div><div class="pop-title">Updates</div><div class="h2" id="upTitle">Check for new versions?</div></div></div>
+    <div class="modal-body">
+      <p class="sub">Gamepad Display can check GitHub for a new version <b>once each time it starts</b>. If there is one, you'll see a small notice with a download link. Nothing is downloaded or installed on its own.</p>
+      <ul class="up-list">
+        <li>It only asks GitHub for the latest version number.</li>
+        <li>No personal data, settings or controller info is sent. GitHub sees your IP address, like any website.</li>
+        <li>It never checks while you're using the app.</li>
+      </ul>
+      <p class="sub">You can change this anytime in Settings.</p>
+    </div>
+    <div class="modal-foot"><button class="btn ghost" id="upNo">No thanks</button><button class="btn primary" id="upYes">Check on startup</button></div>
+  </div>
+</div>
+<div class="upd-bar" id="updBar" hidden>
+  <span class="upd-dot"></span><span id="updText">A new version is out</span>
+  <button class="btn sm primary" id="updGet">Download</button><button class="btn sm ghost" id="updLater">Later</button>
+</div>
 <div class="modal-back" id="wnModal" hidden>
   <div class="pop modal" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
     <div class="modal-head">

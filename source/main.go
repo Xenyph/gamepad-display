@@ -186,6 +186,7 @@ func main() {
 	h := newHub()
 	raw, _ := cfg.get()
 	h.publish("config", raw)
+	initUpdates(raw) // optional, once per start, only if the user opted in
 
 	mux := http.NewServeMux()
 	sub, _ := fs.Sub(webFS, "web")
@@ -285,6 +286,8 @@ func main() {
 		openURL(u)
 		w.WriteHeader(204)
 	})
+	registerUpdateRoutes(mux, cfg)
+	registerWindowRoutes(mux)
 	mux.HandleFunc("/api/quit", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			w.WriteHeader(405)

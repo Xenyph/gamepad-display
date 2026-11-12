@@ -141,6 +141,8 @@
     detecting = null;
     $$('.item').forEach((x) => x.classList.toggle('on', x === it));
     renderPreview(); renderExtras(); renderSkins(); renderTest(state); save();
+    // From Settings, picking a controller jumps back to its overlay preview
+    if ($('#settingsBtn').classList.contains('active')) showView('overlay');
   });
   $('#search').addEventListener('input', renderList);
 
@@ -292,6 +294,18 @@
     initWhatsNew(i.version);
   }).catch(() => {});
 
+  // ---------- window size ----------
+  // Remember the window size (or maximized) so it reopens the same way, centered on the screen.
+  let winT;
+  window.addEventListener('resize', () => {
+    clearTimeout(winT);
+    winT = setTimeout(() => {
+      const max = window.outerWidth >= screen.availWidth - 2 && window.outerHeight >= screen.availHeight - 2 && window.screenX <= 0 && window.screenY <= 0;
+      fetch('/api/window', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ w: window.outerWidth, h: window.outerHeight, max }) }).catch(() => {});
+    }, 600);
+  });
+
   // ---------- what's new ----------
   // cfg.seenVersion = last version whose notes the user closed. A newer app version shows the
   // missing notes once on start; the "vX · What's new" link at the bottom left reopens them.
@@ -322,12 +336,64 @@
   function closeWhatsNew() {
     $('#wnModal').hidden = true;
     if (appVersion && cfg.seenVersion !== appVersion) { cfg.seenVersion = appVersion; save(); }
-    $('#verDot').hidden = true;
+    $('#verDot').hidden = !(updInfo && updInfo.state === 'available');
+    maybeAskUpdates();
   }
   function initWhatsNew(v) {
     appVersion = v; $('#verSide').textContent = 'v' + v;
     if (cfg.seenVersion !== v) { $('#verDot').hidden = false; openWhatsNew('update'); }
+    else maybeAskUpdates();
   }
+
+  // ---------- updates ----------
+  // cfg.updates: 'auto' (check once at startup) | 'off' | unset (ask once). The check itself runs
+  // in the app (update.go) at startup only; the page just reads the result from /api/update.
+  let updInfo = null;
+  function maybeAskUpdates() {
+    if (cfg.updates === 'auto' || cfg.updates === 'off') return;
+    $('#upModal').hidden = false; $('#upYes').focus();
+  }
+  function answerUpdates(yes) {
+    cfg.updates = yes ? 'auto' : 'off';
+    $('#upModal').hidden = true; syncUpdates();
+    fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) })
+      .then(() => { if (yes) return fetch('/api/update/check', { method: 'POST' }).then(pollUpdate); });
+  }
+  $('#upYes').addEventListener('click', () => answerUpdates(true));
+  $('#upNo').addEventListener('click', () => answerUpdates(false));
+  function pollUpdate(n) {
+    n = typeof n === 'number' ? n : 0;
+    fetch('/api/update').then((r) => r.json()).then((i) => {
+      updInfo = i; showUpdate();
+      if (i.state === 'checking' && n < 20) setTimeout(() => pollUpdate(n + 1), 1000);
+    }).catch(() => {});
+  }
+  function showUpdate() {
+    const i = updInfo || {};
+    const avail = i.state === 'available';
+    $('#updText').textContent = avail ? `Gamepad Display v${i.latest} is out` : '';
+    $('#updBar').hidden = !avail || cfg.skipUpdate === i.latest;
+    if (avail) { $('#verDot').hidden = false; $('#whatsNewBtn').title = `v${i.latest} is available`; }
+    syncUpdates();
+  }
+  function syncUpdates() {
+    const i = updInfo || {};
+    $('#updToggle').checked = cfg.updates === 'auto';
+    let t = '';
+    if (i.state === 'available') t = `<b>v${i.latest}</b> is available. <a href="#" id="updLink">Download it from GitHub</a>`;
+    else if (i.state === 'latest') t = `You're on the latest version (v${i.current}).`;
+    else if (i.state === 'checking') t = 'Checking…';
+    else if (i.state === 'error') t = "Couldn't reach GitHub at startup. It will try again next time.";
+    else if (cfg.updates === 'auto') t = 'Will check the next time the app starts.';
+    else t = `Update checks are off. You're on v${i.current || appVersion}.`;
+    $('#updStatus').innerHTML = t;
+    const l = $('#updLink'); if (l) l.addEventListener('click', (e) => { e.preventDefault(); openRelease(); });
+  }
+  function openRelease() { fetch('/api/update/open', { method: 'POST' }); }
+  $('#updGet').addEventListener('click', openRelease);
+  $('#updLater').addEventListener('click', () => { cfg.skipUpdate = (updInfo || {}).latest; save(); showUpdate(); });
+  $('#updToggle').addEventListener('change', (e) => { cfg.updates = e.target.checked ? 'auto' : 'off'; save(); syncUpdates(); });
+  pollUpdate();
   $('#whatsNewBtn').addEventListener('click', () => openWhatsNew('all'));
   $('#wnAll').addEventListener('click', () => openWhatsNew('all'));
   $('#wnOk').addEventListener('click', closeWhatsNew);

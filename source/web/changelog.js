@@ -13,6 +13,7 @@ window.GD_CHANGELOG = [
       'Overlay look: the skin\'s own colors or your accent color, glow on press, and triggers on or off.',
       'App themes (Dark, White, Black and more) with 10 accent colors or your own.',
       'Runs locally in one small app with a tray icon. Closing the window keeps the overlay running.',
+      'Optional update check: the app can ask GitHub for a new version once each time it starts and show a download link. You choose on first start, and can change it in Settings.',
       'Found a bug or want your controller added? Tell me on Discord (link in Settings) or open an issue on the GitHub page.',
     ],
   },

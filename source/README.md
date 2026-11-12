@@ -72,7 +72,9 @@ The app reads controllers through XInput 125 times a second (including the Guide
 
 ## Privacy
 
-Everything runs locally on your PC. The app doesn't collect, store or send any personal data, and it doesn't connect to the internet. Your settings are saved only in `config.json` next to the exe.
+Everything runs locally on your PC. The app doesn't collect, store or send any personal data. Your settings are saved only in `config.json` next to the exe.
+
+The only time it goes online is the optional update check. On first start the app asks whether you want it. If you say yes, it asks GitHub for the latest version number once each time it starts, and shows a download link if there's a newer one. Nothing about you, your settings or your controller is sent, and nothing is downloaded or installed automatically. Like any website, GitHub sees your IP address. You can turn it off anytime in **Settings → Updates**.
 
 ## Disclaimer
 

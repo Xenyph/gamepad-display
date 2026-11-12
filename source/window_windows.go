@@ -3,6 +3,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
 	"os/exec"
@@ -33,16 +34,23 @@ func openAppWindow() {
 		if _, err := os.Stat(exe); err != nil {
 			continue
 		}
-		cmd := exec.Command(exe,
-			"--app="+appURL,
-			"--user-data-dir="+profile,
-			"--window-size=1280,820",
+		x, y, w, h, max := windowBounds()
+		log.Printf("app window: %dx%d at %d,%d maximized=%v", w, h, x, y, max)
+		args := []string{
+			"--app=" + appURL,
+			"--user-data-dir=" + profile,
+			fmt.Sprintf("--window-size=%d,%d", w, h),
+			fmt.Sprintf("--window-position=%d,%d", x, y),
 			"--no-first-run",
 			"--no-default-browser-check",
 			"--disable-extensions",
 			"--disable-sync",
 			"--disable-features=Translate,msEdgeSidebarV2,msHubApps,msImplicitSignin",
-		)
+		}
+		if max {
+			args = append(args, "--start-maximized")
+		}
+		cmd := exec.Command(exe, args...)
 		if err := cmd.Start(); err == nil {
 			go cmd.Wait()
 			return
@@ -50,6 +58,30 @@ func openAppWindow() {
 	}
 	log.Println("no Edge/Chrome found, opening default browser")
 	_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", appURL).Start()
+}
+
+// windowBounds centers the app window on the main screen's work area (the desktop
+// minus the taskbar). It reuses the size the user last gave the window (winstate.go),
+// or 1280 x 820 the first time, and shrinks it to fit small screens. The exe isn't
+// DPI-aware, so Windows reports scaled coordinates, which is what Edge/Chrome expect.
+func windowBounds() (x, y, w, h int, max bool) {
+	w, h = 1280, 820
+	if s, ok := loadWinState(); ok {
+		w, h, max = s.W, s.H, s.Max
+	}
+	var r struct{ Left, Top, Right, Bottom int32 }
+	// SPI_GETWORKAREA = 0x30
+	if ok, _, _ := pSystemParametersInfoW.Call(0x30, 0, uintptr(unsafe.Pointer(&r)), 0); ok == 0 {
+		return 100, 60, w, h, max
+	}
+	aw, ah := int(r.Right-r.Left), int(r.Bottom-r.Top)
+	if w > aw {
+		w = aw
+	}
+	if h > ah {
+		h = ah
+	}
+	return int(r.Left) + (aw-w)/2, int(r.Top) + (ah-h)/2, w, h, max
 }
 
 func openFolder(path string) { _ = exec.Command("explorer.exe", path).Start() }
@@ -64,26 +96,27 @@ var (
 	shell32  = syscall.NewLazyDLL("shell32.dll")
 	kernel32 = syscall.NewLazyDLL("kernel32.dll")
 
-	pRegisterClassExW    = user32.NewProc("RegisterClassExW")
-	pCreateWindowExW     = user32.NewProc("CreateWindowExW")
-	pDefWindowProcW      = user32.NewProc("DefWindowProcW")
-	pGetMessageW         = user32.NewProc("GetMessageW")
-	pTranslateMessage    = user32.NewProc("TranslateMessage")
-	pDispatchMessageW    = user32.NewProc("DispatchMessageW")
-	pPostQuitMessage     = user32.NewProc("PostQuitMessage")
-	pPostMessageW        = user32.NewProc("PostMessageW")
-	pDestroyWindow       = user32.NewProc("DestroyWindow")
-	pLoadIconW           = user32.NewProc("LoadIconW")
-	pLoadImageW          = user32.NewProc("LoadImageW")
-	pCreatePopupMenu     = user32.NewProc("CreatePopupMenu")
-	pAppendMenuW         = user32.NewProc("AppendMenuW")
-	pTrackPopupMenu      = user32.NewProc("TrackPopupMenu")
-	pDestroyMenu         = user32.NewProc("DestroyMenu")
-	pSetForegroundWindow = user32.NewProc("SetForegroundWindow")
-	pGetCursorPos        = user32.NewProc("GetCursorPos")
-	pRegisterWindowMsg   = user32.NewProc("RegisterWindowMessageW")
-	pShellNotifyIconW    = shell32.NewProc("Shell_NotifyIconW")
-	pGetModuleHandleW    = kernel32.NewProc("GetModuleHandleW")
+	pRegisterClassExW      = user32.NewProc("RegisterClassExW")
+	pCreateWindowExW       = user32.NewProc("CreateWindowExW")
+	pDefWindowProcW        = user32.NewProc("DefWindowProcW")
+	pGetMessageW           = user32.NewProc("GetMessageW")
+	pTranslateMessage      = user32.NewProc("TranslateMessage")
+	pDispatchMessageW      = user32.NewProc("DispatchMessageW")
+	pPostQuitMessage       = user32.NewProc("PostQuitMessage")
+	pPostMessageW          = user32.NewProc("PostMessageW")
+	pDestroyWindow         = user32.NewProc("DestroyWindow")
+	pLoadIconW             = user32.NewProc("LoadIconW")
+	pLoadImageW            = user32.NewProc("LoadImageW")
+	pCreatePopupMenu       = user32.NewProc("CreatePopupMenu")
+	pAppendMenuW           = user32.NewProc("AppendMenuW")
+	pTrackPopupMenu        = user32.NewProc("TrackPopupMenu")
+	pDestroyMenu           = user32.NewProc("DestroyMenu")
+	pSetForegroundWindow   = user32.NewProc("SetForegroundWindow")
+	pGetCursorPos          = user32.NewProc("GetCursorPos")
+	pRegisterWindowMsg     = user32.NewProc("RegisterWindowMessageW")
+	pSystemParametersInfoW = user32.NewProc("SystemParametersInfoW")
+	pShellNotifyIconW      = shell32.NewProc("Shell_NotifyIconW")
+	pGetModuleHandleW      = kernel32.NewProc("GetModuleHandleW")
 )
 
 const (
