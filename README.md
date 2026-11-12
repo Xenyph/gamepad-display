@@ -101,6 +101,27 @@ Drop a `.json` file into the `themes/` folder:
 
 `accent` is optional. When it's set, picking the theme also changes the accent color.
 
+## Roadmap
+
+- [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
+- [ ] Input history (a row of recent inputs, for fighting games and tutorials)
+- [ ] More app themes
+- [ ] Better Steam Controller support
+
+Ideas welcome in [Issues](https://github.com/Xenyph/gamepad-display/issues).
+
+## How it works
+
+Gamepad Display is a single Go program (standard library only). It reads controllers through XInput 125 times a second (Guide button included), plus Sony touchpads over HID and, optionally, SDL3. The app window and the OBS overlay connect to a small local server on `127.0.0.1:7531` that only accepts connections from your own PC. If the app can't see a controller, the overlay falls back to the browser's Gamepad API.
+
+### Building from source
+
+Requires [Go](https://go.dev/dl/). From the `source/` folder:
+
+```bash
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o GamepadDisplay.exe .
+```
+
 ## FAQ / Troubleshooting
 
 <details>
@@ -132,27 +153,6 @@ Right-click the tray icon → **Quit**, then replace `GamepadDisplay.exe` with t
 
 No. It reads the controller 125 times a second, sends data only when something changes, and uses very little CPU and memory.
 </details>
-
-## Roadmap
-
-- [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
-- [ ] Input history (a row of recent inputs, for fighting games and tutorials)
-- [ ] More app themes
-- [ ] Better Steam Controller support
-
-Ideas welcome in [Issues](https://github.com/Xenyph/gamepad-display/issues).
-
-## How it works
-
-Gamepad Display is a single Go program (standard library only). It reads controllers through XInput 125 times a second (Guide button included), plus Sony touchpads over HID and, optionally, SDL3. The app window and the OBS overlay connect to a small local server on `127.0.0.1:7531` that only accepts connections from your own PC. If the app can't see a controller, the overlay falls back to the browser's Gamepad API.
-
-### Building from source
-
-Requires [Go](https://go.dev/dl/). From the `source/` folder:
-
-```bash
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o GamepadDisplay.exe .
-```
 
 ## Support & contact
 
