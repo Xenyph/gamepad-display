@@ -39,18 +39,18 @@ Made for pro players and content creators. One small Windows app, transparent ba
 
 ## Supported controllers
 
-| Brand | Models | Notes |
-|---|---|---|
-| **Scuf** | Valor Pro | Paddles |
-| **Void Gaming** | Void Genesis | Paddles · Black, White, Fnatic, Zeta |
-| **GameSir** | G7 Pro 8K, Tarantula 8K | Paddles |
-| **ZD Gaming** | Ultimate Legend | Paddles |
-| **LeadJoy** | Xeno Pro, Saber Pro | |
-| **Razer** | Wolverine V4 Pro, Raiju V3 Pro | Paddles |
-| **8BitDo** | Ultimate 2 Wireless, Ultimate 3, Ultimate 3C Plus, Ultimate 3E | |
-| **Sony** | DualShock 4, DualSense, DualSense Edge | Touchpad display · many editions |
-| **Microsoft** | Xbox Series | 5 colors |
-| **Valve** | Steam Controller | Trackpads (needs `SDL3.dll`, see below) |
+| Brand | Models |
+|---|---|
+| **Scuf** | Valor Pro |
+| **Void Gaming** | Void Genesis |
+| **GameSir** | G7 Pro 8K, Tarantula 8K |
+| **ZD Gaming** | Ultimate Legend |
+| **LeadJoy** | Xeno Pro, Saber Pro |
+| **Razer** | Wolverine V4 Pro, Raiju V3 Pro |
+| **8BitDo** | Ultimate 2 Wireless, Ultimate 3, Ultimate 3C Plus, Ultimate 3E |
+| **Sony** | DualShock 4, DualSense, DualSense Edge |
+| **Microsoft** | Xbox Series |
+| **Valve** | Steam Controller |
 
 **50 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
@@ -138,10 +138,9 @@ No. It reads the controller 125 times a second, sends data only when something c
 
 ## Roadmap
 
-- [ ] More controllers: GameSir Tarantula Pro, Scuf Instinct Pro, …
+- [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
 - [ ] Input history (a row of recent inputs, for fighting games and tutorials)
 - [ ] More app themes
-- [ ] Better Steam Controller support
 
 Ideas welcome in [Issues](https://github.com/Xenyph/gamepad-display/issues).
 
