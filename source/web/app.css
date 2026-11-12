@@ -20,8 +20,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- top bar ---------- */
 .top{grid-area:top;display:flex;align-items:center;gap:20px;padding:0 14px 0 18px;border-bottom:1px solid var(--line);background:var(--panel)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px;width:228px}
-.top .logo{width:22px;height:22px;fill:var(--accent);stroke:none}
-.logo .hole{fill:var(--panel)}
+.top .logo{width:28px;height:28px;display:block;flex:none;border-radius:7px}
 .tabs{display:flex;gap:2px;height:100%}
 .tab{background:none;border:0;padding:0 14px;color:var(--muted);cursor:pointer;position:relative;font-weight:500}
 .tab:hover{color:var(--text)}
@@ -238,7 +237,7 @@ code{background:var(--bg);border:1px solid var(--line2);border-radius:5px;paddin
 .theme-cyberpunk .pill{border-radius:0}
 .theme-cyberpunk .switch span{border-radius:2px}
 .theme-cyberpunk .switch span::after{border-radius:1px}
-.theme-cyberpunk .logo{filter:drop-shadow(0 0 6px rgba(254,232,1,.6))}
+.theme-cyberpunk .logo{filter:drop-shadow(0 0 5px rgba(85,234,212,.45))}
 
 /* ---------- World of Warcraft theme ----------
    Modeled on the game's own frames: carved dark stone, gold/bronze beveled borders,
@@ -253,7 +252,7 @@ code{background:var(--bg);border:1px solid var(--line2);border-radius:5px;paddin
 .theme-wow .top{background:linear-gradient(180deg,#3a2a16 0%,#20160c 55%,#120c06 100%);border-bottom:0;
   box-shadow:inset 0 -2px 0 #000,inset 0 -3px 0 var(--wow-edge),inset 0 -5px 0 #3b2a12,0 3px 10px rgba(0,0,0,.7)}
 .theme-wow .brand span{font-size:17px;color:var(--wow-gold);text-shadow:0 1px 0 #000,0 0 6px rgba(255,180,0,.35)}
-.theme-wow .top .logo{fill:var(--wow-gold2);filter:drop-shadow(0 1px 0 #000)}
+.theme-wow .top .logo{filter:drop-shadow(0 1px 0 #000)}
 /* tabs like the game's frame tabs */
 .theme-wow .tabs{gap:6px;align-items:flex-end;padding-bottom:5px}
 .theme-wow .tab{height:34px;padding:0 16px;font-size:14px;color:#d8c08a;border:1px solid #000;border-radius:6px 6px 2px 2px;
@@ -336,7 +335,7 @@ code{background:var(--bg);border:1px solid var(--line2);border-radius:5px;paddin
 .theme-ff .panel{margin:10px 10px 10px 0}
 .theme-ff .top{background:var(--ff-win);border:2px solid #eef1fb;border-radius:8px;margin:8px 10px 0;box-shadow:var(--ff-frame)}
 .theme-ff .brand span{font-family:var(--ff-title);font-weight:700;font-size:17px;letter-spacing:1.5px;color:#fff;text-shadow:0 0 10px rgba(120,200,255,.55),var(--ff-shadow)}
-.theme-ff .top .logo{fill:#9fe0ff;filter:drop-shadow(0 0 5px rgba(120,210,255,.8))}
+.theme-ff .top .logo{filter:drop-shadow(0 0 5px rgba(120,210,255,.6))}
 /* tabs: menu commands with the glove cursor */
 .theme-ff .tab{font-family:var(--ff-title);font-weight:600;font-size:14px;letter-spacing:1px;color:#c9d0f4;padding:0 14px 0 30px}
 .theme-ff .tab:hover{color:#fff}
@@ -504,7 +503,7 @@ code{background:var(--bg);border:1px solid var(--line2);border-radius:5px;paddin
 [hidden]{display:none!important}
 
 /* New logo + Keystar avatar (2026-11-12) */
-.top svg.logo{width:27px;height:21px}
+
 .maker-head img.maker-avatar{display:block;object-fit:cover;padding:2px;border-radius:50%;background:color-mix(in srgb,var(--accent) 22%,var(--panel2));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 4px 14px color-mix(in srgb,var(--accent) 25%,transparent)}
 .credit{display:flex;align-items:center;gap:6px}
 .credit img{width:16px;height:16px;border-radius:50%}
