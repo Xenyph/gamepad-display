@@ -158,7 +158,7 @@ No. It reads the controller 125 times a second, sends data only when something c
 
 <img src="docs/images/keystar.png" alt="Keystar" width="96" align="left">
 
-Made by **Keystar**. Come say hi and share your feedback!
+Made by **Keystar**: content creator, tech nerd, and FPS player since I was a kid. I built Gamepad Display because I wanted a clean, light input overlay that works with the pro controllers I actually use. Come say hi and share your feedback!
 
 <br clear="left">
 
@@ -169,7 +169,7 @@ Made by **Keystar**. Come say hi and share your feedback!
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/JvHxukTC6A)
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
 
-- Found a bug or want a controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues).
+- Found a bug or want a controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose).
 - If the app helps your stream or your videos, a ⭐ on this repo helps a lot.
 
 ## Privacy
