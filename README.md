@@ -158,11 +158,17 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o G
 
 ## Support & contact
 
-Made by **Keystar**.
+<img src="docs/images/keystar.png" alt="Keystar" width="96" align="left">
+
+Made by **Keystar**. Come say hi and share your feedback!
+
+<br clear="left">
 
 [![Twitch](https://img.shields.io/badge/Twitch-keystar__-9146FF?logo=twitch&logoColor=white)](https://www.twitch.tv/keystar_)
 [![YouTube](https://img.shields.io/badge/YouTube-@Keystar__YT-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@Keystar_YT)
 [![X](https://img.shields.io/badge/X-@LPLC__Keystar-000000?logo=x&logoColor=white)](https://x.com/LPLC_Keystar)
+[![TikTok](https://img.shields.io/badge/TikTok-@keystar__twitch-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@keystar_twitch)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/JvHxukTC6A)
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
 
 - Found a bug or want a controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues).

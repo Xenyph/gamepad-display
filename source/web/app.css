@@ -502,3 +502,9 @@ code{background:var(--bg);border:1px solid var(--line2);border-radius:5px;paddin
 .theme-cyberpunk .ver-btn{text-transform:uppercase;letter-spacing:1.5px;color:var(--accent2)}
 .theme-cyberpunk .rel ul{color:var(--text)}
 [hidden]{display:none!important}
+
+/* New logo + Keystar avatar (2026-11-12) */
+.top svg.logo{width:27px;height:21px}
+.maker-head img.maker-avatar{display:block;object-fit:cover;padding:2px;border-radius:50%;background:color-mix(in srgb,var(--accent) 22%,var(--panel2));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 4px 14px color-mix(in srgb,var(--accent) 25%,transparent)}
+.credit{display:flex;align-items:center;gap:6px}
+.credit img{width:16px;height:16px;border-radius:50%}
