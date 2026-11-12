@@ -1,0 +1,34 @@
+name: Controller request
+description: Ask for a new controller or a new color/edition
+title: "Controller request: "
+labels: ["controller-request"]
+body:
+  - type: markdown
+    attributes:
+      value: Want your controller in Gamepad Display? Tell me which one!
+  - type: input
+    id: model
+    attributes:
+      label: Controller
+      description: Brand, model and color/edition.
+      placeholder: "e.g. Scuf Instinct Pro, white"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Official product page, so I can get the layout right.
+  - type: dropdown
+    id: own
+    attributes:
+      label: Do you own it?
+      description: If yes, you might be able to help test it.
+      options:
+        - "Yes"
+        - "No"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Extra buttons, paddles, touchpads, anything special about it.
