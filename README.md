@@ -141,6 +141,7 @@ No. It reads the controller 125 times a second, sends data only when something c
 - [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
 - [ ] Input history (a row of recent inputs, for fighting games and tutorials)
 - [ ] More app themes
+- [ ] Better Steam Controller support
 
 Ideas welcome in [Issues](https://github.com/Xenyph/gamepad-display/issues).
 
