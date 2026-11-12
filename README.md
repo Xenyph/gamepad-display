@@ -5,7 +5,7 @@
 # Gamepad Display
 
 **A lightweight, fully customizable controller overlay for OBS.**
-One small Windows app. Transparent background. Built for pro and competitive controllers.
+Made for pro players and content creators. One small Windows app, transparent background.
 
 [![Latest release](https://img.shields.io/github/v/release/Xenyph/gamepad-display?label=download&color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Xenyph/gamepad-display/total?color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases)
@@ -22,9 +22,10 @@ One small Windows app. Transparent background. Built for pro and competitive con
 
 ## Why Gamepad Display?
 
-- **Light on your PC.** A single ~6.6 MB `.exe`, no installer and no background services. It only sends data when an input actually changes.
+- **For pros and content creators.** Show your inputs live on stream, in tutorials, guides, clips and controller reviews, or let viewers see exactly how you play.
+- **Light on your PC.** A single ~7 MB `.exe`, no installer and no background services. It only sends data when an input actually changes.
 - **Made for OBS.** A transparent overlay you add as a Browser source in about 30 seconds. Changes show up live, even while you're streaming.
-- **Pro controllers, not just the basics.** Scuf, Void Genesis, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo, DualSense Edge, Steam Controller and more, including **back paddles** and extra buttons.
+- **From everyday pads to pro controllers.** Scuf, Void Genesis, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo, DualSense Edge, Steam Controller and more, including **back paddles** and extra buttons.
 - **Touchpads and trackpads.** Shows fingers on DualShock 4 / DualSense touchpads and Steam Controller trackpads, with a short trail.
 - **Make it yours.** Skins and color variants, overlay colors, glow, outline, triggers, plus app themes and an accent color.
 - **Private.** Everything runs locally. No account, no tracking, no internet connection.
@@ -172,7 +173,7 @@ Made by **Keystar**. Come say hi and share your feedback!
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
 
 - Found a bug or want a controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues).
-- If the app helps your stream, a ⭐ on this repo helps a lot.
+- If the app helps your stream or your videos, a ⭐ on this repo helps a lot.
 
 ## Privacy
 
