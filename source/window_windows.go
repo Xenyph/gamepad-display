@@ -1,0 +1,284 @@
+//go:build windows
+
+package main
+
+import (
+	"log"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"syscall"
+	"unsafe"
+)
+
+// ---------- dedicated app window ----------
+
+// openAppWindow shows the interface in its own window (Edge/Chrome "app" mode:
+// no tabs, no address bar). Edge ships with every Windows 10/11 install.
+func openAppWindow() {
+	profile := filepath.Join(os.Getenv("LOCALAPPDATA"), "GamepadDisplay", "window")
+	_ = os.MkdirAll(profile, 0755)
+	var candidates []string
+	for _, env := range []string{"ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"} {
+		root := os.Getenv(env)
+		if root == "" {
+			continue
+		}
+		candidates = append(candidates,
+			filepath.Join(root, "Microsoft", "Edge", "Application", "msedge.exe"),
+			filepath.Join(root, "Google", "Chrome", "Application", "chrome.exe"))
+	}
+	for _, exe := range candidates {
+		if _, err := os.Stat(exe); err != nil {
+			continue
+		}
+		cmd := exec.Command(exe,
+			"--app="+appURL,
+			"--user-data-dir="+profile,
+			"--window-size=1280,820",
+			"--no-first-run",
+			"--no-default-browser-check",
+			"--disable-extensions",
+			"--disable-sync",
+			"--disable-features=Translate,msEdgeSidebarV2,msHubApps,msImplicitSignin",
+		)
+		if err := cmd.Start(); err == nil {
+			go cmd.Wait()
+			return
+		}
+	}
+	log.Println("no Edge/Chrome found, opening default browser")
+	_ = exec.Command("rundll32", "url.dll,FileProtocolHandler", appURL).Start()
+}
+
+func openFolder(path string) { _ = exec.Command("explorer.exe", path).Start() }
+
+// openURL opens a web link in the default browser.
+func openURL(u string) { _ = exec.Command("rundll32", "url.dll,FileProtocolHandler", u).Start() }
+
+// ---------- system tray (raw Win32) ----------
+
+var (
+	user32   = syscall.NewLazyDLL("user32.dll")
+	shell32  = syscall.NewLazyDLL("shell32.dll")
+	kernel32 = syscall.NewLazyDLL("kernel32.dll")
+
+	pRegisterClassExW    = user32.NewProc("RegisterClassExW")
+	pCreateWindowExW     = user32.NewProc("CreateWindowExW")
+	pDefWindowProcW      = user32.NewProc("DefWindowProcW")
+	pGetMessageW         = user32.NewProc("GetMessageW")
+	pTranslateMessage    = user32.NewProc("TranslateMessage")
+	pDispatchMessageW    = user32.NewProc("DispatchMessageW")
+	pPostQuitMessage     = user32.NewProc("PostQuitMessage")
+	pPostMessageW        = user32.NewProc("PostMessageW")
+	pDestroyWindow       = user32.NewProc("DestroyWindow")
+	pLoadIconW           = user32.NewProc("LoadIconW")
+	pLoadImageW          = user32.NewProc("LoadImageW")
+	pCreatePopupMenu     = user32.NewProc("CreatePopupMenu")
+	pAppendMenuW         = user32.NewProc("AppendMenuW")
+	pTrackPopupMenu      = user32.NewProc("TrackPopupMenu")
+	pDestroyMenu         = user32.NewProc("DestroyMenu")
+	pSetForegroundWindow = user32.NewProc("SetForegroundWindow")
+	pGetCursorPos        = user32.NewProc("GetCursorPos")
+	pRegisterWindowMsg   = user32.NewProc("RegisterWindowMessageW")
+	pShellNotifyIconW    = shell32.NewProc("Shell_NotifyIconW")
+	pGetModuleHandleW    = kernel32.NewProc("GetModuleHandleW")
+)
+
+const (
+	wmDestroy     = 0x0002
+	wmClose       = 0x0010
+	wmCommand     = 0x0111
+	wmLButtonUp   = 0x0202
+	wmRButtonUp   = 0x0205
+	wmApp         = 0x8000
+	wmTray        = wmApp + 1
+	nimAdd        = 0
+	nimDelete     = 2
+	nifMessage    = 1
+	nifIcon       = 2
+	nifTip        = 4
+	mfString      = 0
+	mfSeparator   = 0x800
+	tpmReturnCmd  = 0x100
+	tpmRightBtn   = 0x2
+	tpmBottomAlgn = 0x20
+	cmdOpen       = 1
+	cmdOverlay    = 2
+	cmdFolder     = 3
+	cmdQuit       = 9
+)
+
+type wndClassExW struct {
+	Size       uint32
+	Style      uint32
+	WndProc    uintptr
+	ClsExtra   int32
+	WndExtra   int32
+	Instance   uintptr
+	Icon       uintptr
+	Cursor     uintptr
+	Background uintptr
+	MenuName   *uint16
+	ClassName  *uint16
+	IconSm     uintptr
+}
+
+type notifyIconDataW struct {
+	Size            uint32
+	Wnd             uintptr
+	ID              uint32
+	Flags           uint32
+	CallbackMessage uint32
+	Icon            uintptr
+	Tip             [128]uint16
+	State           uint32
+	StateMask       uint32
+	Info            [256]uint16
+	Version         uint32
+	InfoTitle       [64]uint16
+	InfoFlags       uint32
+	GuidItem        [16]byte
+	BalloonIcon     uintptr
+}
+
+type point struct{ X, Y int32 }
+
+type msg struct {
+	Hwnd    uintptr
+	Message uint32
+	WParam  uintptr
+	LParam  uintptr
+	Time    uint32
+	Pt      point
+	_       uint32
+}
+
+var (
+	trayHwnd       uintptr
+	trayData       notifyIconDataW
+	taskbarCreated uintptr
+)
+
+func loadTrayIcon() uintptr {
+	if b, err := webFS.ReadFile("web/icon.ico"); err == nil {
+		p := filepath.Join(os.Getenv("LOCALAPPDATA"), "GamepadDisplay", "icon.ico")
+		_ = os.MkdirAll(filepath.Dir(p), 0755)
+		if os.WriteFile(p, b, 0644) == nil {
+			ptr, _ := syscall.UTF16PtrFromString(p)
+			// IMAGE_ICON=1, LR_LOADFROMFILE=0x10, 16x16 small icon
+			if h, _, _ := pLoadImageW.Call(0, uintptr(unsafe.Pointer(ptr)), 1, 16, 16, 0x10); h != 0 {
+				return h
+			}
+		}
+	}
+	h, _, _ := pLoadIconW.Call(0, 32512) // IDI_APPLICATION
+	return h
+}
+
+func addTrayIcon() {
+	pShellNotifyIconW.Call(nimAdd, uintptr(unsafe.Pointer(&trayData)))
+}
+
+func showMenu(hwnd uintptr) {
+	menu, _, _ := pCreatePopupMenu.Call()
+	add := func(id uintptr, text string) {
+		p, _ := syscall.UTF16PtrFromString(text)
+		pAppendMenuW.Call(menu, mfString, id, uintptr(unsafe.Pointer(p)))
+	}
+	add(cmdOpen, "Open Gamepad Display")
+	add(cmdOverlay, "Preview overlay in browser")
+	add(cmdFolder, "Open controllers folder")
+	pAppendMenuW.Call(menu, mfSeparator, 0, 0)
+	add(cmdQuit, "Quit")
+	var pt point
+	pGetCursorPos.Call(uintptr(unsafe.Pointer(&pt)))
+	pSetForegroundWindow.Call(hwnd)
+	cmd, _, _ := pTrackPopupMenu.Call(menu, tpmReturnCmd|tpmRightBtn|tpmBottomAlgn,
+		uintptr(pt.X), uintptr(pt.Y), 0, hwnd, 0)
+	pDestroyMenu.Call(menu)
+	switch cmd {
+	case cmdOpen:
+		go openAppWindow()
+	case cmdOverlay:
+		go exec.Command("rundll32", "url.dll,FileProtocolHandler", overlayURL).Start()
+	case cmdFolder:
+		go openFolder(filepath.Join(baseDir, "controllers"))
+	case cmdQuit:
+		pDestroyWindow.Call(hwnd)
+	}
+}
+
+func wndProc(hwnd uintptr, m uint32, wp, lp uintptr) uintptr {
+	switch {
+	case m == wmTray:
+		switch uint32(lp) & 0xFFFF {
+		case wmLButtonUp:
+			go openAppWindow()
+		case wmRButtonUp:
+			showMenu(hwnd)
+		}
+		return 0
+	case m == wmClose:
+		pDestroyWindow.Call(hwnd)
+		return 0
+	case m == wmDestroy:
+		pShellNotifyIconW.Call(nimDelete, uintptr(unsafe.Pointer(&trayData)))
+		pPostQuitMessage.Call(0)
+		return 0
+	case taskbarCreated != 0 && uintptr(m) == taskbarCreated:
+		addTrayIcon() // Explorer restarted: put the icon back
+		return 0
+	}
+	r, _, _ := pDefWindowProcW.Call(hwnd, uintptr(m), wp, lp)
+	return r
+}
+
+func runTray() {
+	runtime.LockOSThread()
+	inst, _, _ := pGetModuleHandleW.Call(0)
+	className, _ := syscall.UTF16PtrFromString("GamepadDisplayTray")
+	wc := wndClassExW{
+		WndProc:   syscall.NewCallback(wndProc),
+		Instance:  inst,
+		ClassName: className,
+	}
+	wc.Size = uint32(unsafe.Sizeof(wc))
+	pRegisterClassExW.Call(uintptr(unsafe.Pointer(&wc)))
+	title, _ := syscall.UTF16PtrFromString(appName)
+	trayHwnd, _, _ = pCreateWindowExW.Call(0, uintptr(unsafe.Pointer(className)),
+		uintptr(unsafe.Pointer(title)), 0, 0, 0, 0, 0, 0, 0, inst, 0)
+	tc, _ := syscall.UTF16PtrFromString("TaskbarCreated")
+	taskbarCreated, _, _ = pRegisterWindowMsg.Call(uintptr(unsafe.Pointer(tc)))
+
+	trayData.Size = uint32(unsafe.Sizeof(trayData))
+	trayData.Wnd = trayHwnd
+	trayData.ID = 1
+	trayData.Flags = nifMessage | nifIcon | nifTip
+	trayData.CallbackMessage = wmTray
+	trayData.Icon = loadTrayIcon()
+	tip, _ := syscall.UTF16FromString(appName + " (overlay running)")
+	copy(trayData.Tip[:], tip)
+	addTrayIcon()
+
+	var m msg
+	for {
+		r, _, _ := pGetMessageW.Call(uintptr(unsafe.Pointer(&m)), 0, 0, 0)
+		if int32(r) <= 0 {
+			break
+		}
+		pTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
+		pDispatchMessageW.Call(uintptr(unsafe.Pointer(&m)))
+	}
+	os.Exit(0)
+}
+
+// quitApp is called from the web interface.
+func quitApp() {
+	if trayHwnd != 0 {
+		pPostMessageW.Call(trayHwnd, wmClose, 0, 0)
+		return
+	}
+	os.Exit(0)
+}

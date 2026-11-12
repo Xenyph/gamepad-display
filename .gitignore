@@ -1,0 +1,12 @@
+# --- Skins ---
+# Skins (skins/) are published with the app.
+
+# --- Personal settings and logs ---
+config.json
+*.log
+
+# --- Build output (attach the exe to a GitHub Release instead) ---
+*.exe
+
+# --- Local working folders ---
+Claude outputs/

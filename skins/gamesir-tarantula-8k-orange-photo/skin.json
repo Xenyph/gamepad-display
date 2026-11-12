@@ -1,0 +1,289 @@
+{
+ "id": "gamesir-tarantula-8k-orange-photo",
+ "name": "GameSir Tarantula 8K Orange (render)",
+ "family": "gamesir-tarantula-8k",
+ "variant": "Orange",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 610
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#5d5d5d",
+  "edge": "#242424",
+  "accent": "#ff9a2e",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#ff9a2e",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#ff9a2e",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#5d5d5d",
+   "edge": "#242424",
+   "fill": "#ff9a2e",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "FL1",
+   "label": "Front L1"
+  },
+  {
+   "id": "FL2",
+   "label": "Front L2"
+  },
+  {
+   "id": "FR1",
+   "label": "Front R1"
+  },
+  {
+   "id": "FR2",
+   "label": "Front R2"
+  },
+  {
+   "id": "L4",
+   "label": "L4 (back)"
+  },
+  {
+   "id": "R4",
+   "label": "R4 (back)"
+  },
+  {
+   "id": "M",
+   "label": "M (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    625,
+    259
+   ],
+   "r": 24
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    670,
+    215
+   ],
+   "r": 24
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    575,
+    215
+   ],
+   "r": 24
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    625,
+    174
+   ],
+   "r": 24
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    349,
+    207
+   ],
+   "r": 12.5
+  },
+  {
+   "id": "Share",
+   "shape": "circle",
+   "at": [
+    390,
+    207
+   ],
+   "r": 12.5
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    430,
+    207
+   ],
+   "r": 12.5
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    284
+   ],
+   "r": 31
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    262.5,
+    284.2
+   ],
+   "r": 50,
+   "travel": 15,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    507.2,
+    286.0
+   ],
+   "r": 50,
+   "travel": 15,
+   "click": true
+  },
+  {
+   "id": "FL1",
+   "shape": "pill",
+   "at": [
+    250,
+    160
+   ],
+   "w": 40,
+   "h": 17,
+   "rot": 20,
+   "label": "Front L1",
+   "extra": true
+  },
+  {
+   "id": "FL2",
+   "shape": "pill",
+   "at": [
+    295,
+    189
+   ],
+   "w": 40,
+   "h": 17,
+   "rot": 25,
+   "label": "Front L2",
+   "extra": true
+  },
+  {
+   "id": "FR1",
+   "shape": "pill",
+   "at": [
+    535,
+    160
+   ],
+   "w": 40,
+   "h": 17,
+   "rot": -20,
+   "label": "Front R1",
+   "extra": true
+  },
+  {
+   "id": "FR2",
+   "shape": "pill",
+   "at": [
+    490,
+    189
+   ],
+   "w": 40,
+   "h": 17,
+   "rot": -25,
+   "label": "Front R2",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 114,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 124,
+   "y": 151
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 124,
+   "y": 206
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 88,
+   "y": 180
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 150,
+   "y": 180
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 552,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    176,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    611,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "GameSir",
+ "model": "Tarantula 8K"
+}

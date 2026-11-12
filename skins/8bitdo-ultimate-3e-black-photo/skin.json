@@ -1,0 +1,266 @@
+{
+ "id": "8bitdo-ultimate-3e-black-photo",
+ "name": "8BitDo Ultimate 3E Black",
+ "family": "8bitdo-ultimate-3e",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 661
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#606060",
+  "edge": "#262626",
+  "accent": "#a88ef5",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#a88ef5",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#a88ef5",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#606060",
+   "edge": "#262626",
+   "fill": "#a88ef5",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture"
+  },
+  {
+   "id": "STAR",
+   "label": "Star"
+  },
+  {
+   "id": "SH",
+   "label": "Share"
+  },
+  {
+   "id": "MODE",
+   "label": "Mode"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    603,
+    186
+   ],
+   "r": 27.0
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    549,
+    240
+   ],
+   "r": 27.0
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    656,
+    240
+   ],
+   "r": 27.0
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    603,
+    294
+   ],
+   "r": 27.0
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    294,
+    176
+   ],
+   "r": 17.0,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    488,
+    176
+   ],
+   "r": 17.0,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    174
+   ],
+   "r": 24.0,
+   "label": "Xbox"
+  },
+  {
+   "id": "CAP",
+   "shape": "circle",
+   "at": [
+    342,
+    229
+   ],
+   "r": 17.0,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "STAR",
+   "shape": "circle",
+   "at": [
+    440,
+    229
+   ],
+   "r": 17.0,
+   "label": "Star",
+   "extra": true
+  },
+  {
+   "id": "SH",
+   "shape": "pill",
+   "at": [
+    391,
+    292
+   ],
+   "w": 34.0,
+   "h": 22.0,
+   "label": "Share",
+   "extra": true
+  },
+  {
+   "id": "MODE",
+   "shape": "pill",
+   "at": [
+    391,
+    404
+   ],
+   "w": 34.0,
+   "h": 22.0,
+   "label": "Mode",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    180.5,
+    225.0
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    494.2,
+    339.8
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 96,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 264,
+   "y": 284
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 264,
+   "y": 346
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 221,
+   "y": 327
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 283,
+   "y": 327
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 522,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    177,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    603,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "8BitDo",
+ "model": "Ultimate 3E",
+ "default": true
+}

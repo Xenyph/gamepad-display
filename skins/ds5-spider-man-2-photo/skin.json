@@ -1,0 +1,236 @@
+{
+ "id": "ds5-spider-man-2-photo",
+ "name": "Sony DualSense 5 Marvel's Spider-Man 2",
+ "family": "sony-dualsense-5",
+ "variant": "Marvel's Spider-Man 2",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 633
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#3a3b41",
+  "edge": "#151618",
+  "accent": "#d9363c",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#d9363c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#d9363c",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#3a3b41",
+   "edge": "#151618",
+   "fill": "#d9363c",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TP",
+   "label": "Touchpad click"
+  },
+  {
+   "id": "MIC",
+   "label": "Mute"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    631,
+    207
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    574,
+    263
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    687,
+    263
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    631,
+    320
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    211,
+    178
+   ],
+   "w": 23,
+   "h": 36
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    570,
+    179
+   ],
+   "w": 23,
+   "h": 36
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    361
+   ],
+   "r": 22
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    266.8,
+    369.2
+   ],
+   "r": 45,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    512.5,
+    369.8
+   ],
+   "r": 45,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TP",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    390,
+    206
+   ],
+   "w": 308,
+   "h": 164,
+   "label": "Touchpad click",
+   "extra": true,
+   "path": "M10 0L298 0Q308 0 307 10L287 131Q284 164 249 164L59 164Q24 164 21 131L1 10Q0 0 10 0Z"
+  },
+  {
+   "id": "MIC",
+   "shape": "pill",
+   "at": [
+    390,
+    410
+   ],
+   "w": 40,
+   "h": 12,
+   "label": "Mute",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 89,
+   "y": 112
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 569,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    150,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    630,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 120,
+   "y": 191
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 120,
+   "y": 267
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 79,
+   "y": 233
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 153,
+   "y": 233
+  }
+ ],
+ "brand": "Sony",
+ "model": "DualSense 5"
+}

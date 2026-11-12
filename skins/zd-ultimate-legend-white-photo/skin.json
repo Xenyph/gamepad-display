@@ -1,0 +1,242 @@
+{
+ "id": "zd-ultimate-legend-white-photo",
+ "name": "ZD Gaming Ultimate Legend White (render)",
+ "family": "zd-ultimate-legend",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 656
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#fdffff",
+  "edge": "#737474",
+  "accent": "#2aa6ee",
+  "label": "#3c4048"
+ },
+ "highlight": {
+  "color": "#2aa6ee",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#2aa6ee",
+  "label": "#3c4048",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#fdffff",
+   "edge": "#737474",
+   "fill": "#2aa6ee",
+   "label": "#3c4048",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "P1",
+   "label": "P1 (back)"
+  },
+  {
+   "id": "P2",
+   "label": "P2 (back)"
+  },
+  {
+   "id": "P3",
+   "label": "P3 (back)"
+  },
+  {
+   "id": "P4",
+   "label": "P4 (back)"
+  },
+  {
+   "id": "LM",
+   "label": "LM (top)"
+  },
+  {
+   "id": "RM",
+   "label": "RM (top)"
+  },
+  {
+   "id": "S1",
+   "label": "S1"
+  },
+  {
+   "id": "S2",
+   "label": "S2"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    595,
+    282
+   ],
+   "r": 23
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    644,
+    238
+   ],
+   "r": 23
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    542,
+    233
+   ],
+   "r": 23
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    590,
+    189
+   ],
+   "r": 23
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    317,
+    216
+   ],
+   "r": 17
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    464,
+    217
+   ],
+   "r": 17
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    391,
+    175
+   ],
+   "r": 26
+  },
+  {
+   "id": "Share",
+   "shape": "ellipse",
+   "at": [
+    391,
+    263
+   ],
+   "w": 46,
+   "h": 24
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    183.5,
+    217.2
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    498.8,
+    330.2
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 161,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 244,
+   "y": 270
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 242,
+   "y": 337
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 209,
+   "y": 305
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 278,
+   "y": 301
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 520,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    210,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    569,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "ZD Gaming",
+ "model": "Ultimate Legend"
+}

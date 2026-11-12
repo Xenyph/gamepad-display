@@ -1,0 +1,256 @@
+{
+ "id": "razer-raiju-v3-pro-se-photo",
+ "name": "Razer Raiju V3 Pro Signature Edition",
+ "family": "razer-raiju-v3-pro-se",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 651
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#6e757d",
+  "edge": "#2d2f33",
+  "accent": "#52c43c",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#52c43c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#52c43c",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#6e757d",
+   "edge": "#2d2f33",
+   "fill": "#52c43c",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TP",
+   "label": "Touchpad"
+  },
+  {
+   "id": "PF",
+   "label": "Profile"
+  },
+  {
+   "id": "MIC",
+   "label": "Mute"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    617,
+    210
+   ],
+   "r": 24
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    567,
+    260
+   ],
+   "r": 24
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    663,
+    260
+   ],
+   "r": 24
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    614,
+    302
+   ],
+   "r": 24
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    230,
+    174
+   ],
+   "w": 18,
+   "h": 30,
+   "label": "Create"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    550,
+    174
+   ],
+   "w": 18,
+   "h": 30,
+   "label": "Options"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    325
+   ],
+   "r": 20,
+   "label": "PS"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    274.0,
+    357.0
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    506.0,
+    357.0
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TP",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    390,
+    197
+   ],
+   "w": 280,
+   "h": 126,
+   "path": "M8 0L272 0Q280 0 279 8L253 118Q251 126 243 126L37 126Q29 126 27 118L1 8Q0 0 8 0Z",
+   "label": "Touchpad",
+   "extra": true
+  },
+  {
+   "id": "PF",
+   "shape": "pill",
+   "at": [
+    390,
+    380
+   ],
+   "w": 30,
+   "h": 18,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "MIC",
+   "shape": "pill",
+   "at": [
+    390,
+    420
+   ],
+   "w": 30,
+   "h": 18,
+   "label": "Mute",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 100,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 141,
+   "y": 186
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 141,
+   "y": 250
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 95,
+   "y": 232
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 159,
+   "y": 232
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 547,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    166,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    613,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Razer",
+ "model": "Raiju V3 Pro Signature Edition",
+ "default": true
+}

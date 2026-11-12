@@ -1,0 +1,249 @@
+{
+ "id": "8bitdo-ultimate-2-wireless-wuchang-edition-photo",
+ "name": "8BitDo Ultimate 2 Wireless Wuchang Edition",
+ "family": "8bitdo-ultimate-2-wireless",
+ "variant": "Wuchang Edition",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 667
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#c4b6b6",
+  "edge": "#524c4c",
+  "accent": "#f2a33e",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#f2a33e",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f2a33e",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#c4b6b6",
+   "edge": "#524c4c",
+   "fill": "#f2a33e",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture"
+  },
+  {
+   "id": "STAR",
+   "label": "Star"
+  },
+  {
+   "id": "PRF",
+   "label": "Profile"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    616.4,
+    198.7
+   ],
+   "r": 25.6
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    560.4,
+    252.6
+   ],
+   "r": 25.6
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    671.8,
+    255.8
+   ],
+   "r": 25.6
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    616.8,
+    309.7
+   ],
+   "r": 25.6
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    289.1,
+    189.4
+   ],
+   "r": 13.8,
+   "label": "Minus"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    489.3,
+    189.6
+   ],
+   "r": 13.8,
+   "label": "Plus"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    387.7,
+    185.6
+   ],
+   "r": 19.7,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "circle",
+   "at": [
+    336.6,
+    243.5
+   ],
+   "r": 15.7,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "STAR",
+   "shape": "circle",
+   "at": [
+    442.1,
+    243.6
+   ],
+   "r": 15.7,
+   "label": "Star",
+   "extra": true
+  },
+  {
+   "id": "PRF",
+   "shape": "pill",
+   "at": [
+    391.0,
+    311.4
+   ],
+   "w": 37.4,
+   "h": 19.7,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    156.4,
+    243.4
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    499.4,
+    370.2
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 73,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 249,
+   "y": 302
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 249,
+   "y": 372
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 205,
+   "y": 346
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 275,
+   "y": 346
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 530,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    162,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    617,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "8BitDo",
+ "model": "Ultimate 2 Wireless"
+}

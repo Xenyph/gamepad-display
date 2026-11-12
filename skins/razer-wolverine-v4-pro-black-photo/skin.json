@@ -1,0 +1,235 @@
+{
+ "id": "razer-wolverine-v4-pro-black-photo",
+ "name": "Razer Wolverine V4 Pro Black",
+ "family": "razer-wolverine-v4-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 640
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#646872",
+  "edge": "#282a2e",
+  "accent": "#52c43c",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#52c43c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#52c43c",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#646872",
+   "edge": "#282a2e",
+   "fill": "#52c43c",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "SH",
+   "label": "Share"
+  },
+  {
+   "id": "PF",
+   "label": "Profile"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    606,
+    239
+   ],
+   "r": 24
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    553,
+    292
+   ],
+   "r": 24
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    658,
+    292
+   ],
+   "r": 24
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    606,
+    344
+   ],
+   "r": 24
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    315,
+    242
+   ],
+   "r": 14,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    463,
+    242
+   ],
+   "r": 14,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    180
+   ],
+   "r": 24
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    173.0,
+    291.5
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    503.5,
+    410.5
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "SH",
+   "shape": "pill",
+   "at": [
+    390,
+    362
+   ],
+   "w": 36,
+   "h": 18,
+   "label": "Share",
+   "extra": true
+  },
+  {
+   "id": "PF",
+   "shape": "pill",
+   "at": [
+    390,
+    409
+   ],
+   "w": 36,
+   "h": 18,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 100,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 250,
+   "y": 337
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 250,
+   "y": 404
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 202,
+   "y": 385
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 269,
+   "y": 385
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 532,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    174,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    606,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Razer",
+ "model": "Wolverine V4 Pro",
+ "default": true
+}

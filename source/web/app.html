@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gamepad Display</title>
+<link rel="icon" href="/icon.ico">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" class="logo"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.6 2.6 0 0 1-4.5 1.2L14.6 16H9.4l-2 2.2A2.6 2.6 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7Z"/><circle cx="8" cy="11.5" r="1.6" class="hole"/><circle cx="16" cy="11.5" r="1.6" class="hole"/></svg>
+    <span>Gamepad Display</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="overlay">Overlay</button>
+    <button class="tab" data-tab="skins">Skins</button>
+    <button class="tab" data-tab="buttons">Buttons</button>
+  </nav>
+  <div class="top-right">
+    <div class="status" id="status"><i></i><span>No controller</span></div>
+    <button class="btn" id="copyUrl" title="Copy the overlay link for an OBS Browser Source">
+      <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      <span>Copy OBS link</span>
+    </button>
+    <button class="btn" id="settingsBtn" data-tab="settings" title="Settings, themes and accent color">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      <span>Settings</span><span class="dot"></span>
+    </button>
+    <button class="icon-btn" id="quitBtn" title="Quit Gamepad Display (stops the OBS overlay)">
+      <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+    </button>
+  </div>
+</header>
+
+<aside class="side">
+  <div class="side-head">
+    <div class="side-title">Controllers</div>
+    <input type="search" id="search" placeholder="Search" spellcheck="false">
+  </div>
+  <div class="list" id="list"></div>
+  <div class="side-foot ver-foot"><button class="ver-btn" id="whatsNewBtn" title="See what changed in each version"><span id="verSide">v0.1</span><span class="ver-sep">·</span>What's new<span class="ver-dot" id="verDot" hidden></span></button></div>
+</aside>
+
+<main class="main">
+  <!-- OVERLAY -->
+  <section class="view active" data-view="overlay">
+    <div class="stage-wrap">
+      <div class="stage-head">
+        <div>
+          <div class="h1" id="ctrlName">Controller</div>
+          <div class="sub" id="ctrlNote"></div>
+        </div>
+        <div class="seg" id="bgSeg" title="Preview background">
+          <button data-bg="checker" class="on">Transparent</button>
+          <button data-bg="dark">Dark</button>
+          <button data-bg="light">Light</button>
+        </div>
+      </div>
+      <div class="stage checker" id="stage"><div id="preview" class="preview"></div></div>
+      <div class="hint">This is exactly what OBS shows. The background stays transparent in OBS.</div>
+    </div>
+  </section>
+
+  <!-- SKINS -->
+  <section class="view" data-view="skins">
+    <div class="page wide">
+      <div class="h1" id="skinsTitle">Skins</div>
+      <p class="sub wide">Pick the version of this controller you use. Every skin for a controller shares the same button setup.</p>
+      <div class="skin-grid" id="skinGrid"></div>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="view" data-view="buttons">
+    <div class="page">
+      <div class="h1">Extra buttons</div>
+      <p class="sub wide">Paddles and extra buttons usually repeat a standard button you choose in the controller's own software. Tell the app which one, or press <b>Detect</b> and then the extra button.</p>
+      <div class="extras" id="extras"></div>
+      <div class="h2">Input test</div>
+      <div class="chips" id="chips"></div>
+      <div class="axes" id="axes"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" data-view="settings">
+    <div class="page settings">
+      <div class="h1">Settings</div>
+      <div class="set-grid">
+        <div class="set-col">
+          <div class="card">
+            <div class="h2">Themes</div>
+            <div class="themes" id="themes"></div>
+            <div class="h3">Accent color</div>
+            <div class="swatches" id="swatches"></div>
+            <label class="custom-color"><span>Custom color</span><input type="color" id="accentCustom"></label>
+          </div>
+          <div class="card">
+            <div class="h2">Overlay look</div>
+            <p class="sub mb">Applies to every controller and skin.</p>
+            <div class="toggles first">
+              <label class="switch"><input type="checkbox" data-o="skinColors"><span></span>Use the skin's own colors</label>
+            </div>
+            <div class="field hlfield">
+              <label>Highlight color</label>
+              <div class="row">
+                <label class="check"><input type="checkbox" id="hlAccent"> Use accent</label>
+                <input type="color" id="hlColor">
+              </div>
+            </div>
+            <div class="toggles">
+              <label class="switch"><input type="checkbox" data-o="glow"><span></span>Glow on press</label>
+              <label class="switch"><input type="checkbox" data-o="showTriggers"><span></span>Show triggers</label>
+            </div>
+            <button class="btn ghost" id="resetLook">Reset overlay look</button>
+          </div>
+        </div>
+        <div class="set-col">
+          <div class="card">
+            <div class="h2">Controller</div>
+            <div class="field"><label>Controller slot</label></div>
+            <div class="seg big" id="playerSeg">
+              <button data-p="0">Auto</button><button data-p="1">1</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4">4</button>
+            </div>
+            <div class="field mt"><label>Stick deadzone <b id="dzVal"></b></label><input type="range" min="0" max="30" step="1" id="deadzone"></div>
+          </div>
+          <div class="card">
+            <div class="h2">Add to OBS</div>
+            <ol class="steps">
+              <li>In OBS, add a <b>Browser</b> source.</li>
+              <li>Paste this link as the URL:<br><code id="obsUrl">http://127.0.0.1:7531/overlay</code> <button class="btn sm" id="copyUrl2">Copy</button></li>
+              <li>Set the size to <b>800 × 640</b> (any size works).</li>
+              <li>Leave the custom CSS empty. The background is already transparent.</li>
+            </ol>
+            <p class="sub">Changes show up in OBS right away. Closing this window keeps the overlay running from the tray icon.</p>
+          </div>
+          <div class="card">
+            <div class="h2">Skins</div>
+            <p class="sub mb">Each folder in <code>skins</code> next to the app is a skin. Skins stay on this PC.</p>
+            <div class="row wrap"><button class="btn" id="openSkins">Open skins folder</button><button class="btn ghost" id="reload">Reload skins</button><span class="sub" id="skinCount"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card maker">
+        <div class="maker-head">
+          <div class="maker-badge">K</div>
+          <div>
+            <div class="h2">Made by Keystar</div>
+            <p class="sub">Thanks for using Gamepad Display! Come share your feedback on my socials!</p>
+          </div>
+        </div>
+        <div class="socials">
+          <div class="soc soc-twitch"><svg viewBox="0 0 24 24" class="si"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg><span class="sn">Twitch</span><span class="sep">:</span><a href="https://twitch.tv/keystar_" data-social="twitch">twitch.tv/keystar_</a></div>
+          <div class="soc soc-youtube"><svg viewBox="0 0 24 24" class="si"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="sn">YouTube</span><span class="sep">:</span><a href="https://youtube.com/@Keystar_YT" data-social="youtube">youtube.com/@Keystar_YT</a></div>
+          <div class="soc soc-tiktok"><svg viewBox="0 0 24 24" class="si"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="sn">TikTok</span><span class="sep">:</span><a href="https://tiktok.com/@keystar_twitch" data-social="tiktok">tiktok.com/@keystar_twitch</a></div>
+          <div class="soc soc-instagram"><svg viewBox="0 0 24 24" class="si"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="sn">Instagram</span><span class="sep">:</span><a href="https://instagram.com/keystar_twitch" data-social="instagram">instagram.com/keystar_twitch</a></div>
+          <div class="soc soc-x"><svg viewBox="0 0 24 24" class="si"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span class="sn">X (Twitter)</span><span class="sep">:</span><a href="https://x.com/LPLC_Keystar" data-social="x">x.com/LPLC_Keystar</a></div>
+          <div class="soc soc-discord"><svg viewBox="0 0 24 24" class="si"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span class="sn">Discord</span><span class="sep">:</span><a href="https://discord.gg/JvHxukTC6A" data-social="discord">discord.gg/JvHxukTC6A</a></div>
+        </div>
+      </div>
+      <div class="about">Gamepad Display <span id="ver"></span> · Runs locally on 127.0.0.1:7531</div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-back" id="wnModal" hidden>
+  <div class="pop modal" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
+    <div class="modal-head">
+      <div><div class="pop-title" id="wnKicker">What's new</div><div class="h2" id="wnTitle">What's new</div></div>
+      <button class="icon-btn" id="wnClose" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body" id="wnBody"></div>
+    <div class="modal-foot"><button class="btn ghost" id="wnAll">See all versions</button><button class="btn primary" id="wnOk">Got it</button></div>
+  </div>
+</div>
+<div class="credit">Made by Keystar</div>
+<script src="/gamepad.js"></script>
+<script src="/changelog.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

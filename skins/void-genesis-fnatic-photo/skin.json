@@ -1,0 +1,306 @@
+{
+ "id": "void-genesis-fnatic-photo",
+ "name": "Void Genesis Fnatic (render)",
+ "family": "void-genesis",
+ "variant": "Fnatic",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 624
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#343336",
+  "edge": "#131213",
+  "accent": "#ff6a1f",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#ff6a1f",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#ff6a1f",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#343336",
+   "edge": "#131213",
+   "fill": "#ff6a1f",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "Z",
+   "label": "Z"
+  },
+  {
+   "id": "C",
+   "label": "C"
+  },
+  {
+   "id": "F1",
+   "label": "F1"
+  },
+  {
+   "id": "F2",
+   "label": "F2"
+  },
+  {
+   "id": "F3",
+   "label": "F3"
+  },
+  {
+   "id": "F4",
+   "label": "F4"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    629,
+    306
+   ],
+   "r": 24.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    684.5,
+    251
+   ],
+   "r": 24.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    575,
+    250
+   ],
+   "r": 24.5
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    628,
+    196.5
+   ],
+   "r": 24.5
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    258,
+    204.5
+   ],
+   "w": 58,
+   "h": 27,
+   "rot": 46
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    523,
+    204.5
+   ],
+   "w": 58,
+   "h": 27,
+   "rot": -46
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390.5,
+    304
+   ],
+   "r": 24.5
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    391,
+    360
+   ],
+   "w": 56,
+   "h": 26
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    268.5,
+    349.0
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    514.2,
+    348.8
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "Z",
+   "shape": "circle",
+   "at": [
+    707.5,
+    329
+   ],
+   "r": 22.5,
+   "label": "Z",
+   "extra": true
+  },
+  {
+   "id": "C",
+   "shape": "circle",
+   "at": [
+    651,
+    377
+   ],
+   "r": 22.5,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "F1",
+   "shape": "pill",
+   "at": [
+    296.5,
+    452.5
+   ],
+   "w": 45,
+   "h": 14,
+   "label": "F1",
+   "extra": true
+  },
+  {
+   "id": "F2",
+   "shape": "pill",
+   "at": [
+    359,
+    452.5
+   ],
+   "w": 45,
+   "h": 14,
+   "label": "F2",
+   "extra": true
+  },
+  {
+   "id": "F3",
+   "shape": "pill",
+   "at": [
+    422.5,
+    452.5
+   ],
+   "w": 45,
+   "h": 14,
+   "label": "F3",
+   "extra": true
+  },
+  {
+   "id": "F4",
+   "shape": "pill",
+   "at": [
+    485,
+    452.5
+   ],
+   "w": 45,
+   "h": 14,
+   "label": "F4",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 86,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 123,
+   "y": 178
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 123,
+   "y": 249
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 80,
+   "y": 220
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 148,
+   "y": 220
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 534,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    166,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    617,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ]
+}

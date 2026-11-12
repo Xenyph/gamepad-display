@@ -1,0 +1,270 @@
+{
+ "id": "dse-30th-anniversary-photo",
+ "name": "Sony DualSense Edge 30th Anniversary",
+ "family": "sony-dualsense-edge",
+ "variant": "30th Anniversary",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 634
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#c2c8d5",
+  "edge": "#515459",
+  "accent": "#4f6fd8",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#4f6fd8",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4f6fd8",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#c2c8d5",
+   "edge": "#515459",
+   "fill": "#4f6fd8",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "BL",
+   "label": "Back left"
+  },
+  {
+   "id": "BR",
+   "label": "Back right"
+  },
+  {
+   "id": "TP",
+   "label": "Touchpad click"
+  },
+  {
+   "id": "MIC",
+   "label": "Mute"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    628,
+    207
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    573,
+    263
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    687,
+    263
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    628,
+    320
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    210,
+    179
+   ],
+   "w": 20,
+   "h": 34
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    571,
+    182
+   ],
+   "w": 20,
+   "h": 34
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    367
+   ],
+   "r": 22
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    268.8,
+    367.0
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    512.0,
+    369.0
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TP",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    391.5,
+    214
+   ],
+   "w": 303,
+   "h": 148,
+   "label": "Touchpad click",
+   "extra": true,
+   "path": "M12 0L291 0Q303 0 302 12L285 118Q280 148 245 148L58 148Q23 148 18 118L1 12Q0 0 12 0Z"
+  },
+  {
+   "id": "MIC",
+   "shape": "pill",
+   "at": [
+    390,
+    414
+   ],
+   "w": 40,
+   "h": 12,
+   "label": "Mute",
+   "extra": true
+  },
+  {
+   "id": "BL",
+   "shape": "rect",
+   "at": [
+    266,
+    463
+   ],
+   "w": 62,
+   "h": 32,
+   "radius": 8,
+   "label": "Back left",
+   "extra": true
+  },
+  {
+   "id": "BR",
+   "shape": "rect",
+   "at": [
+    514,
+    463
+   ],
+   "w": 62,
+   "h": 32,
+   "radius": 8,
+   "label": "Back right",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 89,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 123,
+   "y": 197
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 121,
+   "y": 268
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 82,
+   "y": 237
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 153,
+   "y": 238
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 567,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    150,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    628,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Sony",
+ "model": "DualSense Edge"
+}

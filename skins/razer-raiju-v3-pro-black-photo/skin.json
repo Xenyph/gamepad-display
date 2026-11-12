@@ -1,0 +1,256 @@
+{
+ "id": "razer-raiju-v3-pro-black-photo",
+ "name": "Razer Raiju V3 Pro",
+ "family": "razer-raiju-v3-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 639
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#51565d",
+  "edge": "#202224",
+  "accent": "#52c43c",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#52c43c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#52c43c",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#51565d",
+   "edge": "#202224",
+   "fill": "#52c43c",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TP",
+   "label": "Touchpad"
+  },
+  {
+   "id": "PF",
+   "label": "Profile"
+  },
+  {
+   "id": "MIC",
+   "label": "Mute"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    617,
+    215
+   ],
+   "r": 24
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    567,
+    264
+   ],
+   "r": 24
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    667,
+    266
+   ],
+   "r": 24
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    617,
+    315
+   ],
+   "r": 24
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    229,
+    182
+   ],
+   "w": 18,
+   "h": 30,
+   "label": "Create"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    552,
+    182
+   ],
+   "w": 18,
+   "h": 30,
+   "label": "Options"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    337
+   ],
+   "r": 20,
+   "label": "PS"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    274.8,
+    373.0
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    504.0,
+    373.0
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TP",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    390,
+    202
+   ],
+   "w": 280,
+   "h": 130,
+   "path": "M8 0L272 0Q280 0 279 8L253 122Q251 130 243 130L37 130Q29 130 27 122L1 8Q0 0 8 0Z",
+   "label": "Touchpad",
+   "extra": true
+  },
+  {
+   "id": "PF",
+   "shape": "pill",
+   "at": [
+    390,
+    389
+   ],
+   "w": 30,
+   "h": 18,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "MIC",
+   "shape": "pill",
+   "at": [
+    390,
+    430
+   ],
+   "w": 30,
+   "h": 18,
+   "label": "Mute",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 96,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 140,
+   "y": 197
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 140,
+   "y": 261
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 94,
+   "y": 243
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 158,
+   "y": 243
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 549,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    163,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    616,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Razer",
+ "model": "Raiju V3 Pro",
+ "default": true
+}

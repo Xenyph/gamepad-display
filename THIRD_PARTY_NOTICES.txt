@@ -1,0 +1,87 @@
+THIRD-PARTY NOTICES
+Gamepad Display
+
+Gamepad Display includes the third-party components listed below. Each one
+stays under its own license, which is reproduced or referenced here.
+
+===============================================================================
+1. Go standard library and runtime
+===============================================================================
+GamepadDisplay.exe is built with Go, so it contains parts of the Go standard
+library and runtime. https://go.dev
+
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+===============================================================================
+2. Marcellus font
+===============================================================================
+Embedded in GamepadDisplay.exe as source/web/fonts/marcellus.woff2.
+
+Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI),
+with Reserved Font Name "Marcellus".
+
+Licensed under the SIL Open Font License, Version 1.1. The full license
+text is in source/web/fonts/OFL-marcellus.txt and at
+https://openfontlicense.org
+
+===============================================================================
+3. Rajdhani font
+===============================================================================
+Embedded in GamepadDisplay.exe as source/web/fonts/rajdhani-500/600/700.woff2.
+
+Copyright 2014 Indian Type Foundry.
+
+Licensed under the SIL Open Font License, Version 1.1. The full license
+text is in source/web/fonts/OFL-rajdhani.txt and at
+https://openfontlicense.org
+
+===============================================================================
+4. Cinzel font
+===============================================================================
+Embedded in GamepadDisplay.exe as source/web/fonts/cinzel-600.woff2 and
+cinzel-700.woff2.
+
+Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel).
+
+Licensed under the SIL Open Font License, Version 1.1. The full license
+text is in source/web/fonts/OFL-cinzel.txt and at
+https://openfontlicense.org
+
+===============================================================================
+Not included
+===============================================================================
+- Microsoft XInput is a part of Windows. The app loads it from the system
+  at runtime and does not redistribute it.
+- Microsoft Edge / Google Chrome are used, if installed, to show the app
+  window. They are not included.
+- Fonts installed on the user's PC (for example Friz Quadrata,
+  Blender Pro or Trajan Pro) may be used
+  if present. They are not included.
+- Controller photos and renders in the user's skins folder are not part of
+  this project and are not distributed with it.

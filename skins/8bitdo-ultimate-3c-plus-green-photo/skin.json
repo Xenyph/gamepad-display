@@ -1,0 +1,249 @@
+{
+ "id": "8bitdo-ultimate-3c-plus-green-photo",
+ "name": "8BitDo Ultimate 3C+ Green",
+ "family": "8bitdo-ultimate-3c-plus",
+ "variant": "Green",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 650
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#ecf4d9",
+  "edge": "#64675b",
+  "accent": "#f3edcf",
+  "label": "#4a4a52"
+ },
+ "highlight": {
+  "color": "#f3edcf",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f3edcf",
+  "label": "#4a4a52",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#ecf4d9",
+   "edge": "#64675b",
+   "fill": "#f3edcf",
+   "label": "#4a4a52",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture"
+  },
+  {
+   "id": "STAR",
+   "label": "Star"
+  },
+  {
+   "id": "PRF",
+   "label": "Profile"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    599.8,
+    206.1
+   ],
+   "r": 26.1
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    546.7,
+    259.3
+   ],
+   "r": 26.1
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    652.9,
+    261.3
+   ],
+   "r": 26.1
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    599.8,
+    315.5
+   ],
+   "r": 26.1
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    291.2,
+    197.1
+   ],
+   "r": 16.0,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    488.6,
+    197.1
+   ],
+   "r": 16.0,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390.4,
+    196.1
+   ],
+   "r": 22.1,
+   "label": "Xbox"
+  },
+  {
+   "id": "CAP",
+   "shape": "circle",
+   "at": [
+    340.3,
+    252.3
+   ],
+   "r": 16.0,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "STAR",
+   "shape": "circle",
+   "at": [
+    440.5,
+    252.3
+   ],
+   "r": 16.0,
+   "label": "Star",
+   "extra": true
+  },
+  {
+   "id": "PRF",
+   "shape": "pill",
+   "at": [
+    389.4,
+    317.6
+   ],
+   "w": 34.1,
+   "h": 20.1,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    178.2,
+    263.1
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    491.8,
+    380.6
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 87,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 252,
+   "y": 305
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 252,
+   "y": 373
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 211,
+   "y": 345
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 280,
+   "y": 345
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 526,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    170,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    609,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "8BitDo",
+ "model": "Ultimate 3C+"
+}

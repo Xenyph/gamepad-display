@@ -1,0 +1,243 @@
+{
+ "id": "scuf-photo",
+ "name": "SCUF Valor Pro (photo)",
+ "family": "scuf-valor-pro",
+ "variant": "Grey",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 514,
+  "h": 461
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 79
+ },
+ "theme": {
+  "body": "#646464",
+  "edge": "#282828",
+  "accent": "#f08a24",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#f08a24",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f08a24",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#646464",
+   "edge": "#282828",
+   "fill": "#f08a24",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "BL",
+   "label": "Bottom left"
+  },
+  {
+   "id": "BR",
+   "label": "Bottom right"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    388,
+    212
+   ],
+   "r": 17.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    422,
+    179
+   ],
+   "r": 17.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    355,
+    178
+   ],
+   "r": 17.5
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    388,
+    146
+   ],
+   "r": 17.5
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    204,
+    143
+   ],
+   "w": 28,
+   "h": 18
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    309,
+    142
+   ],
+   "w": 28,
+   "h": 18
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    258,
+    143
+   ],
+   "r": 21
+  },
+  {
+   "id": "Share",
+   "shape": "circle",
+   "at": [
+    256,
+    210
+   ],
+   "r": 14
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    122.5,
+    170.0
+   ],
+   "r": 30,
+   "travel": 10,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    327.2,
+    238.2
+   ],
+   "r": 30,
+   "travel": 10,
+   "click": true
+  },
+  {
+   "id": "BL",
+   "shape": "rect",
+   "at": [
+    212,
+    336
+   ],
+   "w": 29,
+   "h": 18,
+   "radius": 3,
+   "label": "Bottom left",
+   "extra": true
+  },
+  {
+   "id": "BR",
+   "shape": "rect",
+   "at": [
+    302,
+    336
+   ],
+   "w": 29,
+   "h": 18,
+   "radius": 3,
+   "label": "Bottom right",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 78,
+   "y": 79
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 161,
+   "y": 207
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 161,
+   "y": 247
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 140,
+   "y": 227
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 181,
+   "y": 227
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 309,
+   "y": 79
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    142,
+    36
+   ],
+   "w": 72,
+   "h": 65,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    372,
+    36
+   ],
+   "w": 72,
+   "h": 65,
+   "label": "RT",
+   "mirror": true
+  }
+ ]
+}

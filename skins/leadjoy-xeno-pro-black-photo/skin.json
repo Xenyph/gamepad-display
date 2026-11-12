@@ -1,0 +1,236 @@
+{
+ "id": "leadjoy-xeno-pro-black-photo",
+ "name": "LeadJoy Xeno Pro Black",
+ "family": "leadjoy-xeno-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 674
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#616467",
+  "edge": "#272829",
+  "accent": "#9475f0",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#9475f0",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#9475f0",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#616467",
+   "edge": "#272829",
+   "fill": "#9475f0",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "SH",
+   "label": "Capture"
+  },
+  {
+   "id": "CB",
+   "label": "C"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    601,
+    216
+   ],
+   "r": 27
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    549,
+    265
+   ],
+   "r": 27
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    654,
+    268
+   ],
+   "r": 27
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    602,
+    319
+   ],
+   "r": 27
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    333,
+    216
+   ],
+   "w": 52,
+   "h": 14,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    447,
+    216
+   ],
+   "w": 52,
+   "h": 14,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    272
+   ],
+   "r": 22
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    174.5,
+    257.5
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    495.8,
+    375.2
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "SH",
+   "shape": "pill",
+   "at": [
+    390,
+    216
+   ],
+   "w": 52,
+   "h": 14,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "CB",
+   "shape": "circle",
+   "at": [
+    390,
+    405
+   ],
+   "r": 10,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 104,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 248,
+   "y": 310
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 248,
+   "y": 384
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 200,
+   "y": 355
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 277,
+   "y": 355
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 499,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    192,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    588,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "LeadJoy",
+ "model": "Xeno Pro",
+ "default": true
+}

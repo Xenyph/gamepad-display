@@ -1,0 +1,218 @@
+{
+ "id": "xbox-series-robot-white-photo",
+ "name": "Xbox Series Robot White",
+ "family": "microsoft-xbox-series",
+ "variant": "Robot White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 657
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#f6f6ff",
+  "edge": "#848489",
+  "accent": "#4fa82c",
+  "label": "#4a4a50"
+ },
+ "highlight": {
+  "color": "#4fa82c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4fa82c",
+  "label": "#4a4a50",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#f6f6ff",
+   "edge": "#848489",
+   "fill": "#4fa82c",
+   "label": "#4a4a50",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "SH",
+   "label": "Share"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    590,
+    212
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    537,
+    264
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    643,
+    267
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    590,
+    317
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    333,
+    262
+   ],
+   "r": 16,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    447,
+    262
+   ],
+   "r": 16,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    184
+   ],
+   "r": 29
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    190.5,
+    259.8
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    492.8,
+    381.0
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "SH",
+   "shape": "pill",
+   "at": [
+    390,
+    304
+   ],
+   "w": 42,
+   "h": 22,
+   "label": "Share",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 113,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 260,
+   "y": 323
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 260,
+   "y": 386
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 222,
+   "y": 363
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 283,
+   "y": 363
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 509,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    192,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    588,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Microsoft",
+ "model": "Xbox Series"
+}

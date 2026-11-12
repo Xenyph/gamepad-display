@@ -1,0 +1,273 @@
+{
+ "id": "steam-controller-black-photo",
+ "name": "Valve Steam Controller (render)",
+ "family": "valve-steam-controller",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 680
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#464646",
+  "edge": "#1a1a1a",
+  "accent": "#6cb6ff",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#6cb6ff",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#6cb6ff",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#464646",
+   "edge": "#1a1a1a",
+   "fill": "#6cb6ff",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TPL",
+   "label": "Left trackpad click"
+  },
+  {
+   "id": "TPR",
+   "label": "Right trackpad click"
+  },
+  {
+   "id": "QAM",
+   "label": "... (Quick access)"
+  },
+  {
+   "id": "L4",
+   "label": "L4 (back)"
+  },
+  {
+   "id": "L5",
+   "label": "L5 (back)"
+  },
+  {
+   "id": "R4",
+   "label": "R4 (back)"
+  },
+  {
+   "id": "R5",
+   "label": "R5 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    631,
+    174
+   ],
+   "r": 23
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    585,
+    215
+   ],
+   "r": 23
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    677,
+    215
+   ],
+   "r": 23
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    631,
+    257
+   ],
+   "r": 23
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    250,
+    162
+   ],
+   "w": 50,
+   "h": 18
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    529,
+    162
+   ],
+   "w": 50,
+   "h": 18
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    211
+   ],
+   "r": 27
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    273.8,
+    254.2
+   ],
+   "r": 40,
+   "travel": 13,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    504.2,
+    252.2
+   ],
+   "r": 40,
+   "travel": 13,
+   "click": true
+  },
+  {
+   "id": "TPL",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    236,
+    423
+   ],
+   "w": 166,
+   "h": 156,
+   "rot": 8.5,
+   "radius": 16,
+   "label": "Left trackpad click",
+   "extra": true
+  },
+  {
+   "id": "TPR",
+   "shape": "trackpad",
+   "pad": 1,
+   "at": [
+    544,
+    423
+   ],
+   "w": 166,
+   "h": 156,
+   "rot": -8.5,
+   "radius": 16,
+   "label": "Right trackpad click",
+   "extra": true
+  },
+  {
+   "id": "QAM",
+   "shape": "pill",
+   "at": [
+    389,
+    419
+   ],
+   "w": 66,
+   "h": 28,
+   "label": "... (Quick access)",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 101,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 116,
+   "y": 151
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 116,
+   "y": 210
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 79,
+   "y": 187
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 139,
+   "y": 187
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 561,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    160,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    620,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Valve",
+ "model": "Steam Controller",
+ "default": true
+}

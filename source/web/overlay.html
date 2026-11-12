@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gamepad Display overlay</title>
+<style>
+  html,body{margin:0;height:100%;background:transparent;overflow:hidden}
+  #pad{position:absolute;inset:4%}
+</style>
+</head>
+<body>
+<div id="pad"></div>
+<script src="/gamepad.js"></script>
+<script>
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const el = document.getElementById('pad');
+  let defs = await GD.loadControllers();
+  let cfg = null, update = () => {}, last = null, sig = '';
+
+  async function render(raw) {
+    cfg = GD.mergeConfig(raw);
+    const id = q.get('controller') || cfg.controller;
+    let def = defs.find((d) => d.id === id && d.skins.length);
+    if (!def) { defs = await GD.loadControllers(); def = defs.find((d) => d.id === id && d.skins.length) || defs.find((d) => d.skins.length) || defs[0]; }
+    const sk = GD.pickSkin(def, cfg);
+    const s = JSON.stringify([def.id, sk && sk.folder, cfg.overlay, cfg.accent, cfg.extras[def.id], cfg.deadzone]);
+    if (s === sig) return;
+    sig = s;
+    update = GD.mount(el, def, cfg);
+    update(last);
+  }
+  GD.connect({
+    config: render,
+    state: (s) => { last = s; update(s); },
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+{
+ "id": "leadjoy-saber-pro-white-photo",
+ "name": "LeadJoy Saber Pro White",
+ "family": "leadjoy-saber-pro",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 629
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#fefffe",
+  "edge": "#7c7d7c",
+  "accent": "#7d5ce6",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#7d5ce6",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#7d5ce6",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#fefffe",
+   "edge": "#7c7d7c",
+   "fill": "#7d5ce6",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "SH",
+   "label": "Capture"
+  },
+  {
+   "id": "CB",
+   "label": "C"
+  },
+  {
+   "id": "FN",
+   "label": "FN"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    602,
+    177
+   ],
+   "r": 24
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    553,
+    219
+   ],
+   "r": 24
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    650,
+    220
+   ],
+   "r": 24
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    603,
+    262
+   ],
+   "r": 24
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    308,
+    169
+   ],
+   "r": 12,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    472,
+    169
+   ],
+   "r": 12,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    169
+   ],
+   "r": 17
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    277.5,
+    294.2
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    498.5,
+    295.2
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "SH",
+   "shape": "circle",
+   "at": [
+    343,
+    204
+   ],
+   "r": 11,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "CB",
+   "shape": "circle",
+   "at": [
+    437,
+    204
+   ],
+   "r": 11,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "FN",
+   "shape": "rect",
+   "at": [
+    390,
+    344
+   ],
+   "w": 20,
+   "h": 20,
+   "radius": 4,
+   "label": "FN",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 131,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 149,
+   "y": 158
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 149,
+   "y": 217
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 108,
+   "y": 193
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 173,
+   "y": 193
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 518,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    196,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    584,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "LeadJoy",
+ "model": "Saber Pro"
+}

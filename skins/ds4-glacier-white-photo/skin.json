@@ -1,0 +1,220 @@
+{
+ "id": "ds4-glacier-white-photo",
+ "name": "Sony DualShock 4 Glacier White",
+ "family": "sony-dualshock-4",
+ "variant": "Glacier White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 604
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#fbfdff",
+  "edge": "#757576",
+  "accent": "#3d8bff",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#3d8bff",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#3d8bff",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#fbfdff",
+   "edge": "#757576",
+   "fill": "#3d8bff",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TP",
+   "label": "Touchpad click"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    632,
+    203
+   ],
+   "r": 27
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    575,
+    260
+   ],
+   "r": 27
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    689,
+    260
+   ],
+   "r": 27
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    632,
+    318
+   ],
+   "r": 27
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    230,
+    184
+   ],
+   "w": 26,
+   "h": 44
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    548,
+    184
+   ],
+   "w": 26,
+   "h": 44
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    369
+   ],
+   "r": 22
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    264.8,
+    366.5
+   ],
+   "r": 47,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    514.5,
+    369.8
+   ],
+   "r": 47,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TP",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    390,
+    208
+   ],
+   "w": 260,
+   "h": 138,
+   "radius": 14,
+   "label": "Touchpad click",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 89,
+   "y": 112
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 561,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    154,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    626,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 118,
+   "y": 189
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 117,
+   "y": 262
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 77,
+   "y": 230
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 149,
+   "y": 229
+  }
+ ],
+ "brand": "Sony",
+ "model": "DualShock 4"
+}

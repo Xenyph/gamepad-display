@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Photo skin renderer (reference)</title>
+<style>
+ html,body{margin:0;background:transparent}
+ #stage{position:relative}
+ #stage img.layer{position:absolute;left:0;top:0;pointer-events:none}
+ .ov{position:absolute;opacity:0;transition:opacity 60ms}
+ .ov.on{opacity:1}
+ .hl{position:absolute;opacity:0;transition:opacity 60ms;box-sizing:border-box}
+ .hl.on{opacity:var(--op)}
+ .trig{position:absolute;overflow:visible}
+</style></head>
+<body><div id="stage"></div>
+<script>
+/* Reference renderer for type:"image" skins.
+   state = {buttons:{A:true,...}, LT:0..1, RT:0..1, LS:{x,y}, RS:{x,y}} */
+
+// Universal trigger: one original shape for every skin, colours come from skin.trigger
+function triggerSVG(t, inp){
+  const id = inp.id;
+  return `
+<svg class="trig" width="${inp.w}" height="${inp.h}" viewBox="0 0 100 90"
+     style="left:${inp.at[0]-inp.w/2}px;top:${inp.at[1]-inp.h/2}px">
+ <defs>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="${t.body}"/><stop offset="1" stop-color="${t.edge}"/></linearGradient>
+  <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".18" stop-color="${t.fill}"/>
+   <stop offset="1" stop-color="${t.fill}" stop-opacity=".85"/></linearGradient>
+  <clipPath id="${id}c"><path d="M12 86 C7 62 5 34 16 15 C26 5 46 2 64 3 C83 5 95 14 95 28 C96 47 92 68 89 86 Q51 90 12 86Z"/></clipPath>
+  <filter id="${id}g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+ </defs>
+ <g class="press" ${inp.mirror?'transform="translate(100 0) scale(-1 1)"':''}>
+  <g class="move">
+   <path class="glow" d="M12 86 C7 62 5 34 16 15 C26 5 46 2 64 3 C83 5 95 14 95 28 C96 47 92 68 89 86 Q51 90 12 86Z"
+         fill="${t.fill}" filter="url(#${id}g)" opacity="0"/>
+   <path d="M12 86 C7 62 5 34 16 15 C26 5 46 2 64 3 C83 5 95 14 95 28 C96 47 92 68 89 86 Q51 90 12 86Z"
+         fill="url(#${id}b)" stroke="${t.edge}" stroke-width="2.5"/>
+   <g clip-path="url(#${id}c)"><rect class="fill" x="0" y="90" width="100" height="0" fill="url(#${id}f)"/></g>
+   <path d="M12 44 C12 28 19 15 31 9 C44 5 60 5 73 6" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.4" stroke-linecap="round"/>
+   <g stroke="#000" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"><path d="M20 64 Q52 61 84 64"/><path d="M20 72 Q52 69 84 72"/><path d="M21 80 Q52 77 84 80"/></g>
+   <g clip-path="url(#${id}c)"><path d="M6 87 L96 87" stroke="${t.fill}" stroke-width="3" opacity=".9"/></g>
+  </g>
+ </g>
+ <text x="50" y="46" text-anchor="middle" font-family="Segoe UI,Arial" font-size="17" font-weight="700"
+       fill="${t.label}" fill-opacity=".85">${inp.label||id}</text>
+</svg>`;
+}
+
+function imageTrigger(t, inp, base){
+  const src = base + (inp.mirror ? t.src_r : t.src_l);
+  const w = document.createElement('div');
+  w.className='trig itrig';
+  Object.assign(w.style,{position:'absolute',left:(inp.at[0]-inp.w/2)+'px',top:(inp.at[1]-inp.h/2)+'px',width:inp.w+'px',height:inp.h+'px'});
+  const mask = `url(${src}) center/100% 100% no-repeat`;
+  w.innerHTML = `
+   <div class="move" style="position:absolute;inset:0">
+    <div class="glow" style="position:absolute;inset:0;background:${t.fill};-webkit-mask:${mask};mask:${mask};filter:blur(6px);opacity:0"></div>
+    <img src="${src}" style="position:absolute;inset:0;width:100%;height:100%">
+    <div class="fill" style="position:absolute;inset:0;background:linear-gradient(to bottom, #ffffffaa, ${t.fill} 12%, ${t.fill});mix-blend-mode:normal;opacity:.68;-webkit-mask:${mask};mask:${mask};clip-path:inset(100% 0 0 0)"></div>
+   </div>
+   <div style="position:absolute;left:0;right:0;top:44%;text-align:center;font:700 ${Math.max(9,inp.w*.17)}px 'Segoe UI',Arial;color:${t.label};opacity:.85;text-shadow:0 1px 2px #000">${inp.label||inp.id}</div>`;
+  return w;
+}
+
+function setTrigger(el, v, travel){
+  if (el.classList.contains('itrig')){
+    v=Math.max(0,Math.min(1,v||0));
+    el.querySelector('.fill').style.clipPath=`inset(${(1-v)*100}% 0 0 0)`;
+    el.querySelector('.move').style.transform=`translateY(${travel*v}px)`;
+    el.querySelector('.glow').style.opacity = v>0.97 ? .9 : v*.35;
+    return;
+  }
+  v=Math.max(0,Math.min(1,v||0));
+  el.querySelector('.fill').setAttribute('y', 90-90*v);
+  el.querySelector('.fill').setAttribute('height', 90*v);
+  el.querySelector('.move').setAttribute('transform', `translate(0 ${travel*v*90/el.getBoundingClientRect().height})`);
+  el.querySelector('.glow').setAttribute('opacity', v>0.97 ? .9 : v*.35);
+}
+
+async function mount(skinUrl){
+  const base = skinUrl.replace(/skin\.json$/,'');
+  const skin = await (await fetch(skinUrl)).json();
+  const st=document.getElementById('stage');
+  st.style.width=skin.canvas.w+'px'; st.style.height=skin.canvas.h+'px';
+  st.innerHTML=`<img class="layer" src="${base+skin.image.src}" style="top:${skin.image.y}px;left:${skin.image.x}px">`;
+  const hl=skin.highlight, els={};
+  for(const i of skin.inputs){
+    let el;
+    if(i.shape==='overlay'){ el=document.createElement('img'); el.className='ov'; el.src=base+i.src; el.style.left=i.x+'px'; el.style.top=i.y+'px'; }
+    else if(i.shape==='trigger'){ if(skin.trigger.style==='image'){ el=imageTrigger(skin.trigger,i,base); } else { const w=document.createElement('div'); w.innerHTML=triggerSVG(skin.trigger,i); el=w.firstElementChild; } }
+    else if(i.shape==='stick'){
+      // ring sitting exactly on the stick cap; moves with the stick, fills on click
+      el=document.createElement('div'); el.className='stick';
+      const R=i.r*0.72;                                   // a bit smaller than the cap
+      const bw=Math.max(2,Math.round(R*0.1));
+      const ob=Math.max(1.5,R*0.06);                      // black outer outline
+      el.innerHTML=`<div class="ring" data-ob="${ob}" style="position:absolute;box-sizing:border-box;left:${i.at[0]-R}px;top:${i.at[1]-R}px;width:${2*R}px;height:${2*R}px;border-radius:50%;border:${bw}px solid ${hl.color};background:${hl.color}8c;box-shadow:0 0 0 ${ob}px #000, 0 0 ${hl.glow}px ${ob}px ${hl.color};transition:background 60ms, box-shadow 60ms"></div>`;
+    } else {
+      el=document.createElement('div'); el.className='hl';
+      const w=i.shape==='circle'?2*i.r:i.w, h=i.shape==='circle'?2*i.r:i.h;
+      const rad = i.shape==='rect' ? (i.radius??4)+'px' : i.shape==='ellipse' ? '50%' : (Math.min(w,h)/2)+'px';
+      Object.assign(el.style,{left:i.at[0]-w/2+'px',top:i.at[1]-h/2+'px',width:w+'px',height:h+'px',
+        borderRadius:rad,background:hl.color,boxShadow:`0 0 ${hl.glow}px ${hl.color}`,
+        transform:i.rot?`rotate(${i.rot}deg)`:''});
+      el.style.setProperty('--op',hl.opacity);
+    }
+    st.appendChild(el); els[i.id]={el,i};
+  }
+  return function update(s){
+    for(const [id,{el,i}] of Object.entries(els)){
+      if(i.shape==='trigger') setTrigger(el, s[id], skin.trigger.travel);
+      else if(i.shape==='stick'){
+        const v=s[id]||{x:0,y:0}, ring=el.querySelector('.ring');
+        ring.style.transform=`translate(${v.x*i.travel}px,${v.y*i.travel}px)`;
+        const down=!!(s.buttons||{})[id];
+        ring.style.background = hl.color + (down ? 'e6' : '8c');   // filled disc: 55% at rest, 90% when clicked
+        const ob=ring.dataset.ob;
+        ring.style.boxShadow = `0 0 0 ${ob}px #000, 0 0 ${down?hl.glow*2.5:hl.glow}px ${ob}px ${hl.color}`;
+      } else el.classList.toggle('on', !!(s.buttons||{})[id]);
+    }
+  };
+}
+window.mount=mount;
+</script></body></html>
