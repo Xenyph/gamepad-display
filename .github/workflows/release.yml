@@ -57,10 +57,9 @@ jobs:
           cp -r skins SDL3.dll README.md LICENSE THIRD_PARTY_NOTICES.txt dist/GamepadDisplay/
           cd dist
           zip -r -9 -q GamepadDisplay.zip GamepadDisplay
-          sha256sum GamepadDisplay.zip | tee GamepadDisplay.zip.sha256
           ls -l
 
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/GamepadDisplay.zip dist/GamepadDisplay.zip.sha256 --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" dist/GamepadDisplay.zip --clobber --repo "$GITHUB_REPOSITORY"
