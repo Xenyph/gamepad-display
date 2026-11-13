@@ -1,0 +1,66 @@
+# Builds GamepadDisplay.zip and attaches it to a GitHub release.
+# Runs when a release is published (tag like v1.1). The tag must match `version` in source/main.go.
+# Zip contents: GamepadDisplay.exe, SDL3.dll, skins/, README.md, LICENSE, THIRD_PARTY_NOTICES.txt
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to (re)build the zip for, e.g. v1.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: source/go.mod
+          cache: false
+
+      - name: Check that the tag matches the app version
+        run: |
+          app=$(sed -n 's/^const version = "\(.*\)"/\1/p' source/main.go)
+          tag="${TAG#v}"
+          echo "app version: $app, tag: $TAG"
+          if [ "$app" != "$tag" ]; then
+            echo "::error::Tag $TAG does not match version \"$app\" in source/main.go"
+            exit 1
+          fi
+
+      - name: Test
+        working-directory: source
+        run: go test ./...
+
+      - name: Build GamepadDisplay.exe
+        working-directory: source
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: "0"
+        run: go build -trimpath -ldflags "-s -w -H=windowsgui" -o ../dist/GamepadDisplay/GamepadDisplay.exe .
+
+      - name: Package
+        run: |
+          cp -r skins SDL3.dll README.md LICENSE THIRD_PARTY_NOTICES.txt dist/GamepadDisplay/
+          cd dist
+          zip -r -9 -q GamepadDisplay.zip GamepadDisplay
+          sha256sum GamepadDisplay.zip | tee GamepadDisplay.zip.sha256
+          ls -l
+
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/GamepadDisplay.zip dist/GamepadDisplay.zip.sha256 --clobber --repo "$GITHUB_REPOSITORY"
