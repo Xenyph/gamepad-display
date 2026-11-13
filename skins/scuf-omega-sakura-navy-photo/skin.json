@@ -1,0 +1,335 @@
+{
+ "id": "scuf-omega-sakura-navy-photo",
+ "name": "Scuf Omega Sakura Navy",
+ "family": "scuf-omega",
+ "variant": "Sakura Navy",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 636
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#717171",
+  "edge": "#2d2d2d",
+  "accent": "#f3a9bf",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#f3a9bf",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f3a9bf",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#717171",
+   "edge": "#2d2d2d",
+   "fill": "#f3a9bf",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TP",
+   "label": "Touchpad"
+  },
+  {
+   "id": "FN",
+   "label": "Center button"
+  },
+  {
+   "id": "G1",
+   "label": "G1"
+  },
+  {
+   "id": "VD",
+   "label": "Volume -"
+  },
+  {
+   "id": "MIC",
+   "label": "Mute"
+  },
+  {
+   "id": "VU",
+   "label": "Volume +"
+  },
+  {
+   "id": "G5",
+   "label": "G5"
+  },
+  {
+   "id": "P1",
+   "label": "Back paddle 1"
+  },
+  {
+   "id": "P2",
+   "label": "Back paddle 2"
+  },
+  {
+   "id": "P3",
+   "label": "Back paddle 3"
+  },
+  {
+   "id": "P4",
+   "label": "Back paddle 4"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    619,
+    194
+   ],
+   "r": 24
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    568,
+    244
+   ],
+   "r": 24
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    670,
+    246
+   ],
+   "r": 24
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    619,
+    296
+   ],
+   "r": 24
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    236,
+    172
+   ],
+   "w": 18,
+   "h": 40,
+   "label": "Create"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    544,
+    172
+   ],
+   "w": 18,
+   "h": 40,
+   "label": "Options"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    389,
+    349
+   ],
+   "r": 20,
+   "label": "PS"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    262.5,
+    340.2
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    514.5,
+    339.8
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TP",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    390,
+    197
+   ],
+   "w": 265,
+   "h": 141,
+   "radius": 8,
+   "label": "Touchpad",
+   "extra": true
+  },
+  {
+   "id": "FN",
+   "shape": "pill",
+   "at": [
+    389,
+    407
+   ],
+   "w": 50,
+   "h": 18,
+   "label": "Center button",
+   "extra": true
+  },
+  {
+   "id": "G1",
+   "shape": "pill",
+   "at": [
+    246,
+    464
+   ],
+   "w": 50,
+   "h": 14,
+   "label": "G1",
+   "extra": true
+  },
+  {
+   "id": "VD",
+   "shape": "pill",
+   "at": [
+    318,
+    464
+   ],
+   "w": 50,
+   "h": 14,
+   "label": "Volume -",
+   "extra": true
+  },
+  {
+   "id": "MIC",
+   "shape": "pill",
+   "at": [
+    390,
+    464
+   ],
+   "w": 50,
+   "h": 14,
+   "label": "Mute",
+   "extra": true
+  },
+  {
+   "id": "VU",
+   "shape": "pill",
+   "at": [
+    460,
+    464
+   ],
+   "w": 50,
+   "h": 14,
+   "label": "Volume +",
+   "extra": true
+  },
+  {
+   "id": "G5",
+   "shape": "pill",
+   "at": [
+    531,
+    464
+   ],
+   "w": 50,
+   "h": 14,
+   "label": "G5",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 119,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 127,
+   "y": 174
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 127,
+   "y": 251
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 86,
+   "y": 214
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 164,
+   "y": 214
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 558,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    170,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    609,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Scuf",
+ "model": "Omega"
+}

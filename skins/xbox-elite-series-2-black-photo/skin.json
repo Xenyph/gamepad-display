@@ -1,0 +1,235 @@
+{
+ "id": "xbox-elite-series-2-black-photo",
+ "name": "Xbox Elite Series 2 Black",
+ "family": "microsoft-xbox-elite-series-2",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 659
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#444649",
+  "edge": "#1a1a1c",
+  "accent": "#62bd3c",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#62bd3c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#62bd3c",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#444649",
+   "edge": "#1a1a1c",
+   "fill": "#62bd3c",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "PRF",
+   "label": "Profile"
+  },
+  {
+   "id": "P1",
+   "label": "P1 (back)"
+  },
+  {
+   "id": "P2",
+   "label": "P2 (back)"
+  },
+  {
+   "id": "P3",
+   "label": "P3 (back)"
+  },
+  {
+   "id": "P4",
+   "label": "P4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    594,
+    211
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    539,
+    263
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    647,
+    268
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    594,
+    318
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    332,
+    262
+   ],
+   "r": 16,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    447,
+    262
+   ],
+   "r": 16,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    182
+   ],
+   "r": 29
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    186.5,
+    262.5
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    494.5,
+    383.5
+   ],
+   "r": 50,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "PRF",
+   "shape": "pill",
+   "at": [
+    390,
+    303
+   ],
+   "w": 36,
+   "h": 18,
+   "label": "Profile",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 113,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 253,
+   "y": 322
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 253,
+   "y": 386
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 214,
+   "y": 361
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 278,
+   "y": 361
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 491,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    201,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    579,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Microsoft",
+ "model": "Xbox Elite Series 2",
+ "default": true
+}
