@@ -4,8 +4,8 @@
 
 # Gamepad Display
 
-**A lightweight, fully customizable controller overlay for OBS.**
-Made for pro players and content creators. One small Windows app, transparent background.
+**A light controller overlay for OBS that you can make your own.**
+For pro players and content creators. One small Windows app with a transparent background.
 
 [![Latest release](https://img.shields.io/github/v/release/Xenyph/gamepad-display?label=download&color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Xenyph/gamepad-display/total?color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases)
@@ -22,14 +22,13 @@ Made for pro players and content creators. One small Windows app, transparent ba
 
 ## Why Gamepad Display?
 
-Most controller overlays are either a website you load in OBS or a plugin you install into it. Gamepad Display is a small Windows app instead, built for pro players and content creators.
+I couldn't find an input overlay that looked good with the controller I actually play on, so I made one. Most overlays are a website you load in OBS or a plugin you install. This is a small app instead, and you set everything up with clicks.
 
-- **Your pro controller, not a generic one.** Real skins for Scuf, Void Genesis, GameSir, ZD Gaming, DualSense Edge and more, with **back paddles** mapped in two clicks.
-- **No CSS, no config files.** Pick a skin, change colors, glow and triggers with a live preview. What you see is what OBS shows.
-- **Reads your controller directly.** XInput, SDL3 and Sony touchpads, all read by the app itself.
-- **Touchpads and trackpads,** shown with finger trails on DualShock 4, DualSense and the Steam Controller.
-- **Nothing to install in OBS.** Paste one link into a Browser source and you're done.
-- **Private and light.** A single ~7 MB file that runs on your PC: no account, no tracking. The only connection is an optional update check.
+- Skins for real pro controllers like the Scuf, Void Genesis, GameSir, ZD and DualSense Edge, and your back paddles show up too
+- Change the skin, colors, glow and triggers with a live preview. No CSS or config files to edit
+- Touchpads and trackpads show your fingers on DualShock 4, DualSense and the Steam Controller
+- Nothing to install in OBS. You just paste a link in a Browser source
+- One 7 MB file that runs on your PC. No account, no tracking (the only thing that goes online is an optional update check)
 
 ## Screenshots
 
@@ -56,37 +55,37 @@ Most controller overlays are either a website you load in OBS or a plugin you in
 
 ## Quick start
 
-1. **Download** `GamepadDisplay.zip` from the [latest release](https://github.com/Xenyph/gamepad-display/releases/latest), unzip it anywhere and run **GamepadDisplay.exe**. Nothing gets installed.
-2. **Pick your controller** on the left, and its color in the **Skins** tab.
+1. Download `GamepadDisplay.zip` from the [latest release](https://github.com/Xenyph/gamepad-display/releases/latest), unzip it wherever you want and open **GamepadDisplay.exe**. There's nothing to install.
+2. Pick your controller on the left, then its color in the **Skins** tab.
 3. Click **Copy OBS link** (top right).
-4. In OBS: **Sources → + → Browser**, paste the link, set the size to **800 × 640**, and leave Custom CSS empty.
+4. In OBS, add a **Browser** source, paste the link and set the size to **800 × 640**.
 
-That's it. Every change you make in the app appears in OBS right away. Closing the window keeps the overlay running: click the tray icon (next to the clock) to reopen it, or right-click it to quit.
+Done! Anything you change in the app shows up in OBS right away. If you close the window, the overlay keeps running. Click the tray icon next to the clock to open it again, or right-click it to quit.
 
-> **Windows SmartScreen warning?** The exe isn't code-signed yet, so Windows may warn the first time. Click **More info → Run anyway**.
+> **Windows shows a warning?** That's because the app isn't signed yet. Click **More info**, then **Run anyway**.
 
 ## Customization
 
-Change everything from the app, with a live preview: skin and color variant, overlay colors, glow, triggers, paddle mapping, app theme and accent color.
+You can change pretty much everything from the app: skin, colors, glow, triggers, paddles, app theme and accent color.
 
-Want to make your own skins or themes? See the [customization guide](docs/customization.md).
+If you want to make your own skins or themes, check the [customization guide](docs/customization.md).
 
 ## Roadmap
 
 - [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
-- [ ] Input history (a row of recent inputs, for fighting games and tutorials)
+- [ ] Input history (a row of your last inputs, for fighting games and tutorials)
 - [ ] More app themes
 - [ ] Better Steam Controller support
 
-Ideas welcome in [Issues](https://github.com/Xenyph/gamepad-display/issues).
+Got an idea? Drop it in the [Issues](https://github.com/Xenyph/gamepad-display/issues).
 
 ## How it works
 
-Gamepad Display is a single Go program (standard library only). It reads controllers through XInput 125 times a second (Guide button included), plus Sony touchpads over HID and, optionally, SDL3. The app window and the OBS overlay connect to a small local server on `127.0.0.1:7531` that only accepts connections from your own PC. If the app can't see a controller, the overlay falls back to the browser's Gamepad API.
+It's one Go program. It reads your controller 125 times a second and only sends an update when something changes, so it stays really light. The app and the OBS overlay talk through a small local server (`127.0.0.1:7531`) that only your own PC can reach.
 
 ### Building from source
 
-Requires [Go](https://go.dev/dl/). From the `source/` folder:
+You need [Go](https://go.dev/dl/). Then from the `source/` folder:
 
 ```bash
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o GamepadDisplay.exe .
@@ -97,38 +96,38 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o G
 <details>
 <summary><b>My controller isn't detected</b></summary>
 
-Check the status in the top right of the app. Try another USB port or cable, and make sure the controller works in Windows (search "Set up USB game controllers"). If several controllers are plugged in, choose the right slot in **Settings → Controller**.
+Look at the status in the top right of the app. Try another USB port or cable, and check that Windows sees the controller (search "Set up USB game controllers"). If you have more than one plugged in, pick the right one in **Settings → Controller**.
 </details>
 
 <details>
 <summary><b>My paddles don't light up</b></summary>
 
-Paddles must be mapped to a button in your controller's own software (or on the controller). Then, in the **Buttons** tab, click **Detect** next to the paddle and press it.
+Your paddles need to be mapped to a button first, in your controller's software or on the controller itself. Then go to the **Buttons** tab, click **Detect** next to the paddle and press it.
 </details>
 
 <details>
-<summary><b>What is SDL3.dll for?</b></summary>
+<summary><b>What's SDL3.dll for?</b></summary>
 
-It's optional. With `SDL3.dll` next to the exe, Gamepad Display can also read controllers that don't use XInput, like the Steam Controller and its trackpads. If Steam is running, Steam Input may take over the controller; close Steam or disable Steam Input for it if nothing shows up.
+It lets the app read controllers that don't use XInput, like the Steam Controller and its trackpads. You don't need it otherwise. If Steam is open, Steam Input can grab the controller first, so close Steam or turn off Steam Input for it if nothing shows up.
 </details>
 
 <details>
 <summary><b>How do I update?</b></summary>
 
-Right-click the tray icon → **Quit**, then replace `GamepadDisplay.exe` with the new one. Your settings (`config.json`) and skins are kept. The app version and **What's new** are in the bottom left of the app, and the new notes pop up once after each update.
+Right-click the tray icon, click **Quit**, then replace `GamepadDisplay.exe` with the new one. Your settings and skins stay. After an update, the app shows you what's new.
 </details>
 
 <details>
-<summary><b>Does it slow down my games or my stream?</b></summary>
+<summary><b>Will it slow down my game or my stream?</b></summary>
 
-No. It reads the controller 125 times a second, sends data only when something changes, and uses very little CPU and memory.
+No, it barely uses any CPU or memory.
 </details>
 
-## Support & contact
+## About me
 
 <img src="docs/images/keystar.png" alt="Keystar" width="96" align="left">
 
-Made by **Keystar**: content creator, tech nerd, and FPS player since I was a kid. I built Gamepad Display because I wanted a clean, light input overlay that works with the pro controllers I actually use. Come say hi and share your feedback!
+Hey, I'm **Keystar**! Content creator, tech nerd, and I've been playing FPS games since I was a kid. I made Gamepad Display because I wanted a clean, light overlay that works with the controllers I actually use. Come say hi and tell me what you think!
 
 <br clear="left">
 
@@ -139,21 +138,20 @@ Made by **Keystar**: content creator, tech nerd, and FPS player since I was a ki
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/JvHxukTC6A)
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
 
-- Found a bug or want a controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose).
-- If the app helps your stream or your videos, a ⭐ on this repo helps a lot.
+Found a bug or want your controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps!
 
 ## Privacy
 
-Everything runs locally on your PC. The app doesn't collect, store or send any personal data. Your settings are saved only in `config.json` next to the exe.
+Everything runs on your PC. The app doesn't collect or send any personal data, and your settings stay in `config.json` next to the exe.
 
-The only time it goes online is the optional update check. On first start the app asks whether you want it. If you say yes, it asks GitHub for the latest version number once each time it starts, and shows a download link if there's a newer one. Nothing about you, your settings or your controller is sent, and nothing is downloaded or installed automatically. Like any website, GitHub sees your IP address. You can turn it off anytime in **Settings → Updates**.
+The only time it goes online is the update check, and only if you say yes when the app asks on first start. It just asks GitHub for the latest version number when the app opens, and shows you a download link if there's a new one. Nothing about you, your settings or your controller is sent, and nothing gets downloaded on its own. GitHub sees your IP address like any website would. You can turn it off anytime in **Settings → Updates**.
 
 ## Disclaimer
 
-Gamepad Display is an independent fan project. It is not affiliated with, endorsed by or sponsored by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo or any other company mentioned. All product names, brand names and trademarks belong to their respective owners and are used only to say which controllers the app works with.
+Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
 
-The controller images in the `skins/` folder show products owned by their respective brands and remain the property of their owners. They are included only so you can show which controller you use on stream. If you own the rights to an image here and want it removed, please [open an issue](https://github.com/Xenyph/gamepad-display/issues) and it will be taken down.
+The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/gamepad-display/issues) and I'll take it down.
 
 ## License
 
-The Gamepad Display source code is released under the [MIT License](LICENSE). Third-party components (the Go standard library, the Marcellus, Rajdhani and Cinzel fonts, and optionally SDL3) keep their own licenses. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+The code is under the [MIT License](LICENSE). The third-party parts (Go standard library, the Marcellus, Rajdhani and Cinzel fonts, SDL3) keep their own licenses, listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
