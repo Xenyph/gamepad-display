@@ -22,13 +22,14 @@ Made for pro players and content creators. One small Windows app, transparent ba
 
 ## Why Gamepad Display?
 
-- **For pros and content creators.** Show your inputs live on stream, in tutorials, guides, clips and controller reviews, or let viewers see exactly how you play.
-- **Light on your PC.** A single ~7 MB `.exe`, no installer and no background services. It only sends data when an input actually changes.
-- **Made for OBS.** A transparent overlay you add as a Browser source in about 30 seconds. Changes show up live, even while you're streaming.
-- **From everyday pads to pro controllers.** Scuf, Void Genesis, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo, DualSense Edge, Steam Controller and more, including **back paddles** and extra buttons.
-- **Touchpads and trackpads.** Shows fingers on DualShock 4 / DualSense touchpads and Steam Controller trackpads, with a short trail.
-- **Make it yours.** Skins and color variants, overlay colors, glow, outline, triggers, plus app themes and an accent color.
-- **Private.** Everything runs locally. No account, no tracking. The only connection is an optional update check at startup.
+Most controller overlays are either a website you load in OBS or a plugin you install into it. Gamepad Display is a small Windows app instead, built for pro players and content creators.
+
+- **Your pro controller, not a generic one.** Real skins for Scuf, Void Genesis, GameSir, ZD Gaming, DualSense Edge and more, with **back paddles** mapped in two clicks.
+- **No CSS, no config files.** Pick a skin, change colors, glow and triggers with a live preview. What you see is what OBS shows.
+- **Reads your controller directly.** XInput, SDL3 and Sony touchpads, all read by the app itself.
+- **Touchpads and trackpads,** shown with finger trails on DualShock 4, DualSense and the Steam Controller.
+- **Nothing to install in OBS.** Paste one link into a Browser source and you're done.
+- **Private and light.** A single ~7 MB file that runs on your PC: no account, no tracking. The only connection is an optional update check.
 
 ## Screenshots
 
@@ -66,40 +67,9 @@ That's it. Every change you make in the app appears in OBS right away. Closing t
 
 ## Customization
 
-**Overlay** – Use the skin's own colors or your own: body, buttons, outline, highlight color, glow, opacity, triggers and back paddles on or off.
+Change everything from the app, with a live preview: skin and color variant, overlay colors, glow, triggers, paddle mapping, app theme and accent color.
 
-**Skins** – Pick a color variant of your controller from a card grid. You can add your own skins too (see below).
-
-**Buttons** – Most controllers report a back paddle as a copy of a normal button (for example P1 = A), set in the controller's own software. Choose which button each paddle copies, or click **Detect** and press the paddle. There's also a live input test.
-
-**Settings** – App theme (Dark, White, Black and more), accent color, controller slot (Auto or 1–4), stick deadzone, and the skins folder.
-
-### Making your own skin
-
-Each folder in `skins/` (next to the exe) is one skin: a `skin.json` plus the controller, bumper and trigger images.
-
-1. Copy an existing skin folder, e.g. `void-genesis-photo` → `void-genesis-mycolor`.
-2. Replace the images. Keep the same size and layout so the button positions still line up.
-3. In the new `skin.json`, set:
-   ```json
-   "family": "void-genesis",
-   "variant": "White"
-   ```
-4. Click **Reload skins** in Settings. The new color shows up in the **Skins** tab.
-
-A skin whose `family` isn't a known controller becomes a new controller. Add `"brand"` and `"model"` to name it.
-
-### Custom app themes
-
-Drop a `.json` file into the `themes/` folder:
-
-```json
-{ "id": "midnight", "name": "Midnight", "accent": "#2f5bd6",
-  "vars": { "bg": "#0b1020", "panel": "#111831", "panel2": "#17203d", "line": "#1f2a4a", "line2": "#2a3760",
-            "text": "#e6eaf5", "muted": "#8c96b3", "faint": "#5a6482" } }
-```
-
-`accent` is optional. When it's set, picking the theme also changes the accent color.
+Want to make your own skins or themes? See the [customization guide](docs/customization.md).
 
 ## Roadmap
 
