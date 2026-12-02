@@ -1,0 +1,254 @@
+{
+ "id": "flydigi-vader-4-pro-black-photo",
+ "name": "Flydigi Vader 4 Pro Black",
+ "family": "flydigi-vader-4-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 639
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#3d3d3d",
+  "edge": "#171717",
+  "accent": "#f08a30",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#f08a30",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f08a30",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#3d3d3d",
+   "edge": "#171717",
+   "fill": "#f08a30",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "C",
+   "label": "C"
+  },
+  {
+   "id": "Z",
+   "label": "Z"
+  },
+  {
+   "id": "M1",
+   "label": "M1 (back)"
+  },
+  {
+   "id": "M2",
+   "label": "M2 (back)"
+  },
+  {
+   "id": "M3",
+   "label": "M3 (back)"
+  },
+  {
+   "id": "M4",
+   "label": "M4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    593,
+    219
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    540,
+    272
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    647,
+    272
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    593,
+    326
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    293,
+    217
+   ],
+   "w": 46,
+   "h": 24,
+   "rot": 35,
+   "label": "Select"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    485,
+    217
+   ],
+   "w": 46,
+   "h": 24,
+   "rot": -35,
+   "label": "Start"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    387,
+    194
+   ],
+   "r": 20,
+   "label": "Home"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    182.5,
+    276.0
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    489.0,
+    402.0
+   ],
+   "r": 48,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "C",
+   "shape": "circle",
+   "at": [
+    624,
+    412
+   ],
+   "r": 22,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "Z",
+   "shape": "circle",
+   "at": [
+    675,
+    369
+   ],
+   "r": 22,
+   "label": "Z",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 112,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 254,
+   "y": 332
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 254,
+   "y": 397
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 213,
+   "y": 373
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 278,
+   "y": 373
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 480,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    206,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    574,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Flydigi",
+ "model": "Vader 4 Pro",
+ "default": true
+}

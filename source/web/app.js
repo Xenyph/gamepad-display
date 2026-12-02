@@ -324,7 +324,7 @@
     const seen = cfg.seenVersion;
     let list = CHANGELOG, kicker = "What's new", title = 'All versions';
     if (mode === 'update') {
-      if (!seen) { kicker = 'Welcome'; title = 'Gamepad Display v' + appVersion; list = CHANGELOG.filter((r) => verCmp(r.version, appVersion) === 0); }
+      if (!seen) { kicker = 'Welcome'; title = 'OverPad v' + appVersion; list = CHANGELOG.filter((r) => verCmp(r.version, appVersion) === 0); }
       else { title = 'Updated to v' + appVersion; list = CHANGELOG.filter((r) => verCmp(r.version, seen) > 0 && verCmp(r.version, appVersion) <= 0); }
       if (!list.length) list = CHANGELOG.slice(0, 1);
     }
@@ -371,7 +371,7 @@
   function showUpdate() {
     const i = updInfo || {};
     const avail = i.state === 'available';
-    $('#updText').textContent = avail ? `Gamepad Display v${i.latest} is out` : '';
+    $('#updText').textContent = avail ? `OverPad v${i.latest} is out` : '';
     $('#updBar').hidden = !avail || cfg.skipUpdate === i.latest;
     if (avail) { $('#verDot').hidden = false; $('#whatsNewBtn').title = `v${i.latest} is available`; }
     syncUpdates();
@@ -415,9 +415,9 @@
   skinCount();
   $('#reload').addEventListener('click', async () => { defs = await GD.loadControllers(); renderList(); renderPreview(); renderSkins(); renderExtras(); skinCount(); toast('Skins reloaded'); });
   $('#quitBtn').addEventListener('click', async () => {
-    if (!confirm('Quit Gamepad Display? The OBS overlay will stop until you start the app again.')) return;
+    if (!confirm('Quit OverPad? The OBS overlay will stop until you start the app again.')) return;
     await fetch('/api/quit', { method: 'POST' }).catch(() => {});
-    document.body.innerHTML = '<div style="grid-column:1/-1;grid-row:1/-1;display:grid;place-items:center;color:#8b919d">Gamepad Display has stopped. You can close this window.</div>';
+    document.body.innerHTML = '<div style="grid-column:1/-1;grid-row:1/-1;display:grid;place-items:center;color:#8b919d">OverPad has stopped. You can close this window.</div>';
   });
 
   // ---------- status ----------

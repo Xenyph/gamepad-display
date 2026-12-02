@@ -1,4 +1,4 @@
-/* Gamepad Display: shared controller definitions, SVG renderer and input feed.
+/* OverPad: shared controller definitions, SVG renderer and input feed.
    Used by both the app window and the OBS overlay. */
 (function () {
   'use strict';

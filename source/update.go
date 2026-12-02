@@ -19,10 +19,10 @@ import (
 	"time"
 )
 
-const releasesPage = "https://github.com/Xenyph/gamepad-display/releases/latest"
+const releasesPage = "https://github.com/Xenyph/OverPad/releases/latest"
 
 // releasesAPI is a var only so tests can point it at a local server.
-var releasesAPI = "https://api.github.com/repos/Xenyph/gamepad-display/releases/latest"
+var releasesAPI = "https://api.github.com/repos/Xenyph/OverPad/releases/latest"
 
 type updateInfo struct {
 	State   string `json:"state"` // ask | off | checking | latest | available | error
@@ -91,7 +91,7 @@ func checkGitHub() updateInfo {
 	if err != nil {
 		return out
 	}
-	req.Header.Set("User-Agent", "GamepadDisplay/"+version) // GitHub requires a User-Agent
+	req.Header.Set("User-Agent", "OverPad/"+version) // GitHub requires a User-Agent
 	req.Header.Set("Accept", "application/vnd.github+json")
 	client := &http.Client{Timeout: 10 * time.Second}
 	resp, err := client.Do(req)
@@ -120,7 +120,7 @@ func checkGitHub() updateInfo {
 	}
 	out.Latest = latest
 	out.URL = releasesPage
-	if strings.HasPrefix(rel.URL, "https://github.com/Xenyph/gamepad-display/releases/") {
+	if strings.HasPrefix(rel.URL, "https://github.com/Xenyph/OverPad/releases/") {
 		out.URL = rel.URL
 	}
 	if !rel.Draft && !rel.Prerelease && compareVersions(latest, version) > 0 {
