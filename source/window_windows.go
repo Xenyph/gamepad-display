@@ -220,7 +220,7 @@ func showMenu(hwnd uintptr) {
 		p, _ := syscall.UTF16PtrFromString(text)
 		pAppendMenuW.Call(menu, mfString, id, uintptr(unsafe.Pointer(p)))
 	}
-	add(cmdOpen, "Open OverPad")
+	add(cmdOpen, "Open Gamepad Display")
 	add(cmdOverlay, "Preview overlay in browser")
 	add(cmdFolder, "Open controllers folder")
 	pAppendMenuW.Call(menu, mfSeparator, 0, 0)

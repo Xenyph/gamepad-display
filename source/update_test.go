@@ -20,7 +20,7 @@ func TestCompareVersions(t *testing.T) {
 
 func TestCheckGitHub(t *testing.T) {
 	var ua string
-	body := `{"tag_name":"v9.1","html_url":"https://github.com/Xenyph/OverPad/releases/tag/v9.1","draft":false,"prerelease":false}`
+	body := `{"tag_name":"v9.1","html_url":"https://github.com/Xenyph/gamepad-display/releases/tag/v9.1","draft":false,"prerelease":false}`
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ua = r.Header.Get("User-Agent")
 		if r.URL.RawQuery != "" || r.Method != "GET" {
@@ -34,10 +34,10 @@ func TestCheckGitHub(t *testing.T) {
 	defer func() { releasesAPI = old }()
 
 	i := checkGitHub()
-	if i.State != "available" || i.Latest != "9.1" || i.URL != "https://github.com/Xenyph/OverPad/releases/tag/v9.1" {
+	if i.State != "available" || i.Latest != "9.1" || i.URL != "https://github.com/Xenyph/gamepad-display/releases/tag/v9.1" {
 		t.Fatalf("got %+v", i)
 	}
-	if ua != "OverPad/"+version {
+	if ua != "GamepadDisplay/"+version {
 		t.Errorf("user agent %q", ua)
 	}
 	body = `{"tag_name":"v` + version + `","html_url":"https://evil.example/x"}`

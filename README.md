@@ -1,26 +1,26 @@
 <div align="center">
 
-<img src="docs/images/logo.png" alt="OverPad logo" width="120">
+<img src="docs/images/logo.png" alt="Gamepad Display logo" width="120">
 
-# OverPad
+# Gamepad Display
 
 **A light controller overlay for OBS that you can make your own.**
 For pro players and content creators. One small Windows app with a transparent background.
 
-[![Latest release](https://img.shields.io/github/v/release/Xenyph/OverPad?label=download&color=58C8FF)](https://github.com/Xenyph/OverPad/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Xenyph/OverPad/total?color=58C8FF)](https://github.com/Xenyph/OverPad/releases)
+[![Latest release](https://img.shields.io/github/v/release/Xenyph/gamepad-display?label=download&color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Xenyph/gamepad-display/total?color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases)
 ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-### [⬇ Download the latest version](https://github.com/Xenyph/OverPad/releases/latest)
+### [⬇ Download the latest version](https://github.com/Xenyph/gamepad-display/releases/latest)
 
-<img src="docs/images/hero.gif" alt="OverPad overlay reacting to controller input" width="720">
+<img src="docs/images/hero.gif" alt="Gamepad Display overlay reacting to controller input" width="720">
 
 </div>
 
 ---
 
-## Why OverPad?
+## Why Gamepad Display?
 
 I couldn't find an input overlay that looked good with the controller I actually play on, so I made one. Most overlays are a website you load in OBS or a plugin you install. This is a small app instead, and you set everything up with clicks.
 
@@ -51,11 +51,11 @@ I couldn't find an input overlay that looked good with the controller I actually
 | **Microsoft** | Xbox Series |
 | **Valve** | Steam Controller |
 
-**50 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/OverPad/issues/new?labels=controller-request&title=Controller+request:+).
+**50 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
 ## Quick start
 
-1. Download `OverPad.zip` from the [latest release](https://github.com/Xenyph/OverPad/releases/latest), unzip it wherever you want and open **OverPad.exe**. There's nothing to install.
+1. Download `GamepadDisplay.zip` from the [latest release](https://github.com/Xenyph/gamepad-display/releases/latest), unzip it wherever you want and open **GamepadDisplay.exe**. There's nothing to install.
 2. Pick your controller on the left, then its color in the **Skins** tab.
 3. Click **Copy OBS link** (top right).
 4. In OBS, add a **Browser** source, paste the link and set the size to **800 × 640**.
@@ -77,7 +77,7 @@ If you want to make your own skins or themes, check the [customization guide](do
 - [ ] More app themes
 - [ ] Better Steam Controller support
 
-Got an idea? Drop it in the [Issues](https://github.com/Xenyph/OverPad/issues).
+Got an idea? Drop it in the [Issues](https://github.com/Xenyph/gamepad-display/issues).
 
 ## How it works
 
@@ -88,7 +88,7 @@ It's one Go program. It reads your controller 125 times a second and only sends 
 You need [Go](https://go.dev/dl/). Then from the `source/` folder:
 
 ```bash
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o OverPad.exe .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o GamepadDisplay.exe .
 ```
 
 ## FAQ / Troubleshooting
@@ -114,7 +114,7 @@ It lets the app read controllers that don't use XInput, like the Steam Controlle
 <details>
 <summary><b>How do I update?</b></summary>
 
-Right-click the tray icon, click **Quit**, then replace `OverPad.exe` with the new one. Your settings and skins stay. After an update, the app shows you what's new.
+Right-click the tray icon, click **Quit**, then replace `GamepadDisplay.exe` with the new one. Your settings and skins stay. After an update, the app shows you what's new.
 </details>
 
 <details>
@@ -127,7 +127,7 @@ No, it barely uses any CPU or memory.
 
 <img src="docs/images/keystar.png" alt="Keystar" width="96" align="left">
 
-Hey, I'm **Keystar**! Content creator, tech nerd, and I've been playing FPS games since I was a kid. I made OverPad because I wanted a clean, light overlay that works with the controllers I actually use. Come say hi and tell me what you think!
+Hey, I'm **Keystar**! Content creator, tech nerd, and I've been playing FPS games since I was a kid. I made Gamepad Display because I wanted a clean, light overlay that works with the controllers I actually use. Come say hi and tell me what you think!
 
 <br clear="left">
 
@@ -138,7 +138,7 @@ Hey, I'm **Keystar**! Content creator, tech nerd, and I've been playing FPS game
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/JvHxukTC6A)
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
 
-Found a bug or want your controller added? [Open an issue](https://github.com/Xenyph/OverPad/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps!
+Found a bug or want your controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps!
 
 ## Privacy
 
@@ -148,9 +148,9 @@ The only time it goes online is the update check, and only if you say yes when t
 
 ## Disclaimer
 
-OverPad is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
+Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
 
-The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/OverPad/issues) and I'll take it down.
+The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/gamepad-display/issues) and I'll take it down.
 
 ## License
 

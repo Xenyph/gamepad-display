@@ -1,10 +1,10 @@
-# OverPad
+# Gamepad Display
 
 Shows your controller input as a transparent overlay for OBS. It's one small Windows app (about 6 MB), and nothing needs to be installed.
 
 ## Start
 
-1. Double-click **OverPad.exe**. The app window opens and a tray icon appears next to the clock.
+1. Double-click **GamepadDisplay.exe**. The app window opens and a tray icon appears next to the clock.
 2. Pick your controller on the left, and its color in the **Skins** tab.
 3. In OBS, add a **Browser** source with the URL `http://127.0.0.1:7531/overlay` and a size of **800 × 640**. Leave Custom CSS empty.
 
@@ -64,7 +64,7 @@ On Windows, most controllers report a paddle as a copy of a standard button (for
 - `themes/`: extra app themes (optional).
 - `controllers/`: optional controller definitions (advanced).
 - `source/`: Go source code (standard library only). To build it:
-  `GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o OverPad.exe .`
+  `GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o GamepadDisplay.exe .`
 
 ## How it works
 
@@ -78,10 +78,10 @@ The only time it goes online is the optional update check. On first start the ap
 
 ## Disclaimer
 
-OverPad is an independent fan project. It is not affiliated with, endorsed by or sponsored by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Void Gaming, GameSir, ZD Gaming or any other company mentioned. All product names, brand names and trademarks belong to their respective owners and are used only to say which controllers the app works with.
+Gamepad Display is an independent fan project. It is not affiliated with, endorsed by or sponsored by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Void Gaming, GameSir, ZD Gaming or any other company mentioned. All product names, brand names and trademarks belong to their respective owners and are used only to say which controllers the app works with.
 
 Controller photos and renders are not included in this project. Any skin images you add stay on your own PC and remain the property of their owners.
 
 ## License
 
-The OverPad source code is released under the [MIT License](LICENSE). Third-party components (the Go standard library and the Marcellus font) keep their own licenses. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+The Gamepad Display source code is released under the [MIT License](LICENSE). Third-party components (the Go standard library and the Marcellus font) keep their own licenses. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

@@ -1,4 +1,4 @@
-// OverPad: shows controller input as a transparent overlay for OBS.
+// Gamepad Display: shows controller input as a transparent overlay for OBS.
 // Single executable, Go standard library only.
 package main
 
@@ -21,7 +21,7 @@ import (
 )
 
 const (
-	appName = "OverPad"
+	appName = "Gamepad Display"
 	port    = 7531
 )
 
@@ -167,7 +167,7 @@ func main() {
 	} else {
 		baseDir, _ = os.Getwd()
 	}
-	if f, err := os.OpenFile(filepath.Join(baseDir, "overpad.log"), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644); err == nil {
+	if f, err := os.OpenFile(filepath.Join(baseDir, "gamepad-display.log"), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644); err == nil {
 		log.SetOutput(f)
 	}
 	_ = os.MkdirAll(filepath.Join(baseDir, "controllers"), 0755)

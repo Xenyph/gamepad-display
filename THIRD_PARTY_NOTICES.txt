@@ -1,13 +1,13 @@
 THIRD-PARTY NOTICES
-OverPad
+Gamepad Display
 
-OverPad includes the third-party components listed below. Each one
+Gamepad Display includes the third-party components listed below. Each one
 stays under its own license, which is reproduced or referenced here.
 
 ===============================================================================
 1. Go standard library and runtime
 ===============================================================================
-OverPad.exe is built with Go, so it contains parts of the Go standard
+GamepadDisplay.exe is built with Go, so it contains parts of the Go standard
 library and runtime. https://go.dev
 
 Copyright 2009 The Go Authors.
@@ -41,7 +41,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ===============================================================================
 2. Marcellus font
 ===============================================================================
-Embedded in OverPad.exe as source/web/fonts/marcellus.woff2.
+Embedded in GamepadDisplay.exe as source/web/fonts/marcellus.woff2.
 
 Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI),
 with Reserved Font Name "Marcellus".
@@ -53,7 +53,7 @@ https://openfontlicense.org
 ===============================================================================
 3. Rajdhani font
 ===============================================================================
-Embedded in OverPad.exe as source/web/fonts/rajdhani-500/600/700.woff2.
+Embedded in GamepadDisplay.exe as source/web/fonts/rajdhani-500/600/700.woff2.
 
 Copyright 2014 Indian Type Foundry.
 
@@ -64,7 +64,7 @@ https://openfontlicense.org
 ===============================================================================
 4. Cinzel font
 ===============================================================================
-Embedded in OverPad.exe as source/web/fonts/cinzel-600.woff2 and
+Embedded in GamepadDisplay.exe as source/web/fonts/cinzel-600.woff2 and
 cinzel-700.woff2.
 
 Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel).
@@ -76,7 +76,7 @@ https://openfontlicense.org
 ===============================================================================
 5. SDL 3 (Simple DirectMedia Layer)
 ===============================================================================
-SDL3.dll (version 3.4.20) ships next to OverPad.exe. The app loads it
+SDL3.dll (version 3.4.20) ships next to GamepadDisplay.exe. The app loads it
 at runtime to read controllers that don't use XInput, such as the Steam
 Controller. It is not modified. https://www.libsdl.org
 
