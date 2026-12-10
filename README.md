@@ -14,6 +14,8 @@ For pro players and content creators. One small Windows app with a transparent b
 
 ### [⬇ Download the latest version](https://github.com/Xenyph/gamepad-display/releases/latest)
 
+<sub>Only download Gamepad Display from this GitHub page. Copies from other sites aren't mine.</sub>
+
 <img src="docs/images/hero.gif" alt="Gamepad Display overlay reacting to controller input" width="720">
 
 </div>
