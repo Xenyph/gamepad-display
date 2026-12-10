@@ -19,14 +19,6 @@ body:
     attributes:
       label: Link
       description: Official product page, so I can get the layout right.
-  - type: dropdown
-    id: own
-    attributes:
-      label: Do you own it?
-      description: If yes, you might be able to help test it.
-      options:
-        - "Yes"
-        - "No"
   - type: textarea
     id: extra
     attributes:
