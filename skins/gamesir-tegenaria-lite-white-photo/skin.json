@@ -1,0 +1,233 @@
+{
+ "id": "gamesir-tegenaria-lite-white-photo",
+ "name": "GameSir Tegenaria Lite White",
+ "family": "gamesir-tegenaria-lite",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 610
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#f06a48",
+  "label": "#4a4652",
+  "body": "#d9d8dc",
+  "edge": "#616163"
+ },
+ "highlight": {
+  "color": "#f06a48",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f06a48",
+  "label": "#4a4652",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#d9d8dc",
+   "edge": "#616163",
+   "fill": "#f06a48",
+   "label": "#4a4652",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MBTN",
+   "label": "M"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    622,
+    156.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    567.5,
+    203
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    677.5,
+    203
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    622,
+    249.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    244.5,
+    142
+   ],
+   "w": 26,
+   "h": 38,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    535,
+    142
+   ],
+   "w": 26,
+   "h": 38,
+   "label": "Menu"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    357.5,
+    204
+   ],
+   "w": 52,
+   "h": 20,
+   "label": "Capture"
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    421.5,
+    204
+   ],
+   "w": 52,
+   "h": 20,
+   "label": "Home"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    269,
+    269
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    509.5,
+    269
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "MBTN",
+   "shape": "pill",
+   "at": [
+    390.5,
+    320.5
+   ],
+   "w": 46,
+   "h": 30,
+   "label": "M",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 97,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 127,
+   "y": 140
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 127,
+   "y": 198
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 86,
+   "y": 176
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 152,
+   "y": 176
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 570,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    154,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    627,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "GameSir",
+ "model": "Tegenaria Lite"
+}

@@ -1,0 +1,87 @@
+/* Input history (move list). Sizes in em: the whole list scales with --hs-size. */
+@font-face{font-family:"HS CP";font-weight:700;src:local("Blender Pro Bold"),url("/fonts/rajdhani-700.woff2") format("woff2")}
+@font-face{font-family:"HS FF";font-weight:700;src:local("Trajan Pro 3 Bold"),local("Trajan Pro Bold"),url("/fonts/cinzel-700.woff2") format("woff2")}
+@font-face{font-family:"HS WoW";src:local("Friz Quadrata TT"),local("Friz Quadrata"),url("/fonts/marcellus.woff2") format("woff2")}
+
+.hs{--hs-row:rgba(13,14,17,.72);--hs-text:#e8eaef;--hs-muted:#8b919d;--hs-edge:transparent;
+  display:inline-block;font:700 calc(14px * var(--hs-size,1))/1 "Segoe UI",Arial,sans-serif;color:var(--hs-text);
+  -webkit-font-smoothing:antialiased;user-select:none}
+.hs-list{display:flex;flex-direction:column;gap:.36em;align-items:stretch}
+.hs[data-dir="bottom"] .hs-list{flex-direction:column-reverse}
+.hs[data-dir="left"] .hs-list{flex-direction:row;align-items:stretch}
+.hs[data-dir="right"] .hs-list{flex-direction:row-reverse;align-items:stretch}
+
+/* one entry */
+.hs-e{display:flex;align-items:center;gap:.5em;height:2.43em;padding:0 .72em 0 .43em;border-radius:.57em;background:var(--hs-row);
+  border-left:2px solid var(--hs-edge);box-sizing:border-box;white-space:nowrap}
+.hs-t{min-width:3.9em;text-align:right;font-variant-numeric:tabular-nums;color:var(--hs-text)}
+.hs[data-time="off"] .hs-t{display:none}
+.hs[data-time="frames"] .hs-t{min-width:1.9em}
+.hs-ar{width:1.72em;height:1.6em;display:flex;align-items:center;justify-content:center;flex:none}
+.hs-ar svg{width:1.43em;height:1.43em;transform:rotate(var(--r,0deg))}
+.hs-ar svg path{fill:var(--hs-text)}
+.hs-neutral{color:var(--hs-muted);font-size:1.3em;width:1.32em}
+.hs[data-dirs="0"] .hs-ar:not(.hs-neutral){display:none}
+.hs-bs{display:flex;gap:.5em;align-items:center}
+.hs-k{display:inline-flex;align-items:center;justify-content:center;width:1.86em;height:1.86em;border-radius:50%;box-sizing:border-box;
+  background:var(--hs-btn,#2b2d33);border:2px solid var(--hs-outline,rgba(255,255,255,.28));color:var(--hs-btn-ink,#fff);
+  font:800 .93em/1 "Segoe UI",Arial,sans-serif}
+.hs-pill{width:auto;padding:0 .55em;border-radius:1em;font-size:.79em;height:2.2em;min-width:2.2em}
+
+/* newest entry */
+.hs-e.now{box-shadow:inset 3px 0 0 var(--hs-accent)}
+.hs-e.now .hs-t{color:var(--hs-accent)}
+
+/* columns (left / right) */
+.hs[data-dir="left"] .hs-e,.hs[data-dir="right"] .hs-e{flex-direction:column;height:auto;padding:.5em .57em .43em;gap:.36em;min-width:3.3em;border-left:0;border-top:2px solid var(--hs-edge)}
+.hs[data-dir="left"] .hs-bs,.hs[data-dir="right"] .hs-bs{flex-direction:column;gap:.29em}
+.hs[data-dir="left"] .hs-t,.hs[data-dir="right"] .hs-t{order:9;min-width:0;text-align:center;font-size:.9em;margin-top:auto}
+.hs[data-dir="left"] .hs-e.now,.hs[data-dir="right"] .hs-e.now{box-shadow:inset 0 -3px 0 var(--hs-accent)}
+
+/* fade older entries (DOM order is always newest first) */
+.hs[data-fade="1"] .hs-e:nth-child(n+6){opacity:.6}
+.hs[data-fade="1"] .hs-e:nth-child(n+8){opacity:.3}
+.hs[data-fade="1"] .hs-e:nth-child(n+11){opacity:.18}
+
+/* ---------- styles ---------- */
+.hs-white{--hs-row:rgba(255,255,255,.92);--hs-text:#15171c;--hs-muted:#5b6270}
+.hs-white .hs-e{border:1px solid #cdd2d9}
+.hs-black{--hs-row:rgba(0,0,0,.84);--hs-text:#ececef;--hs-muted:#85858d}
+
+.hs-cyberpunk{--hs-row:rgba(4,12,23,.86);--hs-text:#e6fbff;--hs-muted:#6fb7c4;--hs-edge:#55EAD4}
+.hs-cyberpunk .hs-e{border-radius:0;clip-path:polygon(0 0,calc(100% - .57em) 0,100% .57em,100% 100%,0 100%)}
+.hs-cyberpunk .hs-t{font-family:"HS CP","Rajdhani",sans-serif;font-size:1.15em}
+.hs-cyberpunk .hs-e.now{box-shadow:none;border-color:var(--hs-accent);background:linear-gradient(90deg,var(--hs-accent-soft),var(--hs-row) 60%)}
+.hs-cyberpunk[data-dir="left"] .hs-e.now,.hs-cyberpunk[data-dir="right"] .hs-e.now{background:linear-gradient(0deg,var(--hs-accent-soft),var(--hs-row) 60%)}
+
+.hs-ff{--hs-row:transparent;--hs-text:#fff;--hs-muted:#c9d0f4}
+.hs-ff .hs-list{background:linear-gradient(180deg,#2a3ab8,#0f1a6a 55%,#09114a);border:2px solid #eef1fb;border-radius:.57em;
+  box-shadow:0 0 0 1px #3b4590,0 .3em .7em rgba(0,0,0,.5);padding:.43em;gap:0}
+.hs-ff .hs-e{height:2.3em}
+.hs-ff .hs-t{font-family:"HS FF",serif;text-shadow:1px 1px 0 #000}
+.hs-ff .hs-e.now{box-shadow:none}
+.hs-ff .hs-e.now .hs-t{color:var(--hs-accent)}
+.hs-ff .hs-e.now::before{content:"";flex:none;width:1.15em;height:.86em;margin-right:-.3em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M0 3h9V0l7 6-7 6V9H0z' fill='%23fff' stroke='%23000'/%3E%3C/svg%3E") no-repeat center/contain}
+.hs-ff[data-dir="left"] .hs-e.now,.hs-ff[data-dir="right"] .hs-e.now{box-shadow:inset 0 -3px 0 var(--hs-accent)}
+.hs-ff[data-dir="left"] .hs-e.now::before,.hs-ff[data-dir="right"] .hs-e.now::before{display:none}
+
+.hs-wow{--hs-row:rgba(14,10,6,.86);--hs-text:#f3e3bf;--hs-muted:#b59a6b}
+.hs-wow .hs-e{border:1px solid #6b4e24;border-radius:4px}
+.hs-wow .hs-t{font-family:"HS WoW",serif;font-weight:400;font-size:1.07em}
+.hs-wow .hs-e.now{box-shadow:inset 0 0 0 1px #000,inset 3px 0 0 var(--hs-accent)}
+.hs-wow[data-dir="left"] .hs-e.now,.hs-wow[data-dir="right"] .hs-e.now{box-shadow:inset 0 0 0 1px #000,inset 0 -3px 0 var(--hs-accent)}
+
+/* a custom theme from the themes folder */
+.hs-custom{--hs-row:var(--hs-t-row,rgba(20,22,26,.86));--hs-text:var(--hs-t-text,#e8eaef);--hs-muted:var(--hs-t-muted,#8b919d)}
+.hs-custom .hs-e{border:1px solid var(--hs-t-line2,transparent)}
+
+/* nothing held right now: an empty slot, no accent */
+.hs-e.hs-blank{opacity:.45}
+.hs-e.hs-blank.now{box-shadow:none}
+.hs-cyberpunk .hs-e.hs-blank.now{background:var(--hs-row);border-color:var(--hs-edge)}
+.hs-ff .hs-e.hs-blank.now::before{display:none}
+.hs-wow .hs-e.hs-blank.now{box-shadow:inset 0 0 0 1px #000}
+
+/* PlayStation symbols: one size and stroke for all four */
+.hs-ps svg{width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

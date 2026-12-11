@@ -1,0 +1,241 @@
+{
+ "id": "gamesir-g7-se-white-photo",
+ "name": "GameSir G7 SE White",
+ "family": "gamesir-g7-se",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 661
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#4fc8aa",
+  "label": "#3c4048",
+  "body": "#eceef0",
+  "edge": "#a9adb2"
+ },
+ "highlight": {
+  "color": "#4fc8aa",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4fc8aa",
+  "label": "#3c4048",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#eceef0",
+   "edge": "#a9adb2",
+   "fill": "#4fc8aa",
+   "label": "#3c4048",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MBTN",
+   "label": "M"
+  },
+  {
+   "id": "L4",
+   "label": "L4 (back)"
+  },
+  {
+   "id": "R4",
+   "label": "R4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    590,
+    185
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    539.3,
+    233.7
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    645.7,
+    237
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    593.3,
+    282
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    296.5,
+    174.5
+   ],
+   "w": 36,
+   "h": 28,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    483.5,
+    174.5
+   ],
+   "w": 36,
+   "h": 28,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    194.5
+   ],
+   "r": 30,
+   "label": "Xbox"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    390,
+    254
+   ],
+   "w": 46,
+   "h": 25,
+   "label": "Share"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    186,
+    218.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    495.5,
+    330.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "MBTN",
+   "shape": "pill",
+   "at": [
+    390.5,
+    411.5
+   ],
+   "w": 46,
+   "h": 25,
+   "label": "M",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 113,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 250,
+   "y": 287
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 246,
+   "y": 345
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 211,
+   "y": 322
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 277,
+   "y": 322
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 525,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    184,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    596,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "GameSir",
+ "model": "G7 SE",
+ "default": true
+}

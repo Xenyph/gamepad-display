@@ -9,11 +9,35 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"sync"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
 // ---------- dedicated app window ----------
+
+// App windows this run started, so Quit can close them too.
+var (
+	appWinMu    sync.Mutex
+	appWinProcs []*os.Process
+)
+
+// closeAppWindows closes the app window(s) when the app quits: first it asks every open
+// app page to close itself (this also reaches a window left open from an earlier run),
+// then it ends any window process this run started that is still open.
+func closeAppWindows() {
+	if appHub != nil {
+		appHub.publish("quit", []byte("{}"))
+		time.Sleep(400 * time.Millisecond)
+	}
+	appWinMu.Lock()
+	defer appWinMu.Unlock()
+	for _, p := range appWinProcs {
+		_ = p.Kill() // already-closed windows just return an error
+	}
+	appWinProcs = nil
+}
 
 // openAppWindow shows the interface in its own window (Edge/Chrome "app" mode:
 // no tabs, no address bar). Edge ships with every Windows 10/11 install.
@@ -52,6 +76,9 @@ func openAppWindow() {
 		}
 		cmd := exec.Command(exe, args...)
 		if err := cmd.Start(); err == nil {
+			appWinMu.Lock()
+			appWinProcs = append(appWinProcs, cmd.Process)
+			appWinMu.Unlock()
 			go cmd.Wait()
 			return
 		}
@@ -304,6 +331,7 @@ func runTray() {
 		pTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
 		pDispatchMessageW.Call(uintptr(unsafe.Pointer(&m)))
 	}
+	closeAppWindows()
 	os.Exit(0)
 }
 

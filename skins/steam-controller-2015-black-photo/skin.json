@@ -1,0 +1,234 @@
+{
+ "id": "steam-controller-2015-black-photo",
+ "name": "Valve Steam Controller (2015) Black",
+ "family": "valve-steam-controller-2015",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 695
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#f3f7ff",
+  "edge": "#67696c",
+  "accent": "#66c0f4",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#66c0f4",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#66c0f4",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#f3f7ff",
+   "edge": "#67696c",
+   "fill": "#66c0f4",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "TPL",
+   "label": "Left trackpad click"
+  },
+  {
+   "id": "LG",
+   "label": "Left grip (back)"
+  },
+  {
+   "id": "RG",
+   "label": "Right grip (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    482.5,
+    360
+   ],
+   "r": 22
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    438.5,
+    405.2
+   ],
+   "r": 22
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    527,
+    405.8
+   ],
+   "r": 22
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    483,
+    450
+   ],
+   "r": 22
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    324.5,
+    285
+   ],
+   "w": 46,
+   "h": 22,
+   "label": "Back (\u25c0)"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    455,
+    285
+   ],
+   "w": 46,
+   "h": 22,
+   "label": "Start (\u25b6)"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390.3,
+    273
+   ],
+   "r": 31,
+   "label": "Steam"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    297,
+    399
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "TPL",
+   "shape": "trackpad",
+   "pad": 0,
+   "at": [
+    177.5,
+    293.5
+   ],
+   "w": 193,
+   "h": 195,
+   "path": "M0 97.5A96.5 97.5 0 1 0 193 97.5A96.5 97.5 0 1 0 0 97.5Z",
+   "label": "Left trackpad click",
+   "extra": true
+  },
+  {
+   "id": "RS",
+   "shape": "trackpad",
+   "pad": 1,
+   "at": [
+    604,
+    293.3
+   ],
+   "w": 189,
+   "h": 196,
+   "path": "M0 98.0A94.5 98.0 0 1 0 189 98.0A94.5 98.0 0 1 0 0 98.0Z",
+   "label": "Right trackpad (click = RS click)"
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 115,
+   "y": 116
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 149,
+   "y": 198
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 152,
+   "y": 285
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 86,
+   "y": 267
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 169,
+   "y": 267
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 491,
+   "y": 116
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    204,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    579,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Valve",
+ "model": "Steam Controller (2015)",
+ "default": true
+}

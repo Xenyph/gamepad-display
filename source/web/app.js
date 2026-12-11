@@ -46,7 +46,10 @@
 
   // ---------- saving ----------
   let saveT;
+  let hsPreview = null; // input history preview (Input history tab)
+  let historyOn = false; // feed the preview only while its tab is open
   function save() {
+    if (hsPreview) hsPreview.setConfig(cfg);
     clearTimeout(saveT);
     saveT = setTimeout(() => fetch('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) }), 120);
   }
@@ -97,6 +100,7 @@
     $$('.view').forEach((v) => v.classList.toggle('active', v.dataset.view === name));
     if (name === 'buttons') renderExtras();
     if (name === 'skins') renderSkins();
+    historyOn = name === 'history';
     testOn = name === 'buttons'; renderTest(state);
   }
   $$('.tab').forEach((t) => t.addEventListener('click', () => showView(t.dataset.tab)));
@@ -288,9 +292,56 @@
   });
   $('#deadzone').addEventListener('input', (e) => { cfg.deadzone = +e.target.value; syncSettings(); renderPreview(); save(); });
 
+  // ---------- input history (move list) ----------
+  let historyUrl = location.origin + '/history';
+  const HS_STYLES = GDHistoryView.STYLES;
+  function hsStyleOptions() {
+    const custom = themes.filter((t) => !THEMES.some((x) => x.id === t.id));
+    $('#hsStyle').innerHTML = Object.entries(HS_STYLES).map(([id, s]) => `<option value="${id}">${escapeHtml(s.name)}</option>`).join('') +
+      custom.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)}</option>`).join('');
+  }
+  hsStyleOptions();
+  hsPreview = GDHistoryView.mount($('#hsPreview'), cfg, { themes, defs });
+  hsPreview.demo();
+  function syncHistory() {
+    const h = cfg.history;
+    $('#hsStyle').value = h.style;
+    if ($('#hsStyle').value !== h.style) $('#hsStyle').value = 'dark'; // a custom theme that was removed
+    const plain = GDHistoryView.PLAIN.includes($('#hsStyle').value);
+    $('#hsAccRow').hidden = !plain; $('#hsAccNote').hidden = plain;
+    const accMode = h.accent === 'app' || h.accent === 'style' ? h.accent : 'custom';
+    $$('#hsAccentSeg button').forEach((b) => b.classList.toggle('on', b.dataset.hv === accMode));
+    $('#hsAccentColor').hidden = accMode !== 'custom';
+    if (accMode === 'custom') $('#hsAccentColor').value = h.accent;
+    $$('#hsDirSeg button').forEach((b) => b.classList.toggle('on', b.dataset.hv === h.dir));
+    $$('#hsLabelSeg button').forEach((b) => b.classList.toggle('on', b.dataset.hv === h.labels));
+    $$('#hsTimeSeg button').forEach((b) => b.classList.toggle('on', b.dataset.hv === h.time));
+    $('#hsCount').value = h.count; $('#hsCountVal').textContent = h.count;
+    $('#hsSize').value = h.size; $('#hsSizeVal').textContent = h.size + '%';
+    $('#hsDirs').checked = !!h.dirs; $('#hsFade').checked = !!h.fade;
+  }
+  function setHistory(k, v) { cfg.history[k] = v; syncHistory(); save(); }
+  const segPick = (id, fn) => $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.hv); });
+  $('#hsStyle').addEventListener('change', (e) => setHistory('style', e.target.value));
+  segPick('#hsAccentSeg', (v) => setHistory('accent', v === 'custom' ? ($('#hsAccentColor').value !== '#000000' ? $('#hsAccentColor').value : cfg.accent) : v));
+  $('#hsAccentColor').addEventListener('input', (e) => setHistory('accent', e.target.value));
+  segPick('#hsDirSeg', (v) => setHistory('dir', v));
+  segPick('#hsLabelSeg', (v) => setHistory('labels', v));
+  segPick('#hsTimeSeg', (v) => setHistory('time', v));
+  $('#hsCount').addEventListener('input', (e) => setHistory('count', +e.target.value));
+  $('#hsSize').addEventListener('input', (e) => setHistory('size', +e.target.value));
+  $('#hsDirs').addEventListener('change', (e) => setHistory('dirs', e.target.checked));
+  $('#hsFade').addEventListener('change', (e) => setHistory('fade', e.target.checked));
+  $('#hsCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(historyUrl); toast('History link copied'); } catch (e) { toast(historyUrl); }
+  });
+  syncHistory();
+  $('#hsDemo').addEventListener('click', () => hsPreview.demo());
+
   let overlayUrl = location.origin + '/overlay';
   fetch('/api/info').then((r) => r.json()).then((i) => {
-    overlayUrl = i.overlay; $('#obsUrl').textContent = i.overlay; $('#ver').textContent = 'v' + i.version;
+    overlayUrl = i.overlay; $('#obsUrl').textContent = i.overlay;
+    if (i.history) { historyUrl = i.history; $('#hsUrl').textContent = i.history; } $('#ver').textContent = 'v' + i.version;
     initWhatsNew(i.version);
   }).catch(() => {});
 
@@ -437,10 +488,13 @@
   applyAccent(); applyTheme(); syncAppearance(); syncSettings(); renderList(); renderPreview(); renderSkins(); renderExtras();
   let lastStatus = '';
   GD.connect({
+    // The app was quit (tray menu or Quit button): close this window too
+    quit: () => { window.close(); },
     state: (s, src) => {
       state = s;
       update(s);
       renderTest(s);
+      if (historyOn) hsPreview.update(s);
       const st = `${s.c}|${s.s}|${src}|${s.p}`;
       if (st !== lastStatus) { lastStatus = st; setStatus(s, src); }
       if (detecting) {

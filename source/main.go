@@ -32,6 +32,7 @@ var (
 	baseDir    string // folder that holds the exe, config.json and controllers/
 	appURL     = fmt.Sprintf("http://127.0.0.1:%d/", port)
 	overlayURL = fmt.Sprintf("http://127.0.0.1:%d/overlay", port)
+	historyURL = fmt.Sprintf("http://127.0.0.1:%d/history", port)
 )
 
 // ---------- input state ----------
@@ -58,6 +59,9 @@ type hub struct {
 	clients map[chan []byte]struct{}
 	last    map[string][]byte // last payload per event name, sent to new clients
 }
+
+// appHub is the running event hub (used at quit to tell the app window to close).
+var appHub *hub
 
 func newHub() *hub {
 	return &hub{clients: map[chan []byte]struct{}{}, last: map[string][]byte{}}
@@ -184,6 +188,7 @@ func main() {
 	cfg := &config{}
 	cfg.load()
 	h := newHub()
+	appHub = h
 	raw, _ := cfg.get()
 	h.publish("config", raw)
 	initUpdates(raw) // optional, once per start, only if the user opted in
@@ -201,6 +206,7 @@ func main() {
 		static.ServeHTTP(w, r)
 	})
 	mux.HandleFunc("/overlay", func(w http.ResponseWriter, r *http.Request) { serveFile(w, sub, "overlay.html") })
+	mux.HandleFunc("/history", func(w http.ResponseWriter, r *http.Request) { serveFile(w, sub, "history.html") })
 	mux.HandleFunc("/events", h.serve)
 	mux.HandleFunc("/api/config", func(w http.ResponseWriter, r *http.Request) {
 		switch r.Method {
@@ -299,7 +305,7 @@ func main() {
 	mux.HandleFunc("/api/info", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{
-			"overlay": overlayURL, "folder": filepath.Join(baseDir, "controllers"), "version": version,
+			"overlay": overlayURL, "history": historyURL, "folder": filepath.Join(baseDir, "controllers"), "version": version,
 		})
 	})
 
@@ -314,7 +320,7 @@ func main() {
 	runTray() // blocks until Quit
 }
 
-const version = "1.0"
+const version = "1.1"
 
 // localOnly rejects requests that do not target this machine (DNS rebinding guard).
 func localOnly(next http.Handler) http.Handler {
@@ -404,6 +410,34 @@ func userSkins() []byte {
 	return b
 }
 
+// stickJitter is how far (out of 32767) a stick must move before it counts as a change.
+// Most sticks wobble by a few units at rest; without this an untouched controller would
+// still send ~125 updates a second and make every overlay redraw for nothing.
+// 128 is about 0.4% of the travel: far below anything visible on screen.
+const stickJitter = 128
+
+// changed reports whether s differs from the last published state in a way worth sending.
+// Sticks are compared with a small tolerance against the last *published* value, so slow
+// real movement still adds up and gets sent; everything else must match exactly.
+func changed(last, s PadState) bool {
+	near := func(a, b int16) bool {
+		d := int(a) - int(b)
+		return d <= stickJitter && d >= -stickJitter
+	}
+	// a stick that returns exactly to center (or reaches the edge) is always sent
+	exact := func(a, b int16) bool { return a == b || (b != 0 && b != 32767 && b != -32768 && b != -32767) }
+	if !near(last.LX, s.LX) || !near(last.LY, s.LY) || !near(last.RX, s.RX) || !near(last.RY, s.RY) {
+		return true
+	}
+	if !exact(last.LX, s.LX) || !exact(last.LY, s.LY) || !exact(last.RX, s.RX) || !exact(last.RY, s.RY) {
+		return true
+	}
+	a, b := last, s
+	a.LX, a.LY, a.RX, a.RY = 0, 0, 0, 0
+	b.LX, b.LY, b.RX, b.RY = 0, 0, 0, 0
+	return a != b
+}
+
 // pollInput reads XInput at 125 Hz and publishes only when something changed.
 func pollInput(cfg *config, h *hub) {
 	var last PadState
@@ -414,7 +448,7 @@ func pollInput(cfg *config, h *hub) {
 		_, player := cfg.get()
 		s := readPads(player)
 		s.T = getTouch()
-		if first || s != last {
+		if first || changed(last, s) {
 			b, _ := json.Marshal(s)
 			h.publish("state", b)
 			last, first = s, false

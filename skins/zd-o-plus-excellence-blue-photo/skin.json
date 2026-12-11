@@ -1,0 +1,232 @@
+{
+ "id": "zd-o-plus-excellence-blue-photo",
+ "name": "ZD Gaming O+ Excellence Blue",
+ "family": "zd-o-plus-excellence",
+ "variant": "Blue",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 675
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#f6feff",
+  "edge": "#878b8c",
+  "accent": "#f4b860",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#f4b860",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f4b860",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#f6feff",
+   "edge": "#878b8c",
+   "fill": "#f4b860",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MODE",
+   "label": "Mode"
+  },
+  {
+   "id": "M1",
+   "label": "M1 (back)"
+  },
+  {
+   "id": "M2",
+   "label": "M2 (back)"
+  },
+  {
+   "id": "M3",
+   "label": "M3 (back)"
+  },
+  {
+   "id": "M4",
+   "label": "M4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    587.8,
+    207
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    536,
+    258.3
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    642.5,
+    259
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    589.5,
+    309.5
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    314.2,
+    241.2
+   ],
+   "r": 16,
+   "label": "-"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    463.3,
+    242
+   ],
+   "r": 16,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    388.8,
+    244
+   ],
+   "r": 28,
+   "label": "Home"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    184.5,
+    241.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    495,
+    358
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 107,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 235,
+   "y": 294
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 235,
+   "y": 366
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 201,
+   "y": 322
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 280,
+   "y": 321
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 487,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    201,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    581,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  },
+  {
+   "id": "MODE",
+   "shape": "overlay",
+   "src": "mode.png",
+   "x": 360,
+   "y": 281,
+   "label": "Mode",
+   "extra": true
+  }
+ ],
+ "brand": "ZD Gaming",
+ "model": "O+ Excellence"
+}

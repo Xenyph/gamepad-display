@@ -1,0 +1,233 @@
+{
+ "id": "steelseries-aeon-pro-black-photo",
+ "name": "SteelSeries Aeon Pro Black",
+ "family": "steelseries-aeon-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 653
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#ff7a1a",
+  "label": "#d8d8dc",
+  "body": "#2b2c2f",
+  "edge": "#111214"
+ },
+ "highlight": {
+  "color": "#ff7a1a",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#ff7a1a",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2b2c2f",
+   "edge": "#111214",
+   "fill": "#ff7a1a",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "P1",
+   "label": "Back paddle 1"
+  },
+  {
+   "id": "P2",
+   "label": "Back paddle 2"
+  },
+  {
+   "id": "P3",
+   "label": "Back paddle 3"
+  },
+  {
+   "id": "P4",
+   "label": "Back paddle 4"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    602,
+    233.3
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    550,
+    284.8
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    655,
+    287.3
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    602.3,
+    338.6
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    280,
+    507.3
+   ],
+   "w": 70,
+   "h": 24,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    502,
+    507.3
+   ],
+   "w": 70,
+   "h": 24,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    301.3
+   ],
+   "r": 29,
+   "label": "Xbox"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    390,
+    506.3
+   ],
+   "w": 86,
+   "h": 26,
+   "label": "Share"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    173.5,
+    283.3
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    498.5,
+    410.3
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 95,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 246,
+   "y": 343
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 246,
+   "y": 406
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 206,
+   "y": 383
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 269,
+   "y": 383
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 507,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    184,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    597,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "SteelSeries",
+ "model": "Aeon Pro",
+ "default": true
+}

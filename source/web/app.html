@@ -6,6 +6,7 @@
 <title>Gamepad Display</title>
 <link rel="icon" href="/icon.ico?v=logo3" sizes="any">
 <link rel="icon" type="image/png" sizes="256x256" href="/img/logo-256.png?v=logo3">
+<link rel="stylesheet" href="/history.css">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -18,6 +19,7 @@
     <button class="tab active" data-tab="overlay">Overlay</button>
     <button class="tab" data-tab="skins">Skins</button>
     <button class="tab" data-tab="buttons">Buttons</button>
+    <button class="tab" data-tab="history">Input history</button>
   </nav>
   <div class="top-right">
     <div class="status" id="status"><i></i><span>No controller</span></div>
@@ -82,6 +84,46 @@
       <div class="h2">Input test</div>
       <div class="chips" id="chips"></div>
       <div class="axes" id="axes"></div>
+    </div>
+  </section>
+
+  <!-- INPUT HISTORY -->
+  <section class="view" data-view="history">
+    <div class="page wide">
+      <div class="h1">Input history</div>
+      <p class="sub wide">A fighting-game style move list of what you press, as its own OBS source. Pick how it looks on the left; the preview shows exactly what OBS will show.</p>
+      <div class="hs-layout">
+          <div class="card hs-card" id="hsCard">
+            <div class="h2">Add to OBS</div>
+            <p class="sub mb">Add a <b>Browser</b> source with this link (any size, the background is transparent).</p>
+            <div class="row hs-link"><code id="hsUrl">http://127.0.0.1:7531/history</code><button class="btn sm" id="hsCopy">Copy</button></div>
+            <div class="h2 mt">Look</div>
+            <div class="field"><label>Style</label></div>
+            <select id="hsStyle"></select>
+            <div class="field mt"><label>Accent color</label></div>
+            <p class="sub hs-acc-note" id="hsAccNote" hidden>This style uses its own colors.</p>
+            <div class="row hs-acc" id="hsAccRow">
+              <div class="seg" id="hsAccentSeg"><button data-hv="style">Style's own</button><button data-hv="app">Same as app</button><button data-hv="custom">Custom</button></div>
+              <input type="color" id="hsAccentColor" hidden>
+            </div>
+            <div class="field mt"><label>Button names</label></div>
+            <div class="seg" id="hsLabelSeg"><button data-hv="auto">Same as overlay</button><button data-hv="xbox">Xbox</button><button data-hv="ps">PlayStation</button></div>
+            <div class="field mt"><label>Newest entry</label></div>
+            <div class="seg" id="hsDirSeg"><button data-hv="top">↓ Top</button><button data-hv="bottom">↑ Bottom</button><button data-hv="left">→ Left</button><button data-hv="right">← Right</button></div>
+            <div class="field mt"><label>Held time</label></div>
+            <div class="seg" id="hsTimeSeg"><button data-hv="ms">Milliseconds</button><button data-hv="frames">Frames</button><button data-hv="sec">Seconds</button><button data-hv="off">Off</button></div>
+            <div class="field mt"><label>Entries shown <b id="hsCountVal"></b></label><input type="range" min="4" max="20" step="1" id="hsCount"></div>
+            <div class="field mt"><label>Size <b id="hsSizeVal"></b></label><input type="range" min="50" max="200" step="5" id="hsSize"></div>
+            <div class="toggles mt">
+              <label class="switch"><input type="checkbox" id="hsDirs"><span></span>Show stick / D-pad directions</label>
+              <label class="switch"><input type="checkbox" id="hsFade"><span></span>Fade older entries</label>
+            </div>
+          </div>
+        <div class="hs-side">
+          <div class="hs-prev" id="hsPreview"></div>
+          <div class="row hs-prev-foot"><span class="sub">Press buttons on your controller to try it. The checkerboard is see-through in OBS.</span><button class="btn sm ghost" id="hsDemo">Show sample moves</button></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -205,6 +247,8 @@
 </div>
 <div class="credit"><img src="/img/keystar.png" alt="">Made by Keystar</div>
 <script src="/gamepad.js"></script>
+<script src="/history-core.js"></script>
+<script src="/history.js"></script>
 <script src="/changelog.js"></script>
 <script src="/app.js"></script>
 </body>

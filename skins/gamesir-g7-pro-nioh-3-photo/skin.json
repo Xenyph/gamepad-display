@@ -1,0 +1,224 @@
+{
+ "id": "gamesir-g7-pro-nioh-3-photo",
+ "name": "GameSir G7 Pro 8K Nioh 3",
+ "family": "gamesir-g7-pro",
+ "variant": "Nioh 3",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 657
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#414141",
+  "edge": "#181818",
+  "accent": "#e04a44",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#e04a44",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#e04a44",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#414141",
+   "edge": "#181818",
+   "fill": "#e04a44",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "M",
+   "label": "M"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    588,
+    270
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    640,
+    228
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    536,
+    225
+   ],
+   "r": 25
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    587.5,
+    182.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    298,
+    170
+   ],
+   "r": 16
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    482.5,
+    169.5
+   ],
+   "r": 16
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    189.5
+   ],
+   "r": 28
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    390,
+    243.7
+   ],
+   "w": 46,
+   "h": 23
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    191.0,
+    205.0
+   ],
+   "r": 45,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    490.8,
+    308.8
+   ],
+   "r": 45,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "M",
+   "shape": "pill",
+   "at": [
+    391,
+    386
+   ],
+   "w": 41,
+   "h": 25,
+   "label": "M",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 116,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 242,
+   "y": 271
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 242,
+   "y": 325
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 225,
+   "y": 288
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 279,
+   "y": 288
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 512,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    192,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    588,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ]
+}

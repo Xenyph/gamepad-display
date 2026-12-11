@@ -1,0 +1,247 @@
+{
+ "id": "gamesir-cyclone-2-white-photo",
+ "name": "GameSir Cyclone 2 White",
+ "family": "gamesir-cyclone-2",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 655
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#d9534f",
+  "label": "#4a4652",
+  "body": "#ecebef",
+  "edge": "#a8a6ad"
+ },
+ "highlight": {
+  "color": "#d9534f",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#d9534f",
+  "label": "#4a4652",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#ecebef",
+   "edge": "#a8a6ad",
+   "fill": "#d9534f",
+   "label": "#4a4652",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "SHOT",
+   "label": "Screenshot"
+  },
+  {
+   "id": "MBTN",
+   "label": "M"
+  },
+  {
+   "id": "L4",
+   "label": "L4 (back)"
+  },
+  {
+   "id": "R4",
+   "label": "R4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    585.5,
+    185
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    534.5,
+    231
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    638,
+    233.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    585.5,
+    278.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    286.5,
+    170.7
+   ],
+   "w": 44,
+   "h": 23,
+   "rot": 40,
+   "label": "View (\u2212)"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    493,
+    170.7
+   ],
+   "w": 44,
+   "h": 23,
+   "rot": -40,
+   "label": "Menu (+)"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    167
+   ],
+   "r": 27,
+   "label": "Home"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    195.6,
+    209.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    490.6,
+    310.7
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "SHOT",
+   "shape": "pill",
+   "at": [
+    390,
+    220
+   ],
+   "w": 42,
+   "h": 21,
+   "label": "Screenshot",
+   "extra": true
+  },
+  {
+   "id": "MBTN",
+   "shape": "pill",
+   "at": [
+    389.5,
+    392.5
+   ],
+   "w": 40,
+   "h": 21,
+   "label": "M",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 121,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 261,
+   "y": 279
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 254,
+   "y": 334
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 221,
+   "y": 315
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 283,
+   "y": 315
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 510,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    196,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    584,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "GameSir",
+ "model": "Cyclone 2"
+}

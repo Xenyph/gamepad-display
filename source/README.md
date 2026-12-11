@@ -15,10 +15,11 @@ Windows SmartScreen may warn the first time because the exe isn't signed. Click 
 ## Window
 
 - **Left:** the controllers that have at least one skin.
-- **Top:** the Overlay / Skins / Buttons / Settings tabs, controller status, *Copy OBS link*, the **Theme** menu (app theme + accent color), and quit.
+- **Top:** the Overlay / Skins / Buttons / Input history tabs, Settings, controller status, *Copy OBS link*, the **Theme** menu (app theme + accent color), and quit.
 - **Overlay:** a live preview, plus the skin's own colors or your accent/highlight color, glow, and triggers.
 - **Skins:** the selected controller with its colors (for example Black / White). Click a color to use it.
 - **Buttons:** map paddles and extra buttons, plus an input test.
+- **Input history** *(in testing)*: a fighting-game style move list of your inputs, as its own OBS source (`http://127.0.0.1:7531/history`). Pick its style, accent, Xbox or PlayStation buttons, direction and timing; the preview shows what OBS will show.
 - **Settings:** controller slot (Auto or 1–4), stick deadzone, OBS steps, and the skins folder.
 - **Bottom left:** the app version and **What's new**. After an update, the new notes pop up once when the app starts.
 

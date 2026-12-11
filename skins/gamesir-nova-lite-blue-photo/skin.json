@@ -1,0 +1,234 @@
+{
+ "id": "gamesir-nova-lite-blue-photo",
+ "name": "GameSir Nova Lite Blue",
+ "family": "gamesir-nova-lite",
+ "variant": "Blue",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 637
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#f4b860",
+  "label": "#f0f6ff",
+  "body": "#b9d4ef",
+  "edge": "#535f6b"
+ },
+ "highlight": {
+  "color": "#f4b860",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f4b860",
+  "label": "#f0f6ff",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#b9d4ef",
+   "edge": "#535f6b",
+   "fill": "#f4b860",
+   "label": "#f0f6ff",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MBTN",
+   "label": "M"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    592.5,
+    192
+   ],
+   "r": 26
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    542,
+    237
+   ],
+   "r": 26
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    642,
+    237
+   ],
+   "r": 26
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    592,
+    280.5
+   ],
+   "r": 26
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    314,
+    174
+   ],
+   "w": 42,
+   "h": 22,
+   "rot": 68,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    466,
+    174
+   ],
+   "w": 42,
+   "h": 22,
+   "rot": -68,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390.5,
+    158.5
+   ],
+   "r": 25,
+   "label": "Home"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    390.5,
+    207
+   ],
+   "w": 48,
+   "h": 22,
+   "label": "Screenshot"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    186,
+    206
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    489.5,
+    299.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "MBTN",
+   "shape": "pill",
+   "at": [
+    390.5,
+    369.5
+   ],
+   "w": 48,
+   "h": 22,
+   "label": "M",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 135,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 259,
+   "y": 263
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 259,
+   "y": 318
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 221,
+   "y": 295
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 283,
+   "y": 295
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 537,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    190,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    592,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "GameSir",
+ "model": "Nova Lite"
+}

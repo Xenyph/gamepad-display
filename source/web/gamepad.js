@@ -74,6 +74,8 @@
       labels: 'auto', faceColors: false, glow: true, showTriggers: true, showBack: true,
       skinColors: true,
     },
+    // Input history (move list, /history): its own style, independent of the app theme
+    history: { style: 'dark', accent: 'app', labels: 'auto', dir: 'top', time: 'ms', count: 10, size: 100, dirs: true, fade: true },
     extras: {},
     skins: {},
     theme: 'dark',
@@ -83,6 +85,7 @@
     c = c || {};
     const out = Object.assign({}, DEFAULTS, c);
     out.overlay = Object.assign({}, DEFAULTS.overlay, c.overlay || {});
+    out.history = Object.assign({}, DEFAULTS.history, c.history || {});
     out.extras = Object.assign({}, c.extras || {});
     out.skins = Object.assign({}, c.skins || {});
     return out;
@@ -532,8 +535,20 @@
         if (s.c) handlers.state(s, 'xinput');
         else if (!pollBrowser()) handlers.state(s, 'none');
       });
+      es.addEventListener('quit', () => handlers.quit && handlers.quit());
       es.onerror = () => { handlers.offline && handlers.offline(); };
     };
+    // Same rule as the app (main.go "changed"): ignore stick wobble under ~0.4% so an
+    // untouched controller doesn't redraw the overlay every frame.
+    let lastSent = null;
+    const JIT = 128, EDGE = (v) => v === 0 || Math.abs(v) >= 32767;
+    function changedState(a, b) {
+      if (!a) return true;
+      for (const k of ['lx', 'ly', 'rx', 'ry']) {
+        if (Math.abs(a[k] - b[k]) > JIT || (a[k] !== b[k] && EDGE(b[k]))) return true;
+      }
+      return a.b !== b.b || a.lt !== b.lt || a.rt !== b.rt || JSON.stringify(a.t) !== JSON.stringify(b.t);
+    }
     function readBrowser() {
       const pads = navigator.getGamepads ? navigator.getGamepads() : [];
       for (const p of pads) {
@@ -549,12 +564,12 @@
     function pollBrowser() {
       const s = readBrowser();
       if (s && !rafOn) {
-        rafOn = true;
+        rafOn = true; lastSent = null;
         const loop = () => {
           if (serverConnected) { rafOn = false; return; }
           const st = readBrowser();
-          if (!st) { rafOn = false; handlers.state({ c: false, s: -1, b: 0 }, 'none'); return; }
-          handlers.state(st, 'browser');
+          if (!st) { rafOn = false; lastSent = null; handlers.state({ c: false, s: -1, b: 0 }, 'none'); return; }
+          if (changedState(lastSent, st)) { lastSent = st; handlers.state(st, 'browser'); }
           requestAnimationFrame(loop);
         };
         requestAnimationFrame(loop);
@@ -618,5 +633,5 @@
     return def.skins.find((s) => s.folder === want) || def.skins[0];
   }
 
-  window.GD = { BITS, STANDARD, CONTROLLERS, DEFAULTS, mergeConfig, mount, connect, loadControllers, pickSkin, contrastText };
+  window.GD = { BITS, STANDARD, CONTROLLERS, DEFAULTS, FACE_LABELS, FACE_COLORS, mergeConfig, mount, connect, loadControllers, pickSkin, contrastText };
 })();

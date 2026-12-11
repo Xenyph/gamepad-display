@@ -29,6 +29,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 - Skins for real pro controllers like the Scuf, Void Genesis, GameSir, ZD and DualSense Edge, and your back paddles show up too
 - Change the skin, colors, glow and triggers with a live preview. No CSS or config files to edit
 - Touchpads and trackpads show your fingers on DualShock 4, DualSense and the Steam Controller
+- **New in 1.1: Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox or PlayStation buttons and timing in ms, frames or seconds
 - Nothing to install in OBS. You just paste a link in a Browser source
 - One 7 MB file that runs on your PC. No account, no tracking (the only thing that goes online is an optional update check)
 
@@ -42,18 +43,20 @@ I couldn't find an input overlay that looked good with the controller I actually
 
 | Brand | Models |
 |---|---|
-| **Scuf** | Valor Pro |
+| **Scuf** | Valor Pro, Omega |
 | **Void Gaming** | Void Genesis |
-| **GameSir** | G7 Pro 8K, Tarantula 8K |
-| **ZD Gaming** | Ultimate Legend |
+| **GameSir** | G7 Pro 8K, G7 SE, Tarantula 8K, Cyclone 2, Nova Lite, Super Nova, Tegenaria Lite |
+| **ZD Gaming** | Ultimate Legend, Super Legend, O+ Excellence, Equation Ultra |
+| **Flydigi** | Vader 4 Pro, Vader 5 Pro |
 | **LeadJoy** | Xeno Pro, Saber Pro |
 | **Razer** | Wolverine V4 Pro, Raiju V3 Pro |
 | **8BitDo** | Ultimate 2 Wireless, Ultimate 3, Ultimate 3C Plus, Ultimate 3E |
+| **SteelSeries** | Aeon Pro |
 | **Sony** | DualShock 4, DualSense, DualSense Edge |
-| **Microsoft** | Xbox Series |
-| **Valve** | Steam Controller |
+| **Microsoft** | Xbox Series, Xbox Elite Series 2, Xbox Nano |
+| **Valve** | Steam Controller, Steam Controller (2015) |
 
-**50 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
+**85 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
 ## Quick start
 
@@ -70,12 +73,25 @@ Done! Anything you change in the app shows up in OBS right away. If you close th
 
 You can change pretty much everything from the app: skin, colors, glow, triggers, paddles, app theme and accent color.
 
+### Input history *(in testing)*
+
+Open the **Input history** tab to set up a move list of what you press, like the input display in fighting game training modes. It's its own OBS source: add a **Browser** source with `http://127.0.0.1:7531/history` (any size, the background is transparent). The preview in the tab shows exactly what OBS will show.
+
+- 6 styles (Dark, White, Black, Cyberpunk 2077, Final Fantasy, World of Warcraft) plus your custom themes, separate from the app theme
+- Your own accent color on Dark, White and Black
+- Xbox or PlayStation button names
+- Newest entry at the top, bottom, left or right
+- Held time in milliseconds, frames or seconds, or hidden
+- Number of entries, size, stick/D-pad directions on or off, fading of older entries
+
+This feature is still in testing and needs more work. If something looks off with your controller, tell me in the [Issues](https://github.com/Xenyph/gamepad-display/issues) or on Discord.
+
 If you want to make your own skins or themes, check the [customization guide](docs/customization.md).
 
 ## Roadmap
 
 - [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
-- [ ] Input history (a row of your last inputs, for fighting games and tutorials)
+- [x] Input history (in testing since 1.1: polishing it with your feedback, more styles later)
 - [ ] More app themes
 - [ ] Better Steam Controller support
 
@@ -150,7 +166,7 @@ The only time it goes online is the update check, and only if you say yes when t
 
 ## Disclaimer
 
-Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, LeadJoy, Razer, 8BitDo or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
+Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
 
 The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/gamepad-display/issues) and I'll take it down.
 

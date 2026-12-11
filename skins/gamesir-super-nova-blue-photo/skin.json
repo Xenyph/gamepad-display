@@ -1,0 +1,247 @@
+{
+ "id": "gamesir-super-nova-blue-photo",
+ "name": "GameSir Super Nova Blue",
+ "family": "gamesir-super-nova",
+ "variant": "Blue",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 638
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#e98ad0",
+  "label": "#d8d8dc",
+  "body": "#434749",
+  "edge": "#1e1f20"
+ },
+ "highlight": {
+  "color": "#e98ad0",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#e98ad0",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#434749",
+   "edge": "#1e1f20",
+   "fill": "#e98ad0",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "HOME2",
+   "label": "Home (house)"
+  },
+  {
+   "id": "MBTN",
+   "label": "M"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    592,
+    194
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    542.5,
+    238
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    642,
+    240
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    592,
+    283
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    314,
+    169
+   ],
+   "r": 16,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    466,
+    169
+   ],
+   "r": 16,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    391,
+    169.5
+   ],
+   "r": 27,
+   "label": "Home (logo)"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    342,
+    208.5
+   ],
+   "w": 50,
+   "h": 23,
+   "label": "Capture"
+  },
+  {
+   "id": "HOME2",
+   "shape": "pill",
+   "at": [
+    438,
+    208.5
+   ],
+   "w": 50,
+   "h": 23,
+   "label": "Home (house)",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    187.5,
+    213
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    489.5,
+    310
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "MBTN",
+   "shape": "pill",
+   "at": [
+    390.5,
+    373
+   ],
+   "w": 48,
+   "h": 24,
+   "label": "M",
+   "extra": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 136,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 258,
+   "y": 263
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 258,
+   "y": 320
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 219,
+   "y": 296
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 283,
+   "y": 296
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 537,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    190,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    590,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "GameSir",
+ "model": "Super Nova",
+ "default": true
+}

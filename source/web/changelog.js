@@ -2,6 +2,18 @@
 // the first time it starts after an update (version comes from main.go).
 window.GD_CHANGELOG = [
   {
+    version: '1.1',
+    date: '2026-12-12',
+    title: 'Input history and 31 new skins',
+    items: [
+      'New: Input history (in testing). A fighting-game style move list of what you press, as its own OBS source. Set it up in the new Input history tab: style, accent color, Xbox or PlayStation buttons, where the newest entry goes, held time in ms, frames or seconds, size and more. It still needs work, so tell me on Discord or GitHub how it behaves with your controller.',
+      '31 new skins and 12 new controllers: Flydigi Vader 4 Pro and Vader 5 Pro, GameSir G7 SE, Nova Lite, Super Nova, Tegenaria Lite and Cyclone 2, four new GameSir G7 Pro editions, Xbox Nano, SteelSeries Aeon Pro, the 2015 Steam Controller, and ZD Gaming Equation Ultra, O+ Excellence and Super Legend.',
+      'Lighter on your PC: a controller you are not touching no longer makes the overlay redraw over and over.',
+      'Quit from the tray icon now closes the app window too.',
+      'New logo for the app and its icon.',
+    ],
+  },
+  {
     version: '1.0',
     date: '2026-11-12',
     title: 'First release',

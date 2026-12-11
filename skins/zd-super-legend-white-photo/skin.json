@@ -1,0 +1,233 @@
+{
+ "id": "zd-super-legend-white-photo",
+ "name": "ZD Gaming Super Legend White",
+ "family": "zd-super-legend",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 649
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#fdfdfd",
+  "edge": "#6b6b6b",
+  "accent": "#4fb6c9",
+  "label": "#3c4048"
+ },
+ "highlight": {
+  "color": "#4fb6c9",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4fb6c9",
+  "label": "#3c4048",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#fdfdfd",
+   "edge": "#6b6b6b",
+   "fill": "#4fb6c9",
+   "label": "#3c4048",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MODE",
+   "label": "Mode"
+  },
+  {
+   "id": "M1",
+   "label": "M1 (back)"
+  },
+  {
+   "id": "M2",
+   "label": "M2 (back)"
+  },
+  {
+   "id": "M3",
+   "label": "M3 (back)"
+  },
+  {
+   "id": "M4",
+   "label": "M4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    582,
+    175
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    532.5,
+    215
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    636,
+    220
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    586.5,
+    259
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    318,
+    170
+   ],
+   "r": 15,
+   "label": "-"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    461.7,
+    170
+   ],
+   "r": 15,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    389,
+    202.5
+   ],
+   "w": 34,
+   "h": 13,
+   "label": "Home"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    189.5,
+    184
+   ],
+   "r": 44,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    495,
+    282
+   ],
+   "r": 44,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 116,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 238,
+   "y": 233
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 238,
+   "y": 298
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 203,
+   "y": 262
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 279,
+   "y": 262
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 513,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    192,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    588,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  },
+  {
+   "id": "MODE",
+   "shape": "overlay",
+   "src": "mode.png",
+   "x": 358,
+   "y": 213,
+   "label": "Mode",
+   "extra": true
+  }
+ ],
+ "brand": "ZD Gaming",
+ "model": "Super Legend"
+}

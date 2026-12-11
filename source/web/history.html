@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gamepad Display input history</title>
+<link rel="stylesheet" href="/history.css">
+<style>html,body{margin:0;background:transparent;overflow:hidden}#hist{position:absolute;left:12px;top:12px}</style>
+</head>
+<body>
+<div id="hist"></div>
+<script src="/gamepad.js"></script>
+<script src="/history-core.js"></script>
+<script src="/history.js"></script>
+<script>
+(async function () {
+  const el = document.getElementById('hist');
+  let themes = [], defs = null, view = null, last = null;
+  try { themes = await (await fetch('/api/themes')).json(); } catch (e) { /* none */ }
+  try { defs = await GD.loadControllers(); } catch (e) { /* built-in list */ }
+  // Bottom / right: anchor the list to the bottom / right of the OBS source
+  function place(h) {
+    el.style.left = el.style.right = el.style.top = el.style.bottom = '';
+    if (h.dir === 'right') el.style.right = '12px'; else el.style.left = '12px';
+    if (h.dir === 'bottom') el.style.bottom = '12px'; else el.style.top = '12px';
+  }
+  GD.connect({
+    config: (raw) => {
+      const cfg = GD.mergeConfig(raw);
+      place(cfg.history);
+      if (!view) { view = GDHistoryView.mount(el, cfg, { themes, defs }); if (last) view.update(last); }
+      else view.setConfig(cfg);
+    },
+    state: (s) => { last = s; if (view) view.update(s); },
+  });
+})();
+</script>
+</body>
+</html>

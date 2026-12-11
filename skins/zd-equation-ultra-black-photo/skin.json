@@ -1,0 +1,242 @@
+{
+ "id": "zd-equation-ultra-black-photo",
+ "name": "ZD Gaming Equation Ultra Black",
+ "family": "zd-equation-ultra",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 637
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "body": "#7e7e7e",
+  "edge": "#333333",
+  "accent": "#5aa9e6",
+  "label": "#d8d8dc"
+ },
+ "highlight": {
+  "color": "#5aa9e6",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#5aa9e6",
+  "label": "#d8d8dc",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#7e7e7e",
+   "edge": "#333333",
+   "fill": "#5aa9e6",
+   "label": "#d8d8dc",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MODE",
+   "label": "Mode"
+  },
+  {
+   "id": "M1",
+   "label": "M1 (top left)"
+  },
+  {
+   "id": "M2",
+   "label": "M2 (top right)"
+  },
+  {
+   "id": "P1",
+   "label": "P1 (back)"
+  },
+  {
+   "id": "P2",
+   "label": "P2 (back)"
+  },
+  {
+   "id": "P3",
+   "label": "P3 (back)"
+  },
+  {
+   "id": "P4",
+   "label": "P4 (back)"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    627,
+    191
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    580,
+    238
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    676,
+    239
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    627,
+    286
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    296,
+    200
+   ],
+   "r": 16,
+   "label": "-"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    482,
+    200
+   ],
+   "r": 16,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    388.5,
+    246
+   ],
+   "w": 46,
+   "h": 16,
+   "label": "Home"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    263.5,
+    317
+   ],
+   "r": 44,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    511,
+    317
+   ],
+   "r": 44,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 100,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 121,
+   "y": 170
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 121,
+   "y": 229
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 81,
+   "y": 206
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 144,
+   "y": 206
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 522,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    179,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    602,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  },
+  {
+   "id": "MODE",
+   "shape": "overlay",
+   "src": "mode.png",
+   "x": 359,
+   "y": 272,
+   "label": "Mode",
+   "extra": true
+  }
+ ],
+ "brand": "ZD Gaming",
+ "model": "Equation Ultra",
+ "default": true
+}

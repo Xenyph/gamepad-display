@@ -1,0 +1,214 @@
+{
+ "id": "xbox-nano-white-photo",
+ "name": "Microsoft Xbox Nano White",
+ "family": "microsoft-xbox-nano",
+ "variant": "White",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 505
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#62bd3c",
+  "label": "#3c4048",
+  "body": "#eceef0",
+  "edge": "#a9adb2"
+ },
+ "highlight": {
+  "color": "#62bd3c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#62bd3c",
+  "label": "#3c4048",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#eceef0",
+   "edge": "#a9adb2",
+   "fill": "#62bd3c",
+   "label": "#3c4048",
+   "travel": 3
+  }
+ },
+ "extras": [],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    624,
+    197
+   ],
+   "r": 29
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    572.5,
+    249
+   ],
+   "r": 29
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    676,
+    249
+   ],
+   "r": 29
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    624.5,
+    300
+   ],
+   "r": 29
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    320.5,
+    249
+   ],
+   "r": 20,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    460,
+    248
+   ],
+   "r": 20,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390,
+    193
+   ],
+   "r": 34,
+   "label": "Xbox"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    390,
+    277
+   ],
+   "w": 44,
+   "h": 20,
+   "label": "Action"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    156,
+    247
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    500,
+    352.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 49,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 249,
+   "y": 283
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 249,
+   "y": 348
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 203,
+   "y": 321
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 274,
+   "y": 321
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 518,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    156,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    624,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Microsoft",
+ "model": "Xbox Nano",
+ "default": true
+}
