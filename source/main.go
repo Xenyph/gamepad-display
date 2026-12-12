@@ -29,7 +29,7 @@ const (
 var webFS embed.FS
 
 var (
-	baseDir    string // folder that holds the exe, config.json and controllers/
+	baseDir    string // the user's own files: config.json, log, controllers/, skins/, themes/ (see paths.go)
 	appURL     = fmt.Sprintf("http://127.0.0.1:%d/", port)
 	overlayURL = fmt.Sprintf("http://127.0.0.1:%d/overlay", port)
 	historyURL = fmt.Sprintf("http://127.0.0.1:%d/history", port)
@@ -165,12 +165,12 @@ func main() {
 	noWindow := flag.Bool("nowindow", false, "start in the tray without opening the window")
 	flag.Parse()
 
-	exe, err := os.Executable()
-	if err == nil {
-		baseDir = filepath.Dir(exe)
-	} else {
-		baseDir, _ = os.Getwd()
+	exeDir, _ := os.Getwd()
+	if exe, err := os.Executable(); err == nil {
+		exeDir = filepath.Dir(exe)
 	}
+	setupDirs(exeDir, os.Getenv("LOCALAPPDATA"))
+	_ = os.MkdirAll(baseDir, 0755)
 	if f, err := os.OpenFile(filepath.Join(baseDir, "gamepad-display.log"), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644); err == nil {
 		log.SetOutput(f)
 	}
@@ -257,7 +257,7 @@ func main() {
 		w.Write(userSkins())
 	})
 	// no-cache: the window and OBS always revalidate skin files, so edited skins show up right away
-	skinFiles := http.StripPrefix("/skins/", http.FileServer(http.Dir(filepath.Join(baseDir, "skins"))))
+	skinFiles := http.StripPrefix("/skins/", http.FileServer(skinFS()))
 	mux.Handle("/skins/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
 		skinFiles.ServeHTTP(w, r)
@@ -320,7 +320,7 @@ func main() {
 	runTray() // blocks until Quit
 }
 
-const version = "1.1"
+const version = "1.2"
 
 // localOnly rejects requests that do not target this machine (DNS rebinding guard).
 func localOnly(next http.Handler) http.Handler {
@@ -391,8 +391,19 @@ func wowFontPaths() []string {
 }
 
 // userSkins returns every skins/<folder>/skin.json with its folder name and URL base added.
+// The user's own skin folders come first and win over a bundled folder with the same name.
 func userSkins() []byte {
-	files, _ := filepath.Glob(filepath.Join(baseDir, "skins", "*", "skin.json"))
+	var files []string
+	seen := map[string]bool{}
+	for _, d := range skinDirs() {
+		fs, _ := filepath.Glob(filepath.Join(d, "*", "skin.json"))
+		for _, f := range fs {
+			if k := strings.ToLower(filepath.Base(filepath.Dir(f))); !seen[k] {
+				seen[k] = true
+				files = append(files, f)
+			}
+		}
+	}
 	out := []map[string]any{}
 	for _, f := range files {
 		b, err := os.ReadFile(f)

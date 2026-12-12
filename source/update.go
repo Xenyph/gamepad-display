@@ -5,8 +5,9 @@ package main
 // Runs at most once per app start, and only if the user said yes ("updates": "auto"
 // in config.json). It makes one anonymous request to GitHub's public API asking for
 // the latest release and compares its version with this one. Nothing about the user
-// (settings, controller, skins, IDs) is sent. Nothing is downloaded or installed:
-// the app only shows a notice with a link to the release page.
+// (settings, controller, skins, IDs) is sent. The portable version only shows a notice
+// with a link to the release page. The installed version can also update itself, but
+// only when the user clicks "Update now" (see updater.go).
 
 import (
 	"encoding/json"
@@ -25,10 +26,17 @@ const releasesPage = "https://github.com/Xenyph/gamepad-display/releases/latest"
 var releasesAPI = "https://api.github.com/repos/Xenyph/gamepad-display/releases/latest"
 
 type updateInfo struct {
-	State   string `json:"state"` // ask | off | checking | latest | available | error
+	State   string `json:"state"` // ask | off | checking | latest | available | error | downloading | installing
 	Current string `json:"current"`
 	Latest  string `json:"latest,omitempty"`
 	URL     string `json:"url,omitempty"`
+	// The release's installer (1.2+ releases), only from the project's release downloads
+	Installer string `json:"-"`
+	Digest    string `json:"-"` // sha256 hex GitHub lists for that file
+	// Filled in when served: this copy is installed and the release has an installer
+	CanInstall bool   `json:"canInstall"`
+	Installed  bool   `json:"installed"`
+	Problem    string `json:"problem,omitempty"` // why "Update now" failed
 }
 
 var upd struct {
@@ -109,6 +117,11 @@ func checkGitHub() updateInfo {
 		URL        string `json:"html_url"`
 		Draft      bool   `json:"draft"`
 		Prerelease bool   `json:"prerelease"`
+		Assets     []struct {
+			Name   string `json:"name"`
+			URL    string `json:"browser_download_url"`
+			Digest string `json:"digest"`
+		} `json:"assets"`
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&rel); err != nil || rel.Tag == "" {
 		return out
@@ -122,6 +135,12 @@ func checkGitHub() updateInfo {
 	out.URL = releasesPage
 	if strings.HasPrefix(rel.URL, "https://github.com/Xenyph/gamepad-display/releases/") {
 		out.URL = rel.URL
+	}
+	for _, a := range rel.Assets {
+		d := strings.TrimPrefix(a.Digest, "sha256:")
+		if a.Name == installerName && strings.HasPrefix(a.URL, installerPrefix) && len(d) == 64 && strings.HasPrefix(a.Digest, "sha256:") {
+			out.Installer, out.Digest = a.URL, strings.ToLower(d)
+		}
 	}
 	if !rel.Draft && !rel.Prerelease && compareVersions(latest, version) > 0 {
 		out.State = "available"
@@ -156,7 +175,27 @@ func registerUpdateRoutes(mux *http.ServeMux, cfg *config) {
 	mux.HandleFunc("/api/update", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
-		json.NewEncoder(w).Encode(getUpdate())
+		i := getUpdate()
+		i.Installed = installed
+		i.CanInstall = installed && i.Installer != "" && (i.State == "available" || i.State == "downloading" || i.State == "installing")
+		json.NewEncoder(w).Encode(i)
+	})
+	// "Update now" (installed version only): download the release's installer, check it
+	// against GitHub's fingerprint, start it and quit so it can replace the app.
+	mux.HandleFunc("/api/update/install", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost {
+			w.WriteHeader(405)
+			return
+		}
+		i := getUpdate()
+		if !installed || i.State != "available" || i.Installer == "" {
+			http.Error(w, "no update to install", 400)
+			return
+		}
+		i.State, i.Problem = "downloading", ""
+		setUpdate(i)
+		go installUpdate(i)
+		w.WriteHeader(204)
 	})
 	// Called once, right after the user answers "yes" in the first-start popup.
 	// Settings changes only apply on the next start, so the app never checks during use.

@@ -419,11 +419,23 @@
       if (i.state === 'checking' && n < 20) setTimeout(() => pollUpdate(n + 1), 1000);
     }).catch(() => {});
   }
+  let updLaterThisRun = false; // "Later": hide the notice until the next start
   function showUpdate() {
     const i = updInfo || {};
-    const avail = i.state === 'available';
-    $('#updText').textContent = avail ? `Gamepad Display v${i.latest} is out` : '';
-    $('#updBar').hidden = !avail || cfg.skipUpdate === i.latest;
+    const avail = i.state === 'available', busy = i.state === 'downloading' || i.state === 'installing';
+    const one = !!i.canInstall; // installed copy + the release has an installer: one-click update
+    let text = '';
+    if (i.state === 'downloading') text = `Downloading v${i.latest}…`;
+    else if (i.state === 'installing') text = `Installing v${i.latest}… the app will restart`;
+    else if (avail && i.problem) text = `Update failed: ${i.problem}`;
+    else if (avail) text = `Gamepad Display v${i.latest} is out`;
+    $('#updText').textContent = text;
+    $('#updNow').hidden = !avail || !one;
+    $('#updNow').textContent = i.problem ? 'Try again' : 'Update now';
+    $('#updGet').hidden = !avail || (one && !i.problem);
+    $('#updGet').textContent = one ? 'Download instead' : 'Download';
+    $('#updLater').hidden = $('#updSkip').hidden = !avail;
+    $('#updBar').hidden = !(busy || (avail && !updLaterThisRun && cfg.skipUpdate !== i.latest));
     if (avail) { $('#verDot').hidden = false; $('#whatsNewBtn').title = `v${i.latest} is available`; }
     syncUpdates();
   }
@@ -431,7 +443,10 @@
     const i = updInfo || {};
     $('#updToggle').checked = cfg.updates === 'auto';
     let t = '';
-    if (i.state === 'available') t = `<b>v${i.latest}</b> is available. <a href="#" id="updLink">Download it from GitHub</a>`;
+    if (i.state === 'available' && i.canInstall) t = `<b>v${i.latest}</b> is available. <a href="#" id="updInstall">Update now</a> (the app restarts, your settings stay)`;
+    else if (i.state === 'available') t = `<b>v${i.latest}</b> is available. <a href="#" id="updLink">Download it from GitHub</a>`;
+    else if (i.state === 'downloading') t = `Downloading v${i.latest}…`;
+    else if (i.state === 'installing') t = `Installing v${i.latest}…`;
     else if (i.state === 'latest') t = `You're on the latest version (v${i.current}).`;
     else if (i.state === 'checking') t = 'Checking…';
     else if (i.state === 'error') t = "Couldn't reach GitHub at startup. It will try again next time.";
@@ -439,10 +454,24 @@
     else t = `Update checks are off. You're on v${i.current || appVersion}.`;
     $('#updStatus').innerHTML = t;
     const l = $('#updLink'); if (l) l.addEventListener('click', (e) => { e.preventDefault(); openRelease(); });
+    const n = $('#updInstall'); if (n) n.addEventListener('click', (e) => { e.preventDefault(); installNow(); });
+  }
+  // Installed version: download + install the new version (only when the user clicks)
+  function installNow() {
+    fetch('/api/update/install', { method: 'POST' }).then(() => {
+      updInfo = Object.assign({}, updInfo, { state: 'downloading', problem: '' }); showUpdate();
+      const poll = () => fetch('/api/update').then((r) => r.json()).then((i) => {
+        updInfo = i; showUpdate();
+        if (i.state === 'downloading' || i.state === 'installing') setTimeout(poll, 700);
+      }).catch(() => { /* the app quit to install: expected */ });
+      setTimeout(poll, 500);
+    });
   }
   function openRelease() { fetch('/api/update/open', { method: 'POST' }); }
   $('#updGet').addEventListener('click', openRelease);
-  $('#updLater').addEventListener('click', () => { cfg.skipUpdate = (updInfo || {}).latest; save(); showUpdate(); });
+  $('#updNow').addEventListener('click', installNow);
+  $('#updLater').addEventListener('click', () => { updLaterThisRun = true; showUpdate(); });
+  $('#updSkip').addEventListener('click', () => { cfg.skipUpdate = (updInfo || {}).latest; save(); showUpdate(); });
   $('#updToggle').addEventListener('change', (e) => { cfg.updates = e.target.checked ? 'auto' : 'off'; save(); syncUpdates(); });
   pollUpdate();
   $('#whatsNewBtn').addEventListener('click', () => openWhatsNew('all'));

@@ -2,6 +2,18 @@
 // the first time it starts after an update (version comes from main.go).
 window.GD_CHANGELOG = [
   {
+    version: '1.2',
+    date: '2026-12-12',
+    title: 'Installer and one-click updates',
+    items: [
+      'New installer (GamepadDisplay-Setup.exe): choose where to install it, for just you or everyone on the PC, with a Start menu entry and an optional desktop shortcut. The zip is now called the Portable version and works like before.',
+      'One-click updates for the installed version: when a new version is out, click Update now. The app downloads it from GitHub, checks it, installs it in the same folder and restarts. Nothing is downloaded unless you click.',
+      'The installed version keeps your settings and your own skins in your user folder (%LOCALAPPDATA%\\GamepadDisplay), so they stay when you update or uninstall.',
+      'The update notice now has Later (until the next start) and Skip this version.',
+      'The app now shows its name, publisher and version in Windows (file Properties).',
+    ],
+  },
+  {
     version: '1.1',
     date: '2026-12-12',
     title: 'Input history and 31 new skins',

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"errors"
 	"math"
 	"os"
 	"os/exec"
@@ -41,3 +42,7 @@ func runTray()               { select {} }
 func quitApp()               { os.Exit(0) }
 
 func sdlGetTouch() Touch { return Touch{} }
+
+func runInstaller(path string, allUsers bool) error {
+	return errors.New("updating is only supported on Windows")
+}

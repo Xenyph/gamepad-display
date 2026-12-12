@@ -4,6 +4,8 @@ Shows your controller input as a transparent overlay for OBS. It's one small Win
 
 ## Start
 
+Installed with `GamepadDisplay-Setup.exe`? Open it from the Start menu; your settings and own skins live in `%LOCALAPPDATA%\GamepadDisplay` and **Update now** installs new versions. The portable zip keeps everything next to the exe.
+
 1. Double-click **GamepadDisplay.exe**. The app window opens and a tray icon appears next to the clock.
 2. Pick your controller on the left, and its color in the **Skins** tab.
 3. In OBS, add a **Browser** source with the URL `http://127.0.0.1:7531/overlay` and a size of **800 × 640**. Leave Custom CSS empty.

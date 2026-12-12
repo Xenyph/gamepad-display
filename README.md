@@ -31,7 +31,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 - Touchpads and trackpads show your fingers on DualShock 4, DualSense and the Steam Controller
 - **New in 1.1: Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox or PlayStation buttons and timing in ms, frames or seconds
 - Nothing to install in OBS. You just paste a link in a Browser source
-- One 7 MB file that runs on your PC. No account, no tracking (the only thing that goes online is an optional update check)
+- A small app that runs on your PC: install it, or use the portable version. No account, no tracking (the only thing that goes online is an optional update check)
 
 ## Screenshots
 
@@ -60,7 +60,9 @@ I couldn't find an input overlay that looked good with the controller I actually
 
 ## Quick start
 
-1. Download `GamepadDisplay.zip` from the [latest release](https://github.com/Xenyph/gamepad-display/releases/latest), unzip it wherever you want and open **GamepadDisplay.exe**. There's nothing to install.
+1. Go to the [latest release](https://github.com/Xenyph/gamepad-display/releases/latest) and pick one:
+   - **Installer** (`GamepadDisplay-Setup.exe`, recommended): choose where to install it, get a Start menu entry (and a desktop shortcut if you want), and update later with one click from the app.
+   - **Portable** (`GamepadDisplay-Portable.zip`): unzip it anywhere (even a USB stick) and open **GamepadDisplay.exe**. Nothing gets installed; updates are a manual download.
 2. Pick your controller on the left, then its color in the **Skins** tab.
 3. Click **Copy OBS link** (top right).
 4. In OBS, add a **Browser** source, paste the link and set the size to **800 × 640**.
@@ -132,7 +134,17 @@ It lets the app read controllers that don't use XInput, like the Steam Controlle
 <details>
 <summary><b>How do I update?</b></summary>
 
-Right-click the tray icon, click **Quit**, then replace `GamepadDisplay.exe` with the new one. Your settings and skins stay. After an update, the app shows you what's new.
+- **Installer version:** when a new version is out, the app shows a notice when it starts. Click **Update now**: it downloads the new version from this GitHub page, checks it, installs it in the same folder and restarts. Your settings and skins stay.
+- **Portable version:** right-click the tray icon, click **Quit**, then replace the files with the ones from the new zip. Your settings and skins stay.
+
+After an update, the app shows you what's new.
+</details>
+
+<details>
+<summary><b>Where are my settings and my own skins?</b></summary>
+
+- **Installer version:** in `%LOCALAPPDATA%\GamepadDisplay` (settings, your own skins, controllers and themes). They stay when you update or uninstall. **Settings → Skins → Open skins folder** opens the right place.
+- **Portable version:** next to `GamepadDisplay.exe`, in the folder you unzipped.
 </details>
 
 <details>
@@ -160,9 +172,9 @@ Found a bug or want your controller added? [Open an issue](https://github.com/Xe
 
 ## Privacy
 
-Everything runs on your PC. The app doesn't collect or send any personal data, and your settings stay in `config.json` next to the exe.
+Everything runs on your PC. The app doesn't collect or send any personal data, and your settings stay in `config.json` on your PC (next to the exe for the portable version, in `%LOCALAPPDATA%\GamepadDisplay` for the installed one).
 
-The only time it goes online is the update check, and only if you say yes when the app asks on first start. It just asks GitHub for the latest version number when the app opens, and shows you a download link if there's a new one. Nothing about you, your settings or your controller is sent, and nothing gets downloaded on its own. GitHub sees your IP address like any website would. You can turn it off anytime in **Settings → Updates**.
+The only time it goes online is the update check, and only if you say yes when the app asks on first start. It just asks GitHub for the latest version number when the app opens, and tells you if there's a new one. Nothing about you, your settings or your controller is sent, and nothing gets downloaded on its own: the installed version only downloads the update from this GitHub page when you click **Update now** (and checks it against GitHub's fingerprint before installing it); the portable version shows a download link. GitHub sees your IP address like any website would. You can turn it off anytime in **Settings → Updates**.
 
 ## Disclaimer
 

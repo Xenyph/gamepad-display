@@ -190,7 +190,7 @@
               <label class="switch"><input type="checkbox" id="updToggle"><span></span>Check for updates when the app starts</label>
             </div>
             <p class="sub upd-status" id="updStatus"></p>
-            <p class="sub upd-note">The app only asks GitHub for the latest version number, once at startup. It sends no personal data, settings or controller info. GitHub sees your IP address, like any website. Changes apply the next time the app starts.</p>
+            <p class="sub upd-note">The app only asks GitHub for the latest version number, once at startup. It sends no personal data, settings or controller info. GitHub sees your IP address, like any website. An update is only downloaded when you click <b>Update now</b> (installed version). Changes apply the next time the app starts.</p>
           </div>
         </div>
       </div>
@@ -220,7 +220,7 @@
   <div class="pop modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="upTitle">
     <div class="modal-head"><div><div class="pop-title">Updates</div><div class="h2" id="upTitle">Check for new versions?</div></div></div>
     <div class="modal-body">
-      <p class="sub">Gamepad Display can check GitHub for a new version <b>once each time it starts</b>. If there is one, you'll see a small notice with a download link. Nothing is downloaded or installed on its own.</p>
+      <p class="sub">Gamepad Display can check GitHub for a new version <b>once each time it starts</b>. If there is one, you'll see a small notice. Nothing is downloaded or installed on its own: if you installed the app with the installer, you can update it with one click; the portable version shows a download link.</p>
       <ul class="up-list">
         <li>It only asks GitHub for the latest version number.</li>
         <li>No personal data, settings or controller info is sent. GitHub sees your IP address, like any website.</li>
@@ -233,7 +233,7 @@
 </div>
 <div class="upd-bar" id="updBar" hidden>
   <span class="upd-dot"></span><span id="updText">A new version is out</span>
-  <button class="btn sm primary" id="updGet">Download</button><button class="btn sm ghost" id="updLater">Later</button>
+  <button class="btn sm primary" id="updNow" hidden>Update now</button><button class="btn sm primary" id="updGet">Download</button><button class="btn sm ghost" id="updLater">Later</button><button class="btn sm ghost" id="updSkip">Skip this version</button>
 </div>
 <div class="modal-back" id="wnModal" hidden>
   <div class="pop modal" role="dialog" aria-modal="true" aria-labelledby="wnTitle">
