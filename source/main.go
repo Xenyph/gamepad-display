@@ -282,6 +282,7 @@ func main() {
 		"instagram": "https://www.instagram.com/keystar_twitch/",
 		"x":         "https://x.com/LPLC_Keystar",
 		"discord":   "https://discord.gg/JvHxukTC6A",
+		"kofi":      "https://ko-fi.com/keystar",
 	}
 	mux.HandleFunc("/api/open-link", func(w http.ResponseWriter, r *http.Request) {
 		u, ok := socials[r.URL.Query().Get("id")]

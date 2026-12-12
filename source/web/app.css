@@ -431,7 +431,7 @@ code{background:var(--bg);border:1px solid var(--line2);border-radius:5px;paddin
 .soc a{color:var(--text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px dashed var(--line2)}
 .soc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .soc-twitch .si{color:#9146ff}.soc-youtube .si{color:#ff0033}.soc-tiktok .si{color:#ff2b5e}
-.soc-instagram .si{color:#e1306c}.soc-x .si{color:var(--text)}.soc-discord .si{color:#5865f2}
+.soc-instagram .si{color:#e1306c}.soc-x .si{color:var(--text)}.soc-discord .si{color:#5865f2}.soc-kofi .si{color:#ff5e5b}
 /* small credit, bottom right */
 .credit{position:fixed;right:12px;bottom:6px;font-size:10.5px;letter-spacing:.3px;color:var(--faint);pointer-events:none;z-index:5}
 @media (max-width:1100px){.set-grid{grid-template-columns:1fr}}

@@ -11,6 +11,7 @@ For pro players and content creators. One small Windows app with a transparent b
 [![Downloads](https://img.shields.io/github/downloads/Xenyph/gamepad-display/total?color=58C8FF)](https://github.com/Xenyph/gamepad-display/releases)
 ![Windows](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/keystar)
 
 ### [⬇ Download the latest version](https://github.com/Xenyph/gamepad-display/releases/latest)
 
@@ -167,8 +168,9 @@ Hey, I'm **Keystar**! Content creator, tech nerd, and I've been playing FPS game
 [![TikTok](https://img.shields.io/badge/TikTok-@keystar__twitch-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@keystar_twitch)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/JvHxukTC6A)
 [![Instagram](https://img.shields.io/badge/Instagram-keystar__twitch-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/keystar_twitch)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-keystar-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/keystar)
 
-Found a bug or want your controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps!
+Found a bug or want your controller added? [Open an issue](https://github.com/Xenyph/gamepad-display/issues/new/choose). And if the app helps your stream or your videos, a ⭐ on the repo really helps! If you want to support it more, you can [buy me a coffee on Ko-fi](https://ko-fi.com/keystar). It's never required, the app stays free.
 
 ## Privacy
 
