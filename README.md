@@ -91,6 +91,7 @@ If you want to make your own skins or themes, check the [customization guide](do
 ## Roadmap
 
 - [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
+- [ ] Nintendo Switch controller support
 - [x] Input history (in testing since 1.1: polishing it with your feedback, more styles later)
 - [ ] More app themes
 - [ ] Better Steam Controller support
