@@ -1,0 +1,236 @@
+{
+ "id": "scuf-nemesis-pro-8k-dark-cherry-blossom-photo",
+ "name": "Scuf Nemesis Pro 8K (Dark Cherry Blossom)",
+ "family": "scuf-nemesis-pro-8k",
+ "variant": "Dark Cherry Blossom",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 688
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#f2c14e",
+  "label": "#e8e8ec",
+  "body": "#2b2c2f",
+  "edge": "#111214"
+ },
+ "highlight": {
+  "color": "#f2c14e",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f2c14e",
+  "label": "#e8e8ec",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2b2c2f",
+   "edge": "#111214",
+   "fill": "#f2c14e",
+   "label": "#e8e8ec",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "Z",
+   "label": "Z"
+  },
+  {
+   "id": "P1",
+   "label": "Paddle P1"
+  },
+  {
+   "id": "P2",
+   "label": "Paddle P2"
+  },
+  {
+   "id": "P3",
+   "label": "Paddle P3"
+  },
+  {
+   "id": "P4",
+   "label": "Paddle P4"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    590,
+    212
+   ],
+   "r": 26.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    540.5,
+    260
+   ],
+   "r": 26.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    641.5,
+    260
+   ],
+   "r": 26.5
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    591.5,
+    310.5
+   ],
+   "r": 26.5
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    312,
+    207
+   ],
+   "w": 44,
+   "h": 28,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "pill",
+   "at": [
+    469,
+    207
+   ],
+   "w": 44,
+   "h": 28,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    390.5,
+    206.5
+   ],
+   "r": 31,
+   "label": "S"
+  },
+  {
+   "id": "Z",
+   "shape": "circle",
+   "at": [
+    390.5,
+    310.5
+   ],
+   "r": 22,
+   "label": "Z",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    185,
+    249
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    494,
+    351
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 111,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 253,
+   "y": 312
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 253,
+   "y": 369
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 224,
+   "y": 342
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 279,
+   "y": 342
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 472,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    210,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    572,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Scuf",
+ "model": "Nemesis Pro 8K"
+}

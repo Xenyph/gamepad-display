@@ -45,7 +45,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 
 | Brand | Models |
 |---|---|
-| **Scuf** | Valor Pro, Omega |
+| **Scuf** | Valor Pro, Omega, Nemesis Pro 8K |
 | **Void Gaming** | Void Genesis |
 | **GameSir** | G7 Pro 8K, G7 SE, Tarantula 8K, Cyclone 2, Nova Lite, Super Nova, Tegenaria Lite |
 | **ZD Gaming** | Ultimate Legend, Super Legend, O+ Excellence, Equation Ultra |
@@ -63,7 +63,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 
 <sub>*Switch 2 controllers have a skin, but Windows can't read them over Bluetooth yet. That comes once SDL3 supports them.</sub>
 
-**97 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
+**103 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
 ## Quick start
 
