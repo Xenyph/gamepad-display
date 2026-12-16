@@ -114,7 +114,7 @@
               <input type="color" id="hsAccentColor" hidden>
             </div>
             <div class="field mt"><label>Button names</label></div>
-            <div class="seg" id="hsLabelSeg"><button data-hv="auto">Same as overlay</button><button data-hv="xbox">Xbox</button><button data-hv="ps">PlayStation</button></div>
+            <div class="seg" id="hsLabelSeg"><button data-hv="auto">Same as overlay</button><button data-hv="xbox">Xbox</button><button data-hv="ps">PlayStation</button><button data-hv="switch">Switch</button></div>
             <div class="field mt"><label>Newest entry</label></div>
             <div class="seg" id="hsDirSeg"><button data-hv="top">↓ Top</button><button data-hv="bottom">↑ Bottom</button><button data-hv="left">→ Left</button><button data-hv="right">← Right</button></div>
             <div class="field mt"><label>Held time</label></div>
@@ -180,7 +180,14 @@
               <li>Set the size to <b>800 × 640</b> (any size works).</li>
               <li>Leave the custom CSS empty. The background is already transparent.</li>
             </ol>
-            <p class="sub">Changes show up in OBS right away. Closing this window keeps the overlay running from the tray icon.</p>
+            <p class="sub">Changes show up in OBS right away. <span id="closeNote">Closing this window keeps the overlay running from the tray icon.</span></p>
+          </div>
+          <div class="card">
+            <div class="h2">App window</div>
+            <div class="toggles first">
+              <label class="switch"><input type="checkbox" id="closeQuits"><span></span>Quit the app when I close this window</label>
+            </div>
+            <p class="sub">Off: the app keeps running in the tray, so your OBS overlay stays live. On: the close button quits the app (the OBS overlay stops). You can always quit with the power button at the top right.</p>
           </div>
           <div class="card">
             <div class="h2">Skins</div>

@@ -64,11 +64,16 @@
   const FACE_LABELS = {
     xbox: { A: 'A', B: 'B', X: 'X', Y: 'Y', View: '⧉', Menu: '≡' },
     ps: { A: '✕', B: '○', X: '□', Y: '△', View: '⧉', Menu: '≡' },
+    // Nintendo: buttons are read by position, so the bottom button (A bit) is labelled B, etc.
+    switch: { A: 'B', B: 'A', X: 'Y', Y: 'X', View: '−', Menu: '+' },
   };
   const FACE_COLORS = {
     xbox: { A: '#5bc25d', B: '#ef5350', X: '#4a8cf0', Y: '#f2c230' },
     ps: { A: '#8fb2ff', B: '#ff7676', X: '#e797dc', Y: '#4fd1b0' },
+    switch: { A: '#f2c230', B: '#ef5350', X: '#5bc25d', Y: '#4a8cf0' },
   };
+  // Skins of Switch-layout controllers (Nintendo, and third-party pads made for the Switch)
+  const SWITCH_SKIN = /^(nintendo-|turtle-beach-rematch|powera-)/;
 
   const DEFAULTS = {
     controller: 'xbox-standard',
@@ -536,7 +541,7 @@
   function connect(handlers) {
     let serverConnected = false, rafOn = false, es, lastTouch = null;
     const open = () => {
-      es = new EventSource('/events');
+      es = new EventSource(handlers.app ? '/events?app=1' : '/events');
       es.addEventListener('config', (e) => handlers.config && handlers.config(JSON.parse(e.data)));
       es.addEventListener('state', (e) => {
         const s = JSON.parse(e.data);
@@ -625,7 +630,7 @@
         const words = cleanName.split(' ');
         const brand = sk.brand || brands.find((b) => b.toLowerCase() === (words[0] || '').toLowerCase());
         target = { id: famId || ('skin-' + folder), name: sk.model || (brand && !sk.brand ? words.slice(1).join(' ') || words[0] : cleanName),
-          brand: brand || 'Other', layout: 'offset', family: 'xbox', skins: [],
+          brand: brand || 'Other', layout: 'offset', family: sk.labels || (SWITCH_SKIN.test(famId || folder) ? 'switch' : 'xbox'), skins: [],
           extras: (sk.extras || []).map((e) => ({ id: e.id, label: e.id, back: true })) };
         all.push(target);
       }

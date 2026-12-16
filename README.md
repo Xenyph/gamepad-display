@@ -31,7 +31,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 - Change the skin, colors, glow and triggers with a live preview. No CSS or config files to edit
 - Touchpads and trackpads show your fingers on DualShock 4, DualSense and the Steam Controller
 - **New in 1.2: Nintendo Switch support** for Joy-Cons and the Pro Controller, and a picker at the top to choose which controller to show when you have more than one connected
-- **Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox or PlayStation buttons and timing in ms, frames or seconds
+- **Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox, PlayStation or Switch buttons and timing in ms, frames or seconds
 - Nothing to install in OBS. You just paste a link in a Browser source
 - A small app that runs on your PC: install it, or use the portable version. No account, no tracking (the only thing that goes online is an optional update check)
 
@@ -74,7 +74,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 3. Click **Copy OBS link** (top right).
 4. In OBS, add a **Browser** source, paste the link and set the size to **800 × 640**.
 
-Done! Anything you change in the app shows up in OBS right away. If you close the window, the overlay keeps running. Click the tray icon next to the clock to open it again, or right-click it to quit.
+Done! Anything you change in the app shows up in OBS right away. If you close the window, the overlay keeps running. Click the tray icon next to the clock to open it again, or right-click it to quit. Prefer the close button to quit the app? Turn on **Settings → App window → Quit the app when I close this window**.
 
 > **Windows shows a warning?** That's because the app isn't signed yet. Click **More info**, then **Run anyway**.
 
@@ -88,7 +88,7 @@ Open the **Input history** tab to set up a move list of what you press, like the
 
 - 6 styles (Dark, White, Black, Cyberpunk 2077, Final Fantasy, World of Warcraft) plus your custom themes, separate from the app theme
 - Your own accent color on Dark, White and Black
-- Xbox or PlayStation button names
+- Xbox, PlayStation or Switch button names (Switch shows B/A/Y/X on the right buttons, L/R, ZL/ZR, −/+ and Home)
 - Newest entry at the top, bottom, left or right
 - Held time in milliseconds, frames or seconds, or hidden
 - Number of entries, size, stick/D-pad directions on or off, fading of older entries

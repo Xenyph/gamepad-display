@@ -12,7 +12,9 @@
   };
   const PLAIN = ['dark', 'white', 'black']; // styles where the accent color can be chosen
   // PlayStation names for shoulder / stick buttons
-  const PS = { LB: 'L1', RB: 'R1', LT: 'L2', RT: 'R2', LS: 'L3', RS: 'R3', Guide: 'PS' };
+  const PS = { LB: 'L1', RB: 'R1', LT: 'L2', RT: 'R2', LS: 'L3', RS: 'R3', Guide: 'PS', Capture: 'Share' };
+  // Nintendo Switch names
+  const NS = { LB: 'L', RB: 'R', LT: 'ZL', RT: 'ZR', LS: 'LS', RS: 'RS', Guide: 'Home', Capture: 'Capture' };
   // same box, same stroke for all four: cross (A), circle (B), square (X), triangle (Y)
   const PS_ICON = {
     A: '<path d="M5 5L15 15M15 5L5 15"/>',
@@ -26,11 +28,11 @@
   const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`;
   const hex = (c) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : null;
 
-  // Which label family (xbox / ps) the selected controller uses
+  // Which label family (xbox / ps / switch) the selected controller uses
   function familyOf(cfg, defs) {
     // the move list's own choice first (Xbox / PlayStation), else the same as the overlay
     const hl = cfg.history && cfg.history.labels;
-    if (hl === 'xbox' || hl === 'ps') return hl;
+    if (hl === 'xbox' || hl === 'ps' || hl === 'switch') return hl;
     const o = cfg.overlay || {};
     if (o.labels && o.labels !== 'auto') return o.labels;
     const d = (defs || window.GD.CONTROLLERS).find((x) => x.id === cfg.controller);
@@ -88,14 +90,14 @@
       const labels = window.GD.FACE_LABELS[family] || window.GD.FACE_LABELS.xbox;
       if (['A', 'B', 'X', 'Y'].includes(n)) {
         const col = o.faceColors ? ` style="color:${(window.GD.FACE_COLORS[family] || window.GD.FACE_COLORS.xbox)[n]}"` : '';
-        const hide = o.labels === 'none' && !['xbox', 'ps'].includes(c.history.labels);
+        const hide = o.labels === 'none' && !['xbox', 'ps', 'switch'].includes(c.history.labels);
         if (hide) return `<span class="hs-k"${col}></span>`;
         // PlayStation symbols are drawn (fonts give ✕ ○ □ △ different sizes and weights)
         if (family === 'ps') return `<span class="hs-k hs-ps"${col}><svg viewBox="0 0 20 20">${PS_ICON[n]}</svg></span>`;
         return `<span class="hs-k"${col}>${esc(labels[n])}</span>`;
       }
       if (n === 'View' || n === 'Menu') return `<span class="hs-k">${esc(labels[n])}</span>`;
-      const t = family === 'ps' ? (PS[n] || n) : n === 'Guide' ? 'Home' : n;
+      const t = family === 'ps' ? (PS[n] || n) : family === 'switch' ? (NS[n] || n) : n === 'Guide' ? 'Home' : n === 'Capture' ? 'Share' : n;
       return `<span class="hs-k hs-pill">${esc(t)}</span>`;
     }
 

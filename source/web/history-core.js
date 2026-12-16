@@ -5,7 +5,7 @@
   const B = { Up: 0x1, Down: 0x2, Left: 0x4, Right: 0x8, Menu: 0x10, View: 0x20, LS: 0x40, RS: 0x80,
     LB: 0x100, RB: 0x200, Guide: 0x400, A: 0x1000, B: 0x2000, X: 0x4000, Y: 0x8000 };
   // Order buttons appear in on one entry
-  const ORDER = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'LS', 'RS', 'View', 'Menu', 'Guide'];
+  const ORDER = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'LS', 'RS', 'View', 'Menu', 'Guide', 'Capture'];
   const TRIGGER_ON = 31; // of 255, about 12%
   const IDLE_MS = 1000; // pauses longer than this are not recorded
   const MIN_PUSH = 20; // % of stick travel

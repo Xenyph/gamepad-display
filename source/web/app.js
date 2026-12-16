@@ -493,6 +493,14 @@
   $('#updNow').addEventListener('click', installNow);
   $('#updLater').addEventListener('click', () => { updLaterThisRun = true; showUpdate(); });
   $('#updSkip').addEventListener('click', () => { cfg.skipUpdate = (updInfo || {}).latest; save(); showUpdate(); });
+  $('#closeQuits').checked = !!cfg.closeQuits;
+  $('#closeQuits').addEventListener('change', (e) => { cfg.closeQuits = e.target.checked; save(); syncCloseNote(); });
+  function syncCloseNote() {
+    $('#closeNote').textContent = cfg.closeQuits
+      ? 'Closing this window quits the app and stops the OBS overlay.'
+      : 'Closing this window keeps the overlay running from the tray icon.';
+  }
+  syncCloseNote();
   $('#updToggle').addEventListener('change', (e) => { cfg.updates = e.target.checked ? 'auto' : 'off'; save(); syncUpdates(); });
   pollUpdate();
   $('#whatsNewBtn').addEventListener('click', () => openWhatsNew('all'));
@@ -534,6 +542,7 @@
   applyAccent(); applyTheme(); syncAppearance(); syncSettings(); renderList(); renderPreview(); renderSkins(); renderExtras();
   let lastStatus = '';
   GD.connect({
+    app: true, // lets the app know this window is open (for "close quits the app")
     // The app was quit (tray menu or Quit button): close this window too
     quit: () => { window.close(); },
     devices: (list) => { devices = Array.isArray(list) ? list : []; renderDevices(); },

@@ -92,8 +92,13 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-cache")
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c := make(chan []byte, 64)
+	isApp := r.URL.Query().Get("app") == "1"
 	h.mu.Lock()
 	h.clients[c] = struct{}{}
+	if isApp {
+		appWinCount++
+		appWinGen++
+	}
 	for _, k := range []string{"config", "devices", "state"} {
 		if m, ok := h.last[k]; ok {
 			c <- m
@@ -103,6 +108,9 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 	defer func() {
 		h.mu.Lock()
 		delete(h.clients, c)
+		if isApp {
+			appWindowClosed()
+		}
 		h.mu.Unlock()
 	}()
 	fl.Flush()
@@ -129,9 +137,42 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 // ---------- config ----------
 
 type config struct {
-	mu     sync.Mutex
-	raw    []byte
-	device string // "" = automatic, else a device id from the controller list
+	mu         sync.Mutex
+	raw        []byte
+	device     string // "" = automatic, else a device id from the controller list
+	closeQuits bool   // closing the app window quits the whole app (default: keep running in the tray)
+}
+
+// appConfig is the running config (read when the app window closes).
+var appConfig *config
+
+// Open app windows (the main page connects to /events?app=1). When the last one closes and
+// "closeQuits" is on, the app quits after a short grace period, so a page reload doesn't quit it.
+var (
+	appWinCount int
+	appWinGen   int
+)
+
+func appWindowClosed() {
+	appWinCount--
+	if appWinCount > 0 || appConfig == nil {
+		return
+	}
+	appWinGen++
+	gen := appWinGen
+	go func() {
+		time.Sleep(4 * time.Second)
+		appConfig.mu.Lock()
+		quit := appConfig.closeQuits
+		appConfig.mu.Unlock()
+		appHub.mu.Lock()
+		still := appWinCount == 0 && gen == appWinGen
+		appHub.mu.Unlock()
+		if quit && still {
+			log.Println("app window closed, quitting (setting: close quits the app)")
+			quitApp()
+		}
+	}()
 }
 
 // Device is one connected controller the user can pick in Settings.
@@ -152,8 +193,9 @@ func (c *config) load() {
 
 func (c *config) set(b []byte) {
 	var p struct {
-		Player int    `json:"player"` // older configs: 1-4 = fixed XInput slot
-		Device string `json:"device"`
+		Player     int    `json:"player"` // older configs: 1-4 = fixed XInput slot
+		Device     string `json:"device"`
+		CloseQuits bool   `json:"closeQuits"`
 	}
 	_ = json.Unmarshal(b, &p)
 	if p.Device == "" && p.Player >= 1 && p.Player <= 4 {
@@ -162,6 +204,7 @@ func (c *config) set(b []byte) {
 	c.mu.Lock()
 	c.raw = b
 	c.device = p.Device
+	c.closeQuits = p.CloseQuits
 	c.mu.Unlock()
 }
 
@@ -199,6 +242,7 @@ func main() {
 
 	cfg := &config{}
 	cfg.load()
+	appConfig = cfg
 	h := newHub()
 	appHub = h
 	raw, _ := cfg.get()
