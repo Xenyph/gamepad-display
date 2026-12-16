@@ -5,8 +5,16 @@
 
   // XInput button bits
   const BITS = { Up: 0x1, Down: 0x2, Left: 0x4, Right: 0x8, Menu: 0x10, View: 0x20, LS: 0x40, RS: 0x80,
-    LB: 0x100, RB: 0x200, Guide: 0x400, A: 0x1000, B: 0x2000, X: 0x4000, Y: 0x8000 };
-  const STANDARD = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'Guide', 'LS', 'RS', 'Up', 'Down', 'Left', 'Right'];
+    LB: 0x100, RB: 0x200, Guide: 0x400, A: 0x1000, B: 0x2000, X: 0x4000, Y: 0x8000,
+    // Read through SDL3 only (Switch pads, Joy-Cons, Steam Controller...): Capture/Share and the paddles
+    Capture: 0x10000, Share: 0x10000, RP1: 0x20000, LP1: 0x40000, RP2: 0x80000, LP2: 0x100000 };
+  const STANDARD = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'Guide', 'LS', 'RS', 'Up', 'Down', 'Left', 'Right', 'Capture', 'LP1', 'LP2', 'RP1', 'RP2'];
+  // Extra-button mapping: the skin's defaults ("button" in skin.json extras), then the user's own choices on top
+  function extraMap(def, cfg, skin) {
+    const m = {};
+    for (const e of (skin && Array.isArray(skin.extras) ? skin.extras : [])) if (e && e.id && e.button) m[e.id] = e.button;
+    return Object.assign(m, (cfg && cfg.extras && def && cfg.extras[def.id]) || {});
+  }
 
   // ---------- controller catalogue ----------
   // Shells are generic and original. Only the button layout follows each controller.
@@ -66,6 +74,8 @@
     controller: 'xbox-standard',
     accent: '#e5484d',
     player: 0,
+    device: '',
+    deviceName: '',
     deadzone: 8,
     overlay: {
       highlight: '', // empty = follow accent
@@ -388,7 +398,7 @@
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(root); else window.addEventListener('resize', fit);
 
-    const map = (cfg.extras && cfg.extras[def.id]) || {};
+    const map = extraMap(def, cfg, skin);
     const dz = Math.max(0, Math.min(0.5, (cfg.deadzone || 0) / 100));
     const stickVal = (x, y) => {
       let fx = (x || 0) / 32767, fy = -(y || 0) / 32767;
@@ -535,6 +545,7 @@
         if (s.c) handlers.state(s, 'xinput');
         else if (!pollBrowser()) handlers.state(s, 'none');
       });
+      es.addEventListener('devices', (e) => handlers.devices && handlers.devices(JSON.parse(e.data)));
       es.addEventListener('quit', () => handlers.quit && handlers.quit());
       es.onerror = () => { handlers.offline && handlers.offline(); };
     };
@@ -633,5 +644,5 @@
     return def.skins.find((s) => s.folder === want) || def.skins[0];
   }
 
-  window.GD = { BITS, STANDARD, CONTROLLERS, DEFAULTS, FACE_LABELS, FACE_COLORS, mergeConfig, mount, connect, loadControllers, pickSkin, contrastText };
+  window.GD = { BITS, STANDARD, extraMap, CONTROLLERS, DEFAULTS, FACE_LABELS, FACE_COLORS, mergeConfig, mount, connect, loadControllers, pickSkin, contrastText };
 })();

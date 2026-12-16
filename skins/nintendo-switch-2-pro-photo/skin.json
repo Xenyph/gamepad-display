@@ -1,0 +1,249 @@
+{
+ "id": "nintendo-switch-2-pro-photo",
+ "name": "Nintendo Switch 2 Pro Controller",
+ "family": "nintendo-switch-2-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 667
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#4ab8d6",
+  "label": "#e6e6ea",
+  "body": "#2f3033",
+  "edge": "#111214"
+ },
+ "highlight": {
+  "color": "#4ab8d6",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#4ab8d6",
+  "label": "#e6e6ea",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2f3033",
+   "edge": "#111214",
+   "fill": "#4ab8d6",
+   "label": "#e6e6ea",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  },
+  {
+   "id": "C",
+   "label": "C (GameChat)"
+  },
+  {
+   "id": "GL",
+   "label": "GL back button"
+  },
+  {
+   "id": "GR",
+   "label": "GR back button"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    590.5,
+    225.5
+   ],
+   "r": 27,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    528,
+    279.5
+   ],
+   "r": 27,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    653,
+    280
+   ],
+   "r": 27,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    590.5,
+    334
+   ],
+   "r": 27,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    296.7,
+    220.3
+   ],
+   "r": 17,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    483.3,
+    220.3
+   ],
+   "r": 17,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    438,
+    281.5
+   ],
+   "r": 19,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    342.8,
+    280.7
+   ],
+   "w": 32,
+   "h": 33,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "C",
+   "shape": "rect",
+   "at": [
+    390.3,
+    447.8
+   ],
+   "w": 32,
+   "h": 34,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    179.5,
+    280
+   ],
+   "r": 48.5,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    484,
+    390.5
+   ],
+   "r": 48.5,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 83,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 251,
+   "y": 323
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 251,
+   "y": 383
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 211,
+   "y": 363
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 270,
+   "y": 363
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 489,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    186,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    594,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Nintendo",
+ "model": "Switch 2 Pro Controller",
+ "default": true
+}

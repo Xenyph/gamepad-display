@@ -1,0 +1,290 @@
+{
+ "id": "nintendo-joy-con-pastel-purple-green-photo",
+ "name": "Nintendo Joy-Con (Pastel Purple / Pastel Green)",
+ "family": "nintendo-joy-con",
+ "variant": "Pastel Purple / Pastel Green",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 863
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#f08a5d",
+  "label": "#e8e8ec",
+  "body": "#55575c",
+  "edge": "#1f2023"
+ },
+ "highlight": {
+  "color": "#f08a5d",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#f08a5d",
+  "label": "#e8e8ec",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#55575c",
+   "edge": "#1f2023",
+   "fill": "#f08a5d",
+   "label": "#e8e8ec",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  },
+  {
+   "id": "SLL",
+   "label": "SL (Joy-Con L)",
+   "button": "LP1"
+  },
+  {
+   "id": "SRL",
+   "label": "SR (Joy-Con L)",
+   "button": "LP2"
+  },
+  {
+   "id": "SLR",
+   "label": "SL (Joy-Con R)",
+   "button": "RP2"
+  },
+  {
+   "id": "SRR",
+   "label": "SR (Joy-Con R)",
+   "button": "RP1"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Start",
+   "shape": "overlay",
+   "src": "plus.png",
+   "x": 544,
+   "y": 168
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    646,
+    254
+   ],
+   "r": 27,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    588,
+    308.5
+   ],
+   "r": 27,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    703.5,
+    308.5
+   ],
+   "r": 27,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    646,
+    363
+   ],
+   "r": 27,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "pill",
+   "at": [
+    208,
+    196
+   ],
+   "w": 40,
+   "h": 13,
+   "label": "\u2212"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    606,
+    649.5
+   ],
+   "r": 22,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    174,
+    650
+   ],
+   "w": 44,
+   "h": 44,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "SLL",
+   "shape": "pill",
+   "at": [
+    342,
+    318.5
+   ],
+   "w": 18,
+   "h": 103,
+   "label": "SL",
+   "extra": true
+  },
+  {
+   "id": "SRL",
+   "shape": "pill",
+   "at": [
+    342,
+    611
+   ],
+   "w": 18,
+   "h": 102,
+   "label": "SR",
+   "extra": true
+  },
+  {
+   "id": "SRR",
+   "shape": "pill",
+   "at": [
+    439,
+    318.5
+   ],
+   "w": 18,
+   "h": 103,
+   "label": "SR",
+   "extra": true
+  },
+  {
+   "id": "SLR",
+   "shape": "pill",
+   "at": [
+    439,
+    611
+   ],
+   "w": 18,
+   "h": 102,
+   "label": "SL",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    133.5,
+    308.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    646,
+    512
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 4,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 98,
+   "y": 422
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 98,
+   "y": 532
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 41,
+   "y": 477
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 156,
+   "y": 477
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 572,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    108,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    675,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Nintendo",
+ "model": "Joy-Con (L/R)"
+}

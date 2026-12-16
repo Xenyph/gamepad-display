@@ -1,0 +1,225 @@
+{
+ "id": "nintendo-switch-pro-photo",
+ "name": "Nintendo Switch Pro Controller",
+ "family": "nintendo-switch-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 657
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#e0644f",
+  "label": "#e6e6ea",
+  "body": "#3a3b3f",
+  "edge": "#151618"
+ },
+ "highlight": {
+  "color": "#e0644f",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#e0644f",
+  "label": "#e6e6ea",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#3a3b3f",
+   "edge": "#151618",
+   "fill": "#e0644f",
+   "label": "#e6e6ea",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    594.5,
+    225
+   ],
+   "r": 26.5,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    534,
+    277
+   ],
+   "r": 26,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    655,
+    277
+   ],
+   "r": 26.5,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    594.5,
+    329.5
+   ],
+   "r": 26.5,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    293.5,
+    217.5
+   ],
+   "r": 16,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    487.5,
+    218
+   ],
+   "r": 16.5,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    444.5,
+    278
+   ],
+   "r": 16,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    335,
+    278.7
+   ],
+   "w": 31,
+   "h": 32,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    175.5,
+    277.5
+   ],
+   "r": 43.5,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    491.5,
+    384.5
+   ],
+   "r": 43.5,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 85,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 244,
+   "y": 321
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 244,
+   "y": 378
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 207,
+   "y": 358
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 264,
+   "y": 358
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 495,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    185,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    596,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Nintendo",
+ "model": "Switch Pro Controller",
+ "default": true
+}

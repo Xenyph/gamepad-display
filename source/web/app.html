@@ -22,7 +22,14 @@
     <button class="tab" data-tab="history">Input history</button>
   </nav>
   <div class="top-right">
-    <div class="status" id="status"><i></i><span>No controller</span></div>
+    <div class="dev-wrap">
+      <button class="status" id="status" title="Choose which controller to show" aria-haspopup="true" aria-expanded="false"><i></i><span>No controller</span><svg class="caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="pop dev-pop" id="devPop" hidden>
+        <div class="pop-title">Controller to show</div>
+        <div class="seg devs" id="deviceList"><button data-d="" class="on">Auto</button></div>
+        <p class="sub dev-note">Auto shows the first controller it finds. A picked controller comes back automatically when it reconnects.</p>
+      </div>
+    </div>
     <button class="btn" id="copyUrl" title="Copy the overlay link for an OBS Browser Source">
       <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
       <span>Copy OBS link</span>
@@ -163,11 +170,7 @@
         <div class="set-col">
           <div class="card">
             <div class="h2">Controller</div>
-            <div class="field"><label>Controller slot</label></div>
-            <div class="seg big" id="playerSeg">
-              <button data-p="0">Auto</button><button data-p="1">1</button><button data-p="2">2</button><button data-p="3">3</button><button data-p="4">4</button>
-            </div>
-            <div class="field mt"><label>Stick deadzone <b id="dzVal"></b></label><input type="range" min="0" max="30" step="1" id="deadzone"></div>
+            <div class="field"><label>Stick deadzone <b id="dzVal"></b></label><input type="range" min="0" max="30" step="1" id="deadzone"></div>
           </div>
           <div class="card">
             <div class="h2">Add to OBS</div>

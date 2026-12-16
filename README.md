@@ -30,7 +30,8 @@ I couldn't find an input overlay that looked good with the controller I actually
 - Skins for real pro controllers like the Scuf, Void Genesis, GameSir, ZD and DualSense Edge, and your back paddles show up too
 - Change the skin, colors, glow and triggers with a live preview. No CSS or config files to edit
 - Touchpads and trackpads show your fingers on DualShock 4, DualSense and the Steam Controller
-- **New in 1.1: Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox or PlayStation buttons and timing in ms, frames or seconds
+- **New in 1.2: Nintendo Switch support** for Joy-Cons and the Pro Controller, and a picker at the top to choose which controller to show when you have more than one connected
+- **Input history** *(in testing)*. A fighting-game style move list of what you press, as its own OBS source, with its own styles, Xbox or PlayStation buttons and timing in ms, frames or seconds
 - Nothing to install in OBS. You just paste a link in a Browser source
 - A small app that runs on your PC: install it, or use the portable version. No account, no tracking (the only thing that goes online is an optional update check)
 
@@ -56,8 +57,13 @@ I couldn't find an input overlay that looked good with the controller I actually
 | **Sony** | DualShock 4, DualSense, DualSense Edge |
 | **Microsoft** | Xbox Series, Xbox Elite Series 2, Xbox Nano |
 | **Valve** | Steam Controller, Steam Controller (2015) |
+| **Nintendo** | Joy-Con (L/R pair), Switch Pro Controller, Switch 2 Pro Controller* |
+| **Turtle Beach** | REMATCH (Switch) |
+| **PowerA** | Advantage Wireless, Enhanced Wireless (Switch) |
 
-**85 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
+<sub>*Switch 2 controllers have a skin, but Windows can't read them over Bluetooth yet. That comes once SDL3 supports them.</sub>
+
+**97 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
 ## Quick start
 
@@ -94,7 +100,9 @@ If you want to make your own skins or themes, check the [customization guide](do
 ## Roadmap
 
 - [ ] More controllers: GameSir G7 Pro Xbox, Scuf Instinct, more ZD controllers…
-- [ ] Nintendo Switch support: Joy-Cons (as a pair) and the Pro Controller. Switch 2 controllers later
+- [x] Nintendo Switch support: Joy-Cons (as a pair) and the Pro Controller (since 1.2)
+- [ ] Switch 2 controllers (Joy-Con 2, Pro Controller 2), once SDL3 can read them over Bluetooth
+- [ ] A single Joy-Con held sideways
 - [x] Input history (in testing since 1.1: polishing it with your feedback, more styles later)
 - [ ] More app themes
 - [ ] Better Steam Controller support
@@ -118,7 +126,13 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H=windowsgui" -o G
 <details>
 <summary><b>My controller isn't detected</b></summary>
 
-Look at the status in the top right of the app. Try another USB port or cable, and check that Windows sees the controller (search "Set up USB game controllers"). If you have more than one plugged in, pick the right one in **Settings → Controller**.
+Look at the status in the top right of the app. Try another USB port or cable, and check that Windows sees the controller (search "Set up USB game controllers"). If you have more than one connected, click the controller name at the top of the app and pick the right one.
+</details>
+
+<details>
+<summary><b>How do I connect my Joy-Cons or Switch Pro Controller?</b></summary>
+
+Hold the small sync button (on the rail of each Joy-Con, or on top of the Pro Controller) until the lights run back and forth. On your PC, open **Settings → Bluetooth & devices → Add device → Bluetooth** and pick it. For Joy-Cons, add both the left and the right one: the app shows them together as one controller. If nothing shows up, close Steam or turn off Steam Input for Switch controllers.
 </details>
 
 <details>
@@ -130,7 +144,7 @@ Your paddles need to be mapped to a button first, in your controller's software 
 <details>
 <summary><b>What's SDL3.dll for?</b></summary>
 
-It lets the app read controllers that don't use XInput, like the Steam Controller and its trackpads. You don't need it otherwise. If Steam is open, Steam Input can grab the controller first, so close Steam or turn off Steam Input for it if nothing shows up.
+It lets the app read controllers that don't use XInput, like Joy-Cons, the Switch Pro Controller and the Steam Controller with its trackpads. You don't need it otherwise. It comes with the app. If Steam is open, Steam Input can grab the controller first, so close Steam or turn off Steam Input for it if nothing shows up.
 </details>
 
 <details>
@@ -181,7 +195,7 @@ The only time it goes online is the update check, and only if you say yes when t
 
 ## Disclaimer
 
-Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
+Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Nintendo, Turtle Beach, PowerA, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
 
 The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/gamepad-display/issues) and I'll take it down.
 

@@ -31,12 +31,12 @@ var (
 )
 
 func setTouch(t Touch) { touchMu.Lock(); touchNow = t; touchMu.Unlock() }
-func getTouch() Touch {
+func getTouch(dev string) Touch {
 	touchMu.Lock()
 	t := touchNow
 	touchMu.Unlock()
 	if t.N == 0 {
-		t = sdlGetTouch() // Sony HID first, else SDL3 (Steam Controller etc.)
+		t = sdlGetTouch(dev) // Sony HID first, else the SDL3 pad being shown (Steam Controller etc.)
 	}
 	return t
 }

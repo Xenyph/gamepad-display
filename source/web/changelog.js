@@ -3,9 +3,13 @@
 window.GD_CHANGELOG = [
   {
     version: '1.2',
-    date: '2026-12-12',
-    title: 'Installer and one-click updates',
+    date: '2026-12-17',
+    title: 'Installer, one-click updates and Switch controllers',
     items: [
+      'Nintendo Switch support: Joy-Cons (as a pair) and the Switch Pro Controller, over Bluetooth. Pair them in Windows Bluetooth settings and they show up (needs SDL3.dll next to the app, like the Steam Controller). A/B/X/Y light up on the button you actually press, and Capture and SL/SR work too.',
+      'Pick which controller to show: click the controller name at the top of the app to see everything that is connected (Xbox-style pads, Switch pads, Steam Controller…) and choose one, or leave it on Auto. If it disconnects, Auto takes over until it comes back.',
+      'The top of the app now shows your controller\'s name instead of "Controller 1".',
+      '11 new skins: Joy-Cons in 5 colors, Switch Pro Controller, Switch 2 Pro Controller (skin only for now: Windows can\'t read Switch 2 controllers over Bluetooth yet), Turtle Beach REMATCH (Super Mario Rosalina and Pastel), PowerA Advantage Wireless (Pokémon) and PowerA Enhanced Wireless (Mario pop art).',
       'New installer (GamepadDisplay-Setup.exe): choose where to install it, for just you or everyone on the PC, with a Start menu entry and an optional desktop shortcut. The zip is now called the Portable version and works like before.',
       'One-click updates for the installed version: when a new version is out, click Update now. The app downloads it from GitHub, checks it, installs it in the same folder and restarts. Nothing is downloaded unless you click.',
       'The installed version keeps your settings and your own skins in your user folder (%LOCALAPPDATA%\\GamepadDisplay), so they stay when you update or uninstall.',

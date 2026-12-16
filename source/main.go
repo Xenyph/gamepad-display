@@ -41,7 +41,7 @@ var (
 type PadState struct {
 	Connected bool    `json:"c"`
 	Slot      int     `json:"s"` // 0-3, -1 when nothing is connected
-	Buttons   uint16  `json:"b"`
+	Buttons   uint32  `json:"b"` // XInput bits, plus 0x10000 Capture/Share and 0x20000-0x100000 paddles (SDL3 pads)
 	LT        uint8   `json:"lt"`
 	RT        uint8   `json:"rt"`
 	LX        int16   `json:"lx"`
@@ -49,6 +49,8 @@ type PadState struct {
 	RX        int16   `json:"rx"`
 	RY        int16   `json:"ry"`
 	Pads      [4]bool `json:"p"` // which XInput slots are connected
+	Dev       string  `json:"d"` // id of the controller being shown ("x0".."x3" XInput, "s:<name>" SDL3)
+	Name      string  `json:"n"` // its name, for the status badge
 	T         Touch   `json:"t"` // touchpad fingers (Sony pads over HID)
 }
 
@@ -92,7 +94,7 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 	c := make(chan []byte, 64)
 	h.mu.Lock()
 	h.clients[c] = struct{}{}
-	for _, k := range []string{"config", "state"} {
+	for _, k := range []string{"config", "devices", "state"} {
 		if m, ok := h.last[k]; ok {
 			c <- m
 		}
@@ -129,7 +131,13 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 type config struct {
 	mu     sync.Mutex
 	raw    []byte
-	player int // 0 = automatic, 1-4 = fixed XInput slot
+	device string // "" = automatic, else a device id from the controller list
+}
+
+// Device is one connected controller the user can pick in Settings.
+type Device struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 func (c *config) path() string { return filepath.Join(baseDir, "config.json") }
@@ -144,19 +152,23 @@ func (c *config) load() {
 
 func (c *config) set(b []byte) {
 	var p struct {
-		Player int `json:"player"`
+		Player int    `json:"player"` // older configs: 1-4 = fixed XInput slot
+		Device string `json:"device"`
 	}
 	_ = json.Unmarshal(b, &p)
+	if p.Device == "" && p.Player >= 1 && p.Player <= 4 {
+		p.Device = fmt.Sprintf("x%d", p.Player-1)
+	}
 	c.mu.Lock()
 	c.raw = b
-	c.player = p.Player
+	c.device = p.Device
 	c.mu.Unlock()
 }
 
-func (c *config) get() ([]byte, int) {
+func (c *config) get() ([]byte, string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.raw, c.player
+	return c.raw, c.device
 }
 
 // ---------- main ----------
@@ -453,13 +465,21 @@ func changed(last, s PadState) bool {
 // pollInput reads XInput at 125 Hz and publishes only when something changed.
 func pollInput(cfg *config, h *hub) {
 	var last PadState
+	var lastDevs []byte
 	first := true
 	t := time.NewTicker(8 * time.Millisecond)
 	defer t.Stop()
 	for range t.C {
-		_, player := cfg.get()
-		s := readPads(player)
-		s.T = getTouch()
+		_, dev := cfg.get()
+		s, devs := readPads(dev)
+		if devs == nil {
+			devs = []Device{}
+		}
+		if d, _ := json.Marshal(devs); string(d) != string(lastDevs) {
+			h.publish("devices", d)
+			lastDevs = d
+		}
+		s.T = getTouch(s.Dev)
 		if first || changed(last, s) {
 			b, _ := json.Marshal(s)
 			h.publish("state", b)
