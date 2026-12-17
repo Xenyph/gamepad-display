@@ -148,7 +148,7 @@
    "shape": "stick",
    "at": [
     184.5,
-    239.5
+    251.5
    ],
    "r": 46,
    "travel": 14,
@@ -159,7 +159,7 @@
    "shape": "stick",
    "at": [
     496,
-    344
+    355.5
    ],
    "r": 46,
    "travel": 14,
@@ -176,21 +176,21 @@
    "id": "DUp",
    "shape": "overlay",
    "src": "dpad_u.png",
-   "x": 253,
+   "x": 254,
    "y": 313
   },
   {
    "id": "DDown",
    "shape": "overlay",
    "src": "dpad_d.png",
-   "x": 254,
+   "x": 255,
    "y": 369
   },
   {
    "id": "DLeft",
    "shape": "overlay",
    "src": "dpad_l.png",
-   "x": 225,
+   "x": 226,
    "y": 343
   },
   {

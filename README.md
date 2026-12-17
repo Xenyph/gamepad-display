@@ -51,7 +51,8 @@ I couldn't find an input overlay that looked good with the controller I actually
 | **ZD Gaming** | Ultimate Legend, Super Legend, O+ Excellence, Equation Ultra |
 | **Flydigi** | Vader 4 Pro, Vader 5 Pro |
 | **LeadJoy** | Xeno Pro, Saber Pro |
-| **Razer** | Wolverine V4 Pro, Raiju V3 Pro |
+| **ASUS** | ROG Raikiri II Pro, ROG Raikiri II (Xbox) |
+| **Razer** | Wolverine V4 Pro, Wolverine V3 Pro, Raiju V3 Pro |
 | **8BitDo** | Ultimate 2 Wireless, Ultimate 3, Ultimate 3C Plus, Ultimate 3E |
 | **SteelSeries** | Aeon Pro |
 | **Sony** | DualShock 4, DualSense, DualSense Edge |
@@ -63,7 +64,7 @@ I couldn't find an input overlay that looked good with the controller I actually
 
 <sub>*Switch 2 controllers have a skin, but Windows can't read them over Bluetooth yet. That comes once SDL3 supports them.</sub>
 
-**103 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
+**107 skins included** (color variants, special editions). Missing your controller? [Request it here](https://github.com/Xenyph/gamepad-display/issues/new?labels=controller-request&title=Controller+request:+).
 
 ## Quick start
 
@@ -195,7 +196,7 @@ The only time it goes online is the update check, and only if you say yes when t
 
 ## Disclaimer
 
-Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Nintendo, Turtle Beach, PowerA, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
+Gamepad Display is an independent fan project. It isn't affiliated with or endorsed by ASUS, Scuf Gaming, Corsair, Sony Interactive Entertainment, Microsoft, Valve, Nintendo, Turtle Beach, PowerA, Void Gaming, GameSir, ZD Gaming, Flydigi, LeadJoy, Razer, 8BitDo, SteelSeries or any other company mentioned. Product names and trademarks belong to their owners and are only used to say which controllers the app works with.
 
 The controller images in the `skins/` folder show products from their brands and belong to their owners. They're only here so you can show which controller you use. If you own the rights to one of them and want it removed, [open an issue](https://github.com/Xenyph/gamepad-display/issues) and I'll take it down.
 

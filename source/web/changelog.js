@@ -12,6 +12,8 @@ window.GD_CHANGELOG = [
       'Input history: new Switch button names (B/A/Y/X, L/R, ZL/ZR, −/+, Home, Capture). Same as overlay picks it on its own for Switch controllers.',
       '11 new skins: Joy-Cons in 5 colors, Switch Pro Controller, Switch 2 Pro Controller (skin only for now: Windows can\'t read Switch 2 controllers over Bluetooth yet), Turtle Beach REMATCH (Super Mario Rosalina and Pastel), PowerA Advantage Wireless (Pokémon) and PowerA Enhanced Wireless (Mario pop art).',
       'New controller: Scuf Nemesis Pro 8K, with 6 skins (Black / Orange, Steel Gray, Cherry Blossom, Dark Cherry Blossom, Cyber Skull and NoisyButters).',
+      'New controllers: ASUS ROG Raikiri II Pro (with its screen and F1–F4 keys) and ASUS ROG Raikiri II (Xbox).',
+      'New controller: Razer Wolverine V3 Pro, in Black and Green.',
       'New installer (GamepadDisplay-Setup.exe): choose where to install it, for just you or everyone on the PC, with a Start menu entry and an optional desktop shortcut. The zip is now called the Portable version and works like before.',
       'One-click updates for the installed version: when a new version is out, click Update now. The app downloads it from GitHub, checks it, installs it in the same folder and restarts. Nothing is downloaded unless you click.',
       'The installed version keeps your settings and your own skins in your user folder (%LOCALAPPDATA%\\GamepadDisplay), so they stay when you update or uninstall.',
