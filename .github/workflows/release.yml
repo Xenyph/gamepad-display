@@ -1,6 +1,8 @@
-# Builds GamepadDisplay.zip and attaches it to a GitHub release.
-# Runs when a release is published (tag like v1.1). The tag must match `version` in source/main.go.
-# Zip contents: GamepadDisplay.exe, SDL3.dll, skins/, README.md, LICENSE, THIRD_PARTY_NOTICES.txt
+# Builds the two downloads and attaches them to a GitHub release:
+#   GamepadDisplay-Setup.exe     installer (Inno Setup, installer/GamepadDisplay.iss)
+#   GamepadDisplay-Portable.zip  portable: unzip and run (exe, SDL3.dll, skins/, README.md, LICENSE, THIRD_PARTY_NOTICES.txt)
+# Runs when a release is published (tag like v1.2). The tag must match `version` in source/main.go.
+# Run it by hand with "test" ticked to build both files as a workflow artifact, without touching any release.
 name: Release
 
 on:
@@ -9,21 +11,29 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Existing release tag to (re)build the zip for, e.g. v1.0"
-        required: true
+        description: "Release tag to (re)build, e.g. v1.2 (leave empty for a test build of this branch)"
+        required: false
+      test:
+        description: "Test build only: don't attach to a release"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
 
+env:
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.TAG || github.ref }}
 
       - uses: actions/setup-go@v5
         with:
@@ -31,11 +41,12 @@ jobs:
           cache: false
 
       - name: Check that the tag matches the app version
+        id: ver
         run: |
           app=$(sed -n 's/^const version = "\(.*\)"/\1/p' source/main.go)
-          tag="${TAG#v}"
-          echo "app version: $app, tag: $TAG"
-          if [ "$app" != "$tag" ]; then
+          echo "version=$app" >> "$GITHUB_OUTPUT"
+          echo "app version: $app, tag: ${TAG:-none}, test: $TEST"
+          if [ "$TEST" != "true" ] && [ "$app" != "${TAG#v}" ]; then
             echo "::error::Tag $TAG does not match version \"$app\" in source/main.go"
             exit 1
           fi
@@ -52,14 +63,60 @@ jobs:
           CGO_ENABLED: "0"
         run: go build -trimpath -ldflags "-s -w -H=windowsgui" -o ../dist/GamepadDisplay/GamepadDisplay.exe .
 
-      - name: Package
+      - name: Package the portable zip
         run: |
           cp -r skins SDL3.dll README.md LICENSE THIRD_PARTY_NOTICES.txt dist/GamepadDisplay/
           cd dist
-          zip -r -9 -q GamepadDisplay.zip GamepadDisplay
+          zip -r -9 -q GamepadDisplay-Portable.zip GamepadDisplay
           ls -l
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app
+          path: |
+            dist/GamepadDisplay
+            dist/GamepadDisplay-Portable.zip
+          retention-days: 7
+
+  installer:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG || github.ref }}
+          sparse-checkout: |
+            installer
+            source/web/icon.ico
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app
+          path: dist
+
+      - name: Build GamepadDisplay-Setup.exe
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y | Out-Null }
+          & $iscc "/DAppVersion=${{ needs.build.outputs.version }}" installer\GamepadDisplay.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist
+
       - name: Attach to the release
+        if: env.TEST != 'true'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$TAG" dist/GamepadDisplay.zip --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" dist/GamepadDisplay-Setup.exe dist/GamepadDisplay-Portable.zip --clobber --repo "$GITHUB_REPOSITORY"
+
+      - name: Keep the test build
+        if: env.TEST == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-build-${{ needs.build.outputs.version }}
+          path: |
+            dist/GamepadDisplay-Setup.exe
+            dist/GamepadDisplay-Portable.zip
+          retention-days: 7

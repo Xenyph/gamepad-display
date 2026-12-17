@@ -1,0 +1,285 @@
+{
+ "id": "asus-rog-raikiri-ii-pro-black-photo",
+ "name": "ASUS ROG Raikiri II Pro",
+ "family": "asus-rog-raikiri-ii-pro",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 660
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#a99bff",
+  "label": "#e8e8ec",
+  "body": "#2b2c2f",
+  "edge": "#111214"
+ },
+ "highlight": {
+  "color": "#a99bff",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#a99bff",
+  "label": "#e8e8ec",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2b2c2f",
+   "edge": "#111214",
+   "fill": "#a99bff",
+   "label": "#e8e8ec",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "F1",
+   "label": "F1"
+  },
+  {
+   "id": "F2",
+   "label": "F2"
+  },
+  {
+   "id": "MODE",
+   "label": "Mode"
+  },
+  {
+   "id": "F3",
+   "label": "F3"
+  },
+  {
+   "id": "F4",
+   "label": "F4"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    594,
+    214.5
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    540,
+    266
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    645,
+    268.5
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    594,
+    319.5
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    342.5,
+    277
+   ],
+   "r": 17.5,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    437.5,
+    277
+   ],
+   "r": 17.5,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "pill",
+   "at": [
+    390,
+    439
+   ],
+   "w": 40,
+   "h": 18,
+   "label": "Power"
+  },
+  {
+   "id": "F1",
+   "shape": "pill",
+   "at": [
+    291.5,
+    487
+   ],
+   "w": 40,
+   "h": 16,
+   "label": "F1",
+   "extra": true
+  },
+  {
+   "id": "F2",
+   "shape": "pill",
+   "at": [
+    340.5,
+    487
+   ],
+   "w": 40,
+   "h": 16,
+   "label": "F2",
+   "extra": true
+  },
+  {
+   "id": "MODE",
+   "shape": "pill",
+   "at": [
+    389.5,
+    487
+   ],
+   "w": 40,
+   "h": 16,
+   "label": "Mode",
+   "extra": true
+  },
+  {
+   "id": "F3",
+   "shape": "pill",
+   "at": [
+    438.5,
+    487
+   ],
+   "w": 40,
+   "h": 16,
+   "label": "F3",
+   "extra": true
+  },
+  {
+   "id": "F4",
+   "shape": "pill",
+   "at": [
+    487.5,
+    487
+   ],
+   "w": 40,
+   "h": 16,
+   "label": "F4",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    182,
+    255.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    495.5,
+    377
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 113,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 258,
+   "y": 323
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 258,
+   "y": 387
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 218,
+   "y": 364
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 281,
+   "y": 364
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 470,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    212,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    570,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "ASUS",
+ "model": "ROG Raikiri II Pro",
+ "default": true
+}

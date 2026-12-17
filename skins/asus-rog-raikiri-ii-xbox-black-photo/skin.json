@@ -1,0 +1,232 @@
+{
+ "id": "asus-rog-raikiri-ii-xbox-black-photo",
+ "name": "ASUS ROG Raikiri II (Xbox)",
+ "family": "asus-rog-raikiri-ii-xbox",
+ "variant": "Black",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 659
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#e58ad6",
+  "label": "#e8e8ec",
+  "body": "#2b2c2f",
+  "edge": "#111214"
+ },
+ "highlight": {
+  "color": "#e58ad6",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#e58ad6",
+  "label": "#e8e8ec",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2b2c2f",
+   "edge": "#111214",
+   "fill": "#e58ad6",
+   "label": "#e8e8ec",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "FL",
+   "label": "Left top button"
+  },
+  {
+   "id": "FR",
+   "label": "Right top button"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "FR",
+   "shape": "overlay",
+   "src": "key_fr.png",
+   "x": 451,
+   "y": 184,
+   "extra": true,
+   "label": "Right top button"
+  },
+  {
+   "id": "FL",
+   "shape": "overlay",
+   "src": "key_fl.png",
+   "x": 261,
+   "y": 184,
+   "extra": true,
+   "label": "Left top button"
+  },
+  {
+   "id": "Start",
+   "shape": "overlay",
+   "src": "key_start.png",
+   "x": 429,
+   "y": 232
+  },
+  {
+   "id": "Back",
+   "shape": "overlay",
+   "src": "key_back.png",
+   "x": 290,
+   "y": 232
+  },
+  {
+   "id": "Guide",
+   "shape": "overlay",
+   "src": "key_guide.png",
+   "x": 333,
+   "y": 163
+  },
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    598.5,
+    214.5
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    545,
+    267
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    651,
+    271
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    600,
+    323
+   ],
+   "r": 25.5
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    390,
+    446
+   ],
+   "w": 44,
+   "h": 18,
+   "label": "Share"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    172.5,
+    257
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    501,
+    393
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 107,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 251,
+   "y": 328
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 251,
+   "y": 395
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 213,
+   "y": 371
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 275,
+   "y": 371
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 469,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    209,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    572,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "ASUS",
+ "model": "ROG Raikiri II (Xbox)",
+ "default": true
+}

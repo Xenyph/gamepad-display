@@ -29,7 +29,7 @@ const (
 var webFS embed.FS
 
 var (
-	baseDir    string // folder that holds the exe, config.json and controllers/
+	baseDir    string // the user's own files: config.json, log, controllers/, skins/, themes/ (see paths.go)
 	appURL     = fmt.Sprintf("http://127.0.0.1:%d/", port)
 	overlayURL = fmt.Sprintf("http://127.0.0.1:%d/overlay", port)
 	historyURL = fmt.Sprintf("http://127.0.0.1:%d/history", port)
@@ -41,7 +41,7 @@ var (
 type PadState struct {
 	Connected bool    `json:"c"`
 	Slot      int     `json:"s"` // 0-3, -1 when nothing is connected
-	Buttons   uint16  `json:"b"`
+	Buttons   uint32  `json:"b"` // XInput bits, plus 0x10000 Capture/Share and 0x20000-0x100000 paddles (SDL3 pads)
 	LT        uint8   `json:"lt"`
 	RT        uint8   `json:"rt"`
 	LX        int16   `json:"lx"`
@@ -49,6 +49,8 @@ type PadState struct {
 	RX        int16   `json:"rx"`
 	RY        int16   `json:"ry"`
 	Pads      [4]bool `json:"p"` // which XInput slots are connected
+	Dev       string  `json:"d"` // id of the controller being shown ("x0".."x3" XInput, "s:<name>" SDL3)
+	Name      string  `json:"n"` // its name, for the status badge
 	T         Touch   `json:"t"` // touchpad fingers (Sony pads over HID)
 }
 
@@ -90,9 +92,14 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-cache")
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	c := make(chan []byte, 64)
+	isApp := r.URL.Query().Get("app") == "1"
 	h.mu.Lock()
 	h.clients[c] = struct{}{}
-	for _, k := range []string{"config", "state"} {
+	if isApp {
+		appWinCount++
+		appWinGen++
+	}
+	for _, k := range []string{"config", "devices", "state"} {
 		if m, ok := h.last[k]; ok {
 			c <- m
 		}
@@ -101,6 +108,9 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 	defer func() {
 		h.mu.Lock()
 		delete(h.clients, c)
+		if isApp {
+			appWindowClosed()
+		}
 		h.mu.Unlock()
 	}()
 	fl.Flush()
@@ -127,9 +137,48 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 // ---------- config ----------
 
 type config struct {
-	mu     sync.Mutex
-	raw    []byte
-	player int // 0 = automatic, 1-4 = fixed XInput slot
+	mu         sync.Mutex
+	raw        []byte
+	device     string // "" = automatic, else a device id from the controller list
+	closeQuits bool   // closing the app window quits the whole app (default: keep running in the tray)
+}
+
+// appConfig is the running config (read when the app window closes).
+var appConfig *config
+
+// Open app windows (the main page connects to /events?app=1). When the last one closes and
+// "closeQuits" is on, the app quits after a short grace period, so a page reload doesn't quit it.
+var (
+	appWinCount int
+	appWinGen   int
+)
+
+func appWindowClosed() {
+	appWinCount--
+	if appWinCount > 0 || appConfig == nil {
+		return
+	}
+	appWinGen++
+	gen := appWinGen
+	go func() {
+		time.Sleep(4 * time.Second)
+		appConfig.mu.Lock()
+		quit := appConfig.closeQuits
+		appConfig.mu.Unlock()
+		appHub.mu.Lock()
+		still := appWinCount == 0 && gen == appWinGen
+		appHub.mu.Unlock()
+		if quit && still {
+			log.Println("app window closed, quitting (setting: close quits the app)")
+			quitApp()
+		}
+	}()
+}
+
+// Device is one connected controller the user can pick in Settings.
+type Device struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
 }
 
 func (c *config) path() string { return filepath.Join(baseDir, "config.json") }
@@ -144,19 +193,25 @@ func (c *config) load() {
 
 func (c *config) set(b []byte) {
 	var p struct {
-		Player int `json:"player"`
+		Player     int    `json:"player"` // older configs: 1-4 = fixed XInput slot
+		Device     string `json:"device"`
+		CloseQuits bool   `json:"closeQuits"`
 	}
 	_ = json.Unmarshal(b, &p)
+	if p.Device == "" && p.Player >= 1 && p.Player <= 4 {
+		p.Device = fmt.Sprintf("x%d", p.Player-1)
+	}
 	c.mu.Lock()
 	c.raw = b
-	c.player = p.Player
+	c.device = p.Device
+	c.closeQuits = p.CloseQuits
 	c.mu.Unlock()
 }
 
-func (c *config) get() ([]byte, int) {
+func (c *config) get() ([]byte, string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.raw, c.player
+	return c.raw, c.device
 }
 
 // ---------- main ----------
@@ -165,12 +220,12 @@ func main() {
 	noWindow := flag.Bool("nowindow", false, "start in the tray without opening the window")
 	flag.Parse()
 
-	exe, err := os.Executable()
-	if err == nil {
-		baseDir = filepath.Dir(exe)
-	} else {
-		baseDir, _ = os.Getwd()
+	exeDir, _ := os.Getwd()
+	if exe, err := os.Executable(); err == nil {
+		exeDir = filepath.Dir(exe)
 	}
+	setupDirs(exeDir, os.Getenv("LOCALAPPDATA"))
+	_ = os.MkdirAll(baseDir, 0755)
 	if f, err := os.OpenFile(filepath.Join(baseDir, "gamepad-display.log"), os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644); err == nil {
 		log.SetOutput(f)
 	}
@@ -187,6 +242,7 @@ func main() {
 
 	cfg := &config{}
 	cfg.load()
+	appConfig = cfg
 	h := newHub()
 	appHub = h
 	raw, _ := cfg.get()
@@ -257,7 +313,7 @@ func main() {
 		w.Write(userSkins())
 	})
 	// no-cache: the window and OBS always revalidate skin files, so edited skins show up right away
-	skinFiles := http.StripPrefix("/skins/", http.FileServer(http.Dir(filepath.Join(baseDir, "skins"))))
+	skinFiles := http.StripPrefix("/skins/", http.FileServer(skinFS()))
 	mux.Handle("/skins/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-cache")
 		skinFiles.ServeHTTP(w, r)
@@ -282,6 +338,7 @@ func main() {
 		"instagram": "https://www.instagram.com/keystar_twitch/",
 		"x":         "https://x.com/LPLC_Keystar",
 		"discord":   "https://discord.gg/JvHxukTC6A",
+		"kofi":      "https://ko-fi.com/keystar",
 	}
 	mux.HandleFunc("/api/open-link", func(w http.ResponseWriter, r *http.Request) {
 		u, ok := socials[r.URL.Query().Get("id")]
@@ -320,7 +377,7 @@ func main() {
 	runTray() // blocks until Quit
 }
 
-const version = "1.1"
+const version = "1.2"
 
 // localOnly rejects requests that do not target this machine (DNS rebinding guard).
 func localOnly(next http.Handler) http.Handler {
@@ -391,8 +448,19 @@ func wowFontPaths() []string {
 }
 
 // userSkins returns every skins/<folder>/skin.json with its folder name and URL base added.
+// The user's own skin folders come first and win over a bundled folder with the same name.
 func userSkins() []byte {
-	files, _ := filepath.Glob(filepath.Join(baseDir, "skins", "*", "skin.json"))
+	var files []string
+	seen := map[string]bool{}
+	for _, d := range skinDirs() {
+		fs, _ := filepath.Glob(filepath.Join(d, "*", "skin.json"))
+		for _, f := range fs {
+			if k := strings.ToLower(filepath.Base(filepath.Dir(f))); !seen[k] {
+				seen[k] = true
+				files = append(files, f)
+			}
+		}
+	}
 	out := []map[string]any{}
 	for _, f := range files {
 		b, err := os.ReadFile(f)
@@ -441,13 +509,21 @@ func changed(last, s PadState) bool {
 // pollInput reads XInput at 125 Hz and publishes only when something changed.
 func pollInput(cfg *config, h *hub) {
 	var last PadState
+	var lastDevs []byte
 	first := true
 	t := time.NewTicker(8 * time.Millisecond)
 	defer t.Stop()
 	for range t.C {
-		_, player := cfg.get()
-		s := readPads(player)
-		s.T = getTouch()
+		_, dev := cfg.get()
+		s, devs := readPads(dev)
+		if devs == nil {
+			devs = []Device{}
+		}
+		if d, _ := json.Marshal(devs); string(d) != string(lastDevs) {
+			h.publish("devices", d)
+			lastDevs = d
+		}
+		s.T = getTouch(s.Dev)
 		if first || changed(last, s) {
 			b, _ := json.Marshal(s)
 			h.publish("state", b)

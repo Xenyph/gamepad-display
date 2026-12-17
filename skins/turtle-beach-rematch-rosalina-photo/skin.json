@@ -1,0 +1,264 @@
+{
+ "id": "turtle-beach-rematch-rosalina-photo",
+ "name": "Turtle Beach REMATCH Super Mario (Rosalina)",
+ "family": "turtle-beach-rematch-switch-2",
+ "variant": "Super Mario (Rosalina)",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 672
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#8a6fd1",
+  "label": "#ffffff",
+  "body": "#7fd3c8",
+  "edge": "#2e6e68"
+ },
+ "highlight": {
+  "color": "#8a6fd1",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#8a6fd1",
+  "label": "#ffffff",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#7fd3c8",
+   "edge": "#2e6e68",
+   "fill": "#8a6fd1",
+   "label": "#ffffff",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  },
+  {
+   "id": "C",
+   "label": "C (GameChat)"
+  },
+  {
+   "id": "PAIR",
+   "label": "Pairing"
+  },
+  {
+   "id": "GL",
+   "label": "Back button L"
+  },
+  {
+   "id": "GR",
+   "label": "Back button R"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    604.5,
+    225
+   ],
+   "r": 28,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    541.5,
+    279.5
+   ],
+   "r": 28,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    668.5,
+    280
+   ],
+   "r": 28,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    605.5,
+    334.5
+   ],
+   "r": 28,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    288.7,
+    235.3
+   ],
+   "r": 17.5,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    491.3,
+    236.2
+   ],
+   "r": 17.5,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    554.2,
+    181.5
+   ],
+   "r": 17,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    225,
+    181.5
+   ],
+   "w": 31,
+   "h": 32,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "C",
+   "shape": "rect",
+   "at": [
+    389.7,
+    250.3
+   ],
+   "w": 33,
+   "h": 33,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "PAIR",
+   "shape": "circle",
+   "at": [
+    430.8,
+    453.7
+   ],
+   "r": 14,
+   "label": "Pair",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    160,
+    265
+   ],
+   "r": 47,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    499,
+    383
+   ],
+   "r": 47,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 76,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 240,
+   "y": 319
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 240,
+   "y": 385
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 200,
+   "y": 360
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 264,
+   "y": 360
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 503,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    177,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    604,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Turtle Beach",
+ "model": "REMATCH Super Mario (Switch 2)",
+ "default": true
+}

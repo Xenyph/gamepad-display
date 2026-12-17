@@ -1,0 +1,265 @@
+{
+ "id": "turtle-beach-rematch-pastel-photo",
+ "name": "Turtle Beach REMATCH (Switch 2)",
+ "family": "turtle-beach-rematch-pastel",
+ "variant": "Pastel",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 672
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#e8795c",
+  "label": "#ffffff",
+  "body": "#b9b2dd",
+  "edge": "#5b5480"
+ },
+ "highlight": {
+  "color": "#e8795c",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#e8795c",
+  "label": "#ffffff",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#b9b2dd",
+   "edge": "#5b5480",
+   "fill": "#e8795c",
+   "label": "#ffffff",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  },
+  {
+   "id": "C",
+   "label": "C (GameChat)"
+  },
+  {
+   "id": "PAIR",
+   "label": "Pairing"
+  },
+  {
+   "id": "GL",
+   "label": "Back button L"
+  },
+  {
+   "id": "GR",
+   "label": "Back button R"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    604.5,
+    225
+   ],
+   "r": 28,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    541.5,
+    279.5
+   ],
+   "r": 28,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    668.5,
+    280
+   ],
+   "r": 28,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    605.5,
+    334.5
+   ],
+   "r": 28,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    258,
+    216.2
+   ],
+   "r": 17.5,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    522.2,
+    216.2
+   ],
+   "r": 17.5,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    555,
+    170.3
+   ],
+   "r": 17.5,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    225.5,
+    171.2
+   ],
+   "w": 32,
+   "h": 32,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "C",
+   "shape": "rect",
+   "at": [
+    358,
+    459.5
+   ],
+   "w": 33,
+   "h": 34,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "PAIR",
+   "shape": "rect",
+   "at": [
+    421.7,
+    459.5
+   ],
+   "w": 33,
+   "h": 34,
+   "label": "Pair",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    161,
+    264
+   ],
+   "r": 45.5,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    497,
+    380
+   ],
+   "r": 45.5,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 76,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 236,
+   "y": 322
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 236,
+   "y": 384
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 197,
+   "y": 358
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 262,
+   "y": 358
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 501,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    178,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    603,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Turtle Beach",
+ "model": "REMATCH (Switch 2)",
+ "default": true
+}

@@ -1,0 +1,260 @@
+{
+ "id": "razer-wolverine-v3-pro-green-photo",
+ "name": "Razer Wolverine V3 Pro (Green)",
+ "family": "razer-wolverine-v3-pro",
+ "variant": "Green",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 639
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#a99bff",
+  "label": "#e8e8ec",
+  "body": "#2b2c2f",
+  "edge": "#111214"
+ },
+ "highlight": {
+  "color": "#a99bff",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#a99bff",
+  "label": "#e8e8ec",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2b2c2f",
+   "edge": "#111214",
+   "fill": "#a99bff",
+   "label": "#e8e8ec",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "MODE",
+   "label": "Mode"
+  },
+  {
+   "id": "M1",
+   "label": "M1",
+   "back": true
+  },
+  {
+   "id": "M2",
+   "label": "M2",
+   "back": true
+  },
+  {
+   "id": "P1",
+   "label": "P1",
+   "back": true
+  },
+  {
+   "id": "P2",
+   "label": "P2",
+   "back": true
+  },
+  {
+   "id": "P3",
+   "label": "P3",
+   "back": true
+  },
+  {
+   "id": "P4",
+   "label": "P4",
+   "back": true
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    604.5,
+    240.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    552.5,
+    292
+   ],
+   "r": 25
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    656,
+    293
+   ],
+   "r": 25
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    604.5,
+    344.5
+   ],
+   "r": 25
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    316,
+    245.5
+   ],
+   "r": 16,
+   "label": "View"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    464,
+    245.5
+   ],
+   "r": 16,
+   "label": "Menu"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    389.5,
+    183
+   ],
+   "r": 25.5,
+   "label": "Xbox"
+  },
+  {
+   "id": "Share",
+   "shape": "pill",
+   "at": [
+    389.5,
+    365.5
+   ],
+   "w": 39,
+   "h": 20,
+   "label": "Share"
+  },
+  {
+   "id": "MODE",
+   "shape": "pill",
+   "at": [
+    389.5,
+    410.5
+   ],
+   "w": 39,
+   "h": 20,
+   "label": "Mode",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    175,
+    292
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    501,
+    409.5
+   ],
+   "r": 46,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 104,
+   "y": 113
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 253,
+   "y": 340
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 253,
+   "y": 405
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 202,
+   "y": 388
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 270,
+   "y": 388
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 523,
+   "y": 113
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    180,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    600,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "Razer",
+ "model": "Wolverine V3 Pro"
+}

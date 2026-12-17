@@ -36,6 +36,7 @@
 
   let cfg = GD.mergeConfig(await fetch('/api/config').then((r) => r.json()).catch(() => ({})));
   let defs = await GD.loadControllers();
+  let devices = []; // connected controllers, sent by the app whenever the list changes
   let state = { c: false, b: 0, lt: 0, rt: 0, lx: 0, ly: 0, rx: 0, ry: 0 };
   let update = () => {};
   let detecting = null; // extra id waiting for a press
@@ -224,13 +225,13 @@
   });
 
   // ---------- extra buttons ----------
-  const NAMES = { A: 'A / ✕', B: 'B / ○', X: 'X / □', Y: 'Y / △', LB: 'LB / L1', RB: 'RB / R1', LT: 'LT / L2', RT: 'RT / R2', View: 'View / Share', Menu: 'Menu / Options', Guide: 'Guide / Home', LS: 'Left stick click', RS: 'Right stick click', Up: 'D-pad up', Down: 'D-pad down', Left: 'D-pad left', Right: 'D-pad right' };
+  const NAMES = { A: 'A / ✕', B: 'B / ○', X: 'X / □', Y: 'Y / △', LB: 'LB / L1', RB: 'RB / R1', LT: 'LT / L2', RT: 'RT / R2', View: 'View / Share', Menu: 'Menu / Options', Guide: 'Guide / Home', LS: 'Left stick click', RS: 'Right stick click', Up: 'D-pad up', Down: 'D-pad down', Left: 'D-pad left', Right: 'D-pad right', Capture: 'Capture / Share', LP1: 'Left paddle 1 (Joy-Con L: SL)', LP2: 'Left paddle 2 (Joy-Con L: SR)', RP1: 'Right paddle 1 (Joy-Con R: SR)', RP2: 'Right paddle 2 (Joy-Con R: SL)' };
   function renderExtras() {
     const d = current();
     if (!d) { $('#extras').innerHTML = ''; return; }
     const sk = GD.pickSkin(d, cfg);
     const ex = (sk && Array.isArray(sk.extras)) ? sk.extras : (d.extras || []);
-    const map = cfg.extras[d.id] || {};
+    const map = GD.extraMap(d, cfg, sk);
     if (!ex.length) { $('#extras').innerHTML = `<div class="empty">${escapeHtml(d.name)} has no extra buttons. Pick a controller with paddles on the left to map them.</div>`; return; }
     $('#extras').innerHTML = ex.map((e) => `<div class="ex" data-x="${e.id}"><div class="tag">${escapeHtml(e.label)}</div>
       <select data-map="${e.id}"><option value="">Not mapped</option>${GD.STANDARD.map((s) => `<option value="${s}"${map[e.id] === s ? ' selected' : ''}>${NAMES[s]}</option>`).join('')}</select>
@@ -277,18 +278,38 @@
       if (k === 'lt' || k === 'rt') { axEls[k].style.left = '0'; axEls[k].style.width = (v / 255 * 100) + '%'; axVals[k].textContent = v; }
       else { const f = v / 32767; axEls[k].style.left = (f < 0 ? 50 + f * 50 : 50) + '%'; axEls[k].style.width = Math.abs(f * 50) + '%'; axVals[k].textContent = f.toFixed(2); }
     }
-    const d = current(), map = (d && cfg.extras[d.id]) || {};
+    const d = current(), map = d ? GD.extraMap(d, cfg, GD.pickSkin(d, cfg)) : {};
     $$('.ex').forEach((el) => el.classList.toggle('lit', !!map[el.dataset.x] && p.has(map[el.dataset.x])));
   }
 
   // ---------- settings ----------
   function syncSettings() {
-    $$('#playerSeg button').forEach((b) => b.classList.toggle('on', +b.dataset.p === (cfg.player || 0)));
+    renderDevices();
     $('#deadzone').value = cfg.deadzone; $('#dzVal').textContent = cfg.deadzone + '%';
   }
-  $('#playerSeg').addEventListener('click', (e) => {
+  const legacyDevice = () => (cfg.player >= 1 && cfg.player <= 4 ? `x${cfg.player - 1}` : '');
+  function pickedDevice() { return cfg.device || legacyDevice(); }
+  function renderDevices() {
+    const el = $('#deviceList'); if (!el) return;
+    const pick = pickedDevice(), live = state && state.c ? state.d : '';
+    const rows = [{ id: '', name: 'Auto' }, ...devices];
+    if (pick && !devices.some((d) => d.id === pick)) rows.push({ id: pick, name: cfg.deviceName || 'Saved controller', off: true });
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    el.innerHTML = rows.map((d) => `<button data-d="${esc(d.id)}" class="${d.id === pick ? 'on' : ''} ${d.off ? 'off' : ''}">${esc(d.name)}` +
+      (d.off ? ' <small>(not connected)</small>' : d.id && d.id === live ? '<span class="pd"></span>' : '') + '</button>').join('');
+  }
+  const devPop = $('#devPop'), devBtn = $('#status');
+  const showDevPop = (on) => { devPop.hidden = !on; devBtn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+  devBtn.addEventListener('click', (e) => { e.stopPropagation(); showDevPop(devPop.hidden); });
+  document.addEventListener('click', (e) => { if (!devPop.hidden && !e.target.closest('.dev-wrap')) showDevPop(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !devPop.hidden) showDevPop(false); });
+  $('#deviceList').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    cfg.player = +b.dataset.p; syncSettings(); save();
+    showDevPop(false);
+    const d = devices.find((x) => x.id === b.dataset.d);
+    cfg.device = b.dataset.d; cfg.player = 0;
+    if (d) cfg.deviceName = d.name; else if (!cfg.device) cfg.deviceName = '';
+    syncSettings(); save();
   });
   $('#deadzone').addEventListener('input', (e) => { cfg.deadzone = +e.target.value; syncSettings(); renderPreview(); save(); });
 
@@ -419,11 +440,23 @@
       if (i.state === 'checking' && n < 20) setTimeout(() => pollUpdate(n + 1), 1000);
     }).catch(() => {});
   }
+  let updLaterThisRun = false; // "Later": hide the notice until the next start
   function showUpdate() {
     const i = updInfo || {};
-    const avail = i.state === 'available';
-    $('#updText').textContent = avail ? `Gamepad Display v${i.latest} is out` : '';
-    $('#updBar').hidden = !avail || cfg.skipUpdate === i.latest;
+    const avail = i.state === 'available', busy = i.state === 'downloading' || i.state === 'installing';
+    const one = !!i.canInstall; // installed copy + the release has an installer: one-click update
+    let text = '';
+    if (i.state === 'downloading') text = `Downloading v${i.latest}…`;
+    else if (i.state === 'installing') text = `Installing v${i.latest}… the app will restart`;
+    else if (avail && i.problem) text = `Update failed: ${i.problem}`;
+    else if (avail) text = `Gamepad Display v${i.latest} is out`;
+    $('#updText').textContent = text;
+    $('#updNow').hidden = !avail || !one;
+    $('#updNow').textContent = i.problem ? 'Try again' : 'Update now';
+    $('#updGet').hidden = !avail || (one && !i.problem);
+    $('#updGet').textContent = one ? 'Download instead' : 'Download';
+    $('#updLater').hidden = $('#updSkip').hidden = !avail;
+    $('#updBar').hidden = !(busy || (avail && !updLaterThisRun && cfg.skipUpdate !== i.latest));
     if (avail) { $('#verDot').hidden = false; $('#whatsNewBtn').title = `v${i.latest} is available`; }
     syncUpdates();
   }
@@ -431,7 +464,10 @@
     const i = updInfo || {};
     $('#updToggle').checked = cfg.updates === 'auto';
     let t = '';
-    if (i.state === 'available') t = `<b>v${i.latest}</b> is available. <a href="#" id="updLink">Download it from GitHub</a>`;
+    if (i.state === 'available' && i.canInstall) t = `<b>v${i.latest}</b> is available. <a href="#" id="updInstall">Update now</a> (the app restarts, your settings stay)`;
+    else if (i.state === 'available') t = `<b>v${i.latest}</b> is available. <a href="#" id="updLink">Download it from GitHub</a>`;
+    else if (i.state === 'downloading') t = `Downloading v${i.latest}…`;
+    else if (i.state === 'installing') t = `Installing v${i.latest}…`;
     else if (i.state === 'latest') t = `You're on the latest version (v${i.current}).`;
     else if (i.state === 'checking') t = 'Checking…';
     else if (i.state === 'error') t = "Couldn't reach GitHub at startup. It will try again next time.";
@@ -439,10 +475,32 @@
     else t = `Update checks are off. You're on v${i.current || appVersion}.`;
     $('#updStatus').innerHTML = t;
     const l = $('#updLink'); if (l) l.addEventListener('click', (e) => { e.preventDefault(); openRelease(); });
+    const n = $('#updInstall'); if (n) n.addEventListener('click', (e) => { e.preventDefault(); installNow(); });
+  }
+  // Installed version: download + install the new version (only when the user clicks)
+  function installNow() {
+    fetch('/api/update/install', { method: 'POST' }).then(() => {
+      updInfo = Object.assign({}, updInfo, { state: 'downloading', problem: '' }); showUpdate();
+      const poll = () => fetch('/api/update').then((r) => r.json()).then((i) => {
+        updInfo = i; showUpdate();
+        if (i.state === 'downloading' || i.state === 'installing') setTimeout(poll, 700);
+      }).catch(() => { /* the app quit to install: expected */ });
+      setTimeout(poll, 500);
+    });
   }
   function openRelease() { fetch('/api/update/open', { method: 'POST' }); }
   $('#updGet').addEventListener('click', openRelease);
-  $('#updLater').addEventListener('click', () => { cfg.skipUpdate = (updInfo || {}).latest; save(); showUpdate(); });
+  $('#updNow').addEventListener('click', installNow);
+  $('#updLater').addEventListener('click', () => { updLaterThisRun = true; showUpdate(); });
+  $('#updSkip').addEventListener('click', () => { cfg.skipUpdate = (updInfo || {}).latest; save(); showUpdate(); });
+  $('#closeQuits').checked = !!cfg.closeQuits;
+  $('#closeQuits').addEventListener('change', (e) => { cfg.closeQuits = e.target.checked; save(); syncCloseNote(); });
+  function syncCloseNote() {
+    $('#closeNote').textContent = cfg.closeQuits
+      ? 'Closing this window quits the app and stops the OBS overlay.'
+      : 'Closing this window keeps the overlay running from the tray icon.';
+  }
+  syncCloseNote();
   $('#updToggle').addEventListener('change', (e) => { cfg.updates = e.target.checked ? 'auto' : 'off'; save(); syncUpdates(); });
   pollUpdate();
   $('#whatsNewBtn').addEventListener('click', () => openWhatsNew('all'));
@@ -475,11 +533,7 @@
   function setStatus(s, src) {
     const el = $('#status');
     el.classList.toggle('ok', !!s.c);
-    el.querySelector('span').textContent = !s.c ? 'No controller' : src === 'browser' ? 'Controller (browser input)' : `Controller ${s.s + 1}`;
-    if (s.p) $$('#playerSeg button').forEach((b) => {
-      const i = +b.dataset.p - 1;
-      b.innerHTML = b.dataset.p === '0' ? 'Auto' : `${b.dataset.p}${s.p[i] ? '<span class="pd"></span>' : ''}`;
-    });
+    el.querySelector('span').textContent = !s.c ? 'No controller' : src === 'browser' ? 'Controller (browser input)' : (s.n || `Controller ${s.s + 1}`);
     syncSettings();
   }
 
@@ -488,14 +542,16 @@
   applyAccent(); applyTheme(); syncAppearance(); syncSettings(); renderList(); renderPreview(); renderSkins(); renderExtras();
   let lastStatus = '';
   GD.connect({
+    app: true, // lets the app know this window is open (for "close quits the app")
     // The app was quit (tray menu or Quit button): close this window too
     quit: () => { window.close(); },
+    devices: (list) => { devices = Array.isArray(list) ? list : []; renderDevices(); },
     state: (s, src) => {
       state = s;
       update(s);
       renderTest(s);
       if (historyOn) hsPreview.update(s);
-      const st = `${s.c}|${s.s}|${src}|${s.p}`;
+      const st = `${s.c}|${s.s}|${src}|${s.d}|${s.n}`;
       if (st !== lastStatus) { lastStatus = st; setStatus(s, src); }
       if (detecting) {
         const now = pressedSet(s);

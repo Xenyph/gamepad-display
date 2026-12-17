@@ -1,0 +1,252 @@
+{
+ "id": "powera-advantage-wireless-pokemon-photo",
+ "name": "PowerA Advantage Wireless (Pok\u00e9mon)",
+ "family": "powera-advantage-wireless-switch-2",
+ "variant": "Pok\u00e9mon",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 673
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#d65f8a",
+  "label": "#e8e8ec",
+  "body": "#2a2d33",
+  "edge": "#0f1013"
+ },
+ "highlight": {
+  "color": "#d65f8a",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#d65f8a",
+  "label": "#e8e8ec",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#2a2d33",
+   "edge": "#0f1013",
+   "fill": "#d65f8a",
+   "label": "#e8e8ec",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  },
+  {
+   "id": "C",
+   "label": "C (GameChat)"
+  },
+  {
+   "id": "GL",
+   "label": "Back button L"
+  },
+  {
+   "id": "GR",
+   "label": "Back button R"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    603.5,
+    213
+   ],
+   "r": 26.5,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    548,
+    267
+   ],
+   "r": 26.5,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    661.5,
+    268
+   ],
+   "r": 26.5,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    606,
+    322.5
+   ],
+   "r": 26.5,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "rect",
+   "at": [
+    273.3,
+    488.2
+   ],
+   "w": 43,
+   "h": 25,
+   "label": "\u2212"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    331.7,
+    488.2
+   ],
+   "w": 43,
+   "h": 25,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "C",
+   "shape": "rect",
+   "at": [
+    389.5,
+    488.2
+   ],
+   "w": 43,
+   "h": 25,
+   "label": "C",
+   "extra": true
+  },
+  {
+   "id": "Guide",
+   "shape": "rect",
+   "at": [
+    447.7,
+    488.2
+   ],
+   "w": 43,
+   "h": 25,
+   "label": "Home"
+  },
+  {
+   "id": "Start",
+   "shape": "rect",
+   "at": [
+    506.2,
+    488.2
+   ],
+   "w": 43,
+   "h": 25,
+   "label": "+"
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    161,
+    258
+   ],
+   "r": 49,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    499.5,
+    384
+   ],
+   "r": 49,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 77,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 243,
+   "y": 316
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 243,
+   "y": 382
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 203,
+   "y": 356
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 269,
+   "y": 356
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 521,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    168,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    613,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "PowerA",
+ "model": "Advantage Wireless (Switch 2)",
+ "default": true
+}

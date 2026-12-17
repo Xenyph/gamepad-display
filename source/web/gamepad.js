@@ -5,8 +5,16 @@
 
   // XInput button bits
   const BITS = { Up: 0x1, Down: 0x2, Left: 0x4, Right: 0x8, Menu: 0x10, View: 0x20, LS: 0x40, RS: 0x80,
-    LB: 0x100, RB: 0x200, Guide: 0x400, A: 0x1000, B: 0x2000, X: 0x4000, Y: 0x8000 };
-  const STANDARD = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'Guide', 'LS', 'RS', 'Up', 'Down', 'Left', 'Right'];
+    LB: 0x100, RB: 0x200, Guide: 0x400, A: 0x1000, B: 0x2000, X: 0x4000, Y: 0x8000,
+    // Read through SDL3 only (Switch pads, Joy-Cons, Steam Controller...): Capture/Share and the paddles
+    Capture: 0x10000, Share: 0x10000, RP1: 0x20000, LP1: 0x40000, RP2: 0x80000, LP2: 0x100000 };
+  const STANDARD = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'Guide', 'LS', 'RS', 'Up', 'Down', 'Left', 'Right', 'Capture', 'LP1', 'LP2', 'RP1', 'RP2'];
+  // Extra-button mapping: the skin's defaults ("button" in skin.json extras), then the user's own choices on top
+  function extraMap(def, cfg, skin) {
+    const m = {};
+    for (const e of (skin && Array.isArray(skin.extras) ? skin.extras : [])) if (e && e.id && e.button) m[e.id] = e.button;
+    return Object.assign(m, (cfg && cfg.extras && def && cfg.extras[def.id]) || {});
+  }
 
   // ---------- controller catalogue ----------
   // Shells are generic and original. Only the button layout follows each controller.
@@ -56,16 +64,23 @@
   const FACE_LABELS = {
     xbox: { A: 'A', B: 'B', X: 'X', Y: 'Y', View: '⧉', Menu: '≡' },
     ps: { A: '✕', B: '○', X: '□', Y: '△', View: '⧉', Menu: '≡' },
+    // Nintendo: buttons are read by position, so the bottom button (A bit) is labelled B, etc.
+    switch: { A: 'B', B: 'A', X: 'Y', Y: 'X', View: '−', Menu: '+' },
   };
   const FACE_COLORS = {
     xbox: { A: '#5bc25d', B: '#ef5350', X: '#4a8cf0', Y: '#f2c230' },
     ps: { A: '#8fb2ff', B: '#ff7676', X: '#e797dc', Y: '#4fd1b0' },
+    switch: { A: '#f2c230', B: '#ef5350', X: '#5bc25d', Y: '#4a8cf0' },
   };
+  // Skins of Switch-layout controllers (Nintendo, and third-party pads made for the Switch)
+  const SWITCH_SKIN = /^(nintendo-|turtle-beach-rematch|powera-)/;
 
   const DEFAULTS = {
     controller: 'xbox-standard',
     accent: '#e5484d',
     player: 0,
+    device: '',
+    deviceName: '',
     deadzone: 8,
     overlay: {
       highlight: '', // empty = follow accent
@@ -388,7 +403,7 @@
     fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(root); else window.addEventListener('resize', fit);
 
-    const map = (cfg.extras && cfg.extras[def.id]) || {};
+    const map = extraMap(def, cfg, skin);
     const dz = Math.max(0, Math.min(0.5, (cfg.deadzone || 0) / 100));
     const stickVal = (x, y) => {
       let fx = (x || 0) / 32767, fy = -(y || 0) / 32767;
@@ -526,7 +541,7 @@
   function connect(handlers) {
     let serverConnected = false, rafOn = false, es, lastTouch = null;
     const open = () => {
-      es = new EventSource('/events');
+      es = new EventSource(handlers.app ? '/events?app=1' : '/events');
       es.addEventListener('config', (e) => handlers.config && handlers.config(JSON.parse(e.data)));
       es.addEventListener('state', (e) => {
         const s = JSON.parse(e.data);
@@ -535,6 +550,7 @@
         if (s.c) handlers.state(s, 'xinput');
         else if (!pollBrowser()) handlers.state(s, 'none');
       });
+      es.addEventListener('devices', (e) => handlers.devices && handlers.devices(JSON.parse(e.data)));
       es.addEventListener('quit', () => handlers.quit && handlers.quit());
       es.onerror = () => { handlers.offline && handlers.offline(); };
     };
@@ -614,7 +630,7 @@
         const words = cleanName.split(' ');
         const brand = sk.brand || brands.find((b) => b.toLowerCase() === (words[0] || '').toLowerCase());
         target = { id: famId || ('skin-' + folder), name: sk.model || (brand && !sk.brand ? words.slice(1).join(' ') || words[0] : cleanName),
-          brand: brand || 'Other', layout: 'offset', family: 'xbox', skins: [],
+          brand: brand || 'Other', layout: 'offset', family: sk.labels || (SWITCH_SKIN.test(famId || folder) ? 'switch' : 'xbox'), skins: [],
           extras: (sk.extras || []).map((e) => ({ id: e.id, label: e.id, back: true })) };
         all.push(target);
       }
@@ -633,5 +649,5 @@
     return def.skins.find((s) => s.folder === want) || def.skins[0];
   }
 
-  window.GD = { BITS, STANDARD, CONTROLLERS, DEFAULTS, FACE_LABELS, FACE_COLORS, mergeConfig, mount, connect, loadControllers, pickSkin, contrastText };
+  window.GD = { BITS, STANDARD, extraMap, CONTROLLERS, DEFAULTS, FACE_LABELS, FACE_COLORS, mergeConfig, mount, connect, loadControllers, pickSkin, contrastText };
 })();

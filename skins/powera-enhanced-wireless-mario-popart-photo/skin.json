@@ -1,0 +1,233 @@
+{
+ "id": "powera-enhanced-wireless-mario-popart-photo",
+ "name": "PowerA Enhanced Wireless (Mario Pop Art)",
+ "family": "powera-enhanced-wireless-switch",
+ "variant": "Mario Pop Art",
+ "type": "image",
+ "local_only": true,
+ "canvas": {
+  "w": 780,
+  "h": 680
+ },
+ "image": {
+  "src": "controller.png",
+  "x": 0,
+  "y": 112
+ },
+ "theme": {
+  "accent": "#3fae6a",
+  "label": "#ffffff",
+  "body": "#f2c230",
+  "edge": "#6a4a8a"
+ },
+ "highlight": {
+  "color": "#3fae6a",
+  "opacity": 0.75,
+  "glow": 6
+ },
+ "trigger": {
+  "style": "image",
+  "src_l": "trigger_l.png",
+  "src_r": "trigger_r.png",
+  "fill": "#3fae6a",
+  "label": "#ffffff",
+  "travel": 3,
+  "fallback": {
+   "style": "universal",
+   "body": "#f2c230",
+   "edge": "#6a4a8a",
+   "fill": "#3fae6a",
+   "label": "#ffffff",
+   "travel": 3
+  }
+ },
+ "extras": [
+  {
+   "id": "CAP",
+   "label": "Capture",
+   "button": "Capture"
+  },
+  {
+   "id": "GL",
+   "label": "Back button L"
+  },
+  {
+   "id": "GR",
+   "label": "Back button R"
+  }
+ ],
+ "inputs": [
+  {
+   "id": "Y",
+   "shape": "circle",
+   "at": [
+    610,
+    228
+   ],
+   "r": 26,
+   "label": "X"
+  },
+  {
+   "id": "X",
+   "shape": "circle",
+   "at": [
+    553.5,
+    284
+   ],
+   "r": 26,
+   "label": "Y"
+  },
+  {
+   "id": "B",
+   "shape": "circle",
+   "at": [
+    665.5,
+    283.5
+   ],
+   "r": 26,
+   "label": "A"
+  },
+  {
+   "id": "A",
+   "shape": "circle",
+   "at": [
+    610,
+    340
+   ],
+   "r": 26,
+   "label": "B"
+  },
+  {
+   "id": "Back",
+   "shape": "circle",
+   "at": [
+    300,
+    217
+   ],
+   "r": 17,
+   "label": "\u2212"
+  },
+  {
+   "id": "Start",
+   "shape": "circle",
+   "at": [
+    476.7,
+    215.3
+   ],
+   "r": 17,
+   "label": "+"
+  },
+  {
+   "id": "Guide",
+   "shape": "circle",
+   "at": [
+    430.5,
+    282.5
+   ],
+   "r": 17,
+   "label": "Home"
+  },
+  {
+   "id": "CAP",
+   "shape": "rect",
+   "at": [
+    347.8,
+    282
+   ],
+   "w": 32,
+   "h": 32,
+   "label": "Capture",
+   "extra": true
+  },
+  {
+   "id": "LS",
+   "shape": "stick",
+   "at": [
+    172,
+    275.5
+   ],
+   "r": 49,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "RS",
+   "shape": "stick",
+   "at": [
+    491,
+    387.5
+   ],
+   "r": 49,
+   "travel": 14,
+   "click": true
+  },
+  {
+   "id": "LB",
+   "shape": "overlay",
+   "src": "bumper_l.png",
+   "x": 94,
+   "y": 112
+  },
+  {
+   "id": "DUp",
+   "shape": "overlay",
+   "src": "dpad_u.png",
+   "x": 272,
+   "y": 328
+  },
+  {
+   "id": "DDown",
+   "shape": "overlay",
+   "src": "dpad_d.png",
+   "x": 272,
+   "y": 390
+  },
+  {
+   "id": "DLeft",
+   "shape": "overlay",
+   "src": "dpad_l.png",
+   "x": 232,
+   "y": 369
+  },
+  {
+   "id": "DRight",
+   "shape": "overlay",
+   "src": "dpad_r.png",
+   "x": 292,
+   "y": 369
+  },
+  {
+   "id": "RB",
+   "shape": "overlay",
+   "src": "bumper_r.png",
+   "x": 521,
+   "y": 112
+  },
+  {
+   "id": "LT",
+   "shape": "trigger",
+   "at": [
+    176,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "LT"
+  },
+  {
+   "id": "RT",
+   "shape": "trigger",
+   "at": [
+    602,
+    53
+   ],
+   "w": 109,
+   "h": 98,
+   "label": "RT",
+   "mirror": true
+  }
+ ],
+ "brand": "PowerA",
+ "model": "Enhanced Wireless (Switch)",
+ "default": true
+}
